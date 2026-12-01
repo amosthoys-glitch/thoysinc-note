@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>한국 타일 짝맞추기 — 시안 (만져 보는 판)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Noto+Serif+KR:wght@900&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<!-- 시안: 방향 A 어울리는 짝 / B 한 상 차림 / C 팔도 여행. 주소 ?d=A|B|C &s=play|clear|book|ads
+     디자인 팀 시안(기능 코드는 앱 팀). 그림은 art.js(직접 그린 SVG). 돈 내는 뽑기 없음, 보상은 무료·게임 안에서만. -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg)}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:var(--ink);font-size:18px;line-height:1.55;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font-family:inherit;color:inherit}
+.num{font-family:Inter,'Noto Sans KR',sans-serif;font-variant-numeric:tabular-nums}
+.phone{position:relative;max-width:390px;min-height:844px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+/* 위 막대 */
+.bar{display:flex;align-items:center;gap:8px;padding:12px 14px 6px}
+.bar h1{flex:1;margin:0;font-size:20px;font-weight:800;letter-spacing:-.01em}
+.bar h1 small{display:block;font-size:14px;font-weight:700;color:var(--ink2)}
+.ib{min-width:48px;height:48px;padding:0 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:16px;font-weight:700;display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.ib svg{width:22px;height:22px}
+/* 판 위 띠: 방향마다 다름 */
+.top{margin:6px 14px 0}
+.stat{display:flex;align-items:center;justify-content:space-between;margin:10px 16px 4px;font-weight:700;color:var(--ink2)}
+.stat b{font-size:22px;color:var(--ink)}
+.combo{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--acc);color:var(--onacc);font-weight:800;font-size:17px;transition:transform .2s}
+.combo[hidden]{display:none}
+.combo.bump{transform:scale(1.12)}
+/* 판 */
+.boardwrap{margin:4px 10px 0;padding:16px 0 20px;border-radius:24px;background:var(--panel);position:relative;z-index:0;isolation:isolate}
+.board{position:relative;margin:0 auto;width:338px;height:372px}
+.tile{position:absolute;width:66px;height:88px;border-radius:14px;border:2.5px solid var(--tline);background:var(--tile);box-shadow:0 6px 0 var(--tedge);padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .16s,opacity .25s,box-shadow .16s}
+.tile svg{width:54px;height:54px;pointer-events:none}
+.tile .nm{font-size:14.5px;letter-spacing:-.02em;font-weight:800;line-height:1;margin-top:1px;color:var(--ink);pointer-events:none}
+.tile.blocked{cursor:default;box-shadow:0 2px 0 var(--tedge);transform:translateY(4px)}
+.tile.blocked::after{content:"";position:absolute;inset:-2.5px;border-radius:14px;background:var(--shade)}
+.tile.sel{transform:translateY(-6px);box-shadow:0 0 0 4px var(--acc),0 10px 0 var(--tedge)}
+.tile.sel::before{content:"✓";position:absolute;top:-12px;right:-10px;width:28px;height:28px;border-radius:50%;background:var(--acc);color:var(--onacc);font-size:17px;font-weight:800;display:grid;place-items:center;border:2px solid var(--card)}
+.tile.hint{animation:hint 1s ease-in-out infinite}
+@keyframes hint{50%{box-shadow:0 0 0 5px var(--gold),0 6px 0 var(--tedge)}}
+.tile.gold{border-color:var(--goldline);background:linear-gradient(160deg,#FFF6D8,var(--tile) 60%)}
+.tile.gold .star{position:absolute;top:4px;left:5px;font-size:13px;color:var(--goldline)}
+.tile.gone{opacity:0;transform:scale(.6);pointer-events:none}
+.tile.wrong{animation:wrong .32s}
+@keyframes wrong{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* 아래 버튼 */
+.acts{display:flex;gap:10px;margin:14px 14px 0}
+.btn{flex:1;height:56px;border-radius:16px;border:2px solid var(--line);background:var(--card);font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--onacc)}
+.btn small{font-size:15px;font-weight:700;opacity:.9}
+.foot{margin:12px 16px 16px;font-size:15px;color:var(--ink2);text-align:center}
+/* 짝 알림 */
+.toast{position:absolute;left:50%;top:300px;transform:translate(-50%,8px);background:var(--ink);color:#fff;font-weight:800;font-size:20px;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap;z-index:20}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+/* A: 짝 예시 띠 */
+.pairhint{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--soft);border:2px solid var(--line)}
+.pairhint p{margin:0;font-size:16px;font-weight:700;line-height:1.4}
+.mini{display:inline-flex;align-items:center;gap:2px}
+.mini svg{width:34px;height:34px}
+.mini i{font-style:normal;font-weight:800;color:var(--acc);font-size:18px}
+/* B: 상 띠 */
+.tray{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 8px 6px;border-radius:18px;background:var(--wood2);border:2.5px solid var(--woodline)}
+.slot{display:flex;flex-direction:column;align-items:center;gap:1px}
+.slot .c{width:40px;height:40px;border-radius:50%;border:2px dashed var(--slotline);display:grid;place-items:center;background:rgba(255,255,255,.12)}
+.slot .c svg{width:36px;height:36px}
+.slot.on .c{border:2px solid #fff;background:#FFFDF7}
+.slot.pop .c{animation:pop .45s}
+@keyframes pop{40%{transform:scale(1.3)}}
+.slot span{font-size:15px;font-weight:800;color:#fff;line-height:1.2}
+/* C: 지도 띠 */
+.route{display:flex;align-items:center;padding:10px 12px;border-radius:18px;background:var(--soft);border:2px solid var(--line)}
+.stop{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:58px}
+.stop .d{width:34px;height:34px;border-radius:50%;border:2.5px solid var(--acc);background:var(--card);display:grid;place-items:center;font-size:16px;font-weight:800;color:var(--acc)}
+.stop.done .d{background:var(--acc);color:#fff}
+.stop.now .d{box-shadow:0 0 0 5px var(--gold)}
+.stop span{font-size:15px;font-weight:800}
+.stop.later span{color:var(--ink2)}
+.rline{flex:1;height:0;border-top:3px dotted var(--acc);margin:0 -4px 22px}
+/* 덮개 화면 */
+.over{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column}
+.dim{position:absolute;inset:0;background:rgba(20,18,16,.55)}
+.sheet{position:relative;margin-top:auto;background:var(--card);border-radius:28px 28px 0 0;padding:22px 20px 26px;border-top:3px solid var(--ink)}
+.sheet h2{margin:0 0 4px;font-size:24px;font-weight:800}
+.sheet .lead{margin:0 0 14px;color:var(--ink2);font-size:17px}
+.checks{list-style:none;margin:0 0 18px;padding:0;display:flex;flex-direction:column;gap:12px}
+.checks li{display:grid;grid-template-columns:30px 1fr;gap:8px;font-size:18px;font-weight:700;line-height:1.45}
+.checks li::before{content:"✓";width:28px;height:28px;border-radius:50%;background:var(--goodbg);color:var(--good);display:grid;place-items:center;font-weight:900;font-size:16px;margin-top:1px}
+.price{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;border-radius:14px;border:2px solid var(--line);margin-bottom:12px;font-weight:700}
+.price b{font-size:18px}
+.link{display:block;text-align:center;margin-top:12px;font-size:16px;font-weight:700;color:var(--ink2);text-decoration:underline}
+/* 판 깬 순간 */
+.clear{position:absolute;inset:0;z-index:10;background:var(--bg);display:flex;flex-direction:column;align-items:center;padding:26px 18px 22px;text-align:center}
+.ripple{position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px;border-radius:50%;border:6px solid var(--gold);opacity:0;z-index:11;pointer-events:none}
+.anim .ripple{animation:ripple 1s ease-out .05s both}
+@keyframes ripple{0%{opacity:.55;transform:scale(1)}100%{opacity:0;transform:scale(38)}}
+.clear .kick{font-size:17px;font-weight:800;color:var(--acc)}
+.clear h2{margin:2px 0 0;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.clear .sub{margin:4px 0 0;font-size:18px;color:var(--ink2);font-weight:700}
+.soban{position:relative;width:330px;height:236px;margin:18px 0 6px}
+.soban .top{position:absolute;left:5px;right:5px;top:30px;height:176px;margin:0;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,#B57A45,#8E5A2E 70%);border:3px solid #5C3518;box-shadow:0 14px 0 #6B4020}
+.soban .glow{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,102,.55),rgba(255,214,102,0) 65%);opacity:0}
+.anim .soban .glow{animation:glow .7s ease-out .9s both}
+.static .soban .glow{opacity:.8}
+@keyframes glow{0%{opacity:0;transform:scale(.6)}50%{opacity:1}100%{opacity:.8;transform:scale(1)}}
+.dish{position:absolute;width:74px;height:74px;margin:-37px;border-radius:50%;background:#FFFDF7;border:2.5px solid #3A2E26;display:grid;place-items:center;box-shadow:0 4px 0 rgba(0,0,0,.25)}
+.dish svg{width:60px;height:60px}
+.anim .dish{animation:drop .45s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes drop{0%{opacity:0;transform:translateY(-60px) scale(.7)}100%{opacity:1;transform:none}}
+.got{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding:12px 16px;border-radius:16px;background:var(--soft);border:2px solid var(--line);font-weight:800;font-size:17px;text-align:left}
+.got .bar2{flex:1}
+.prog{height:12px;border-radius:99px;background:var(--card);border:2px solid var(--ink);overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;background:var(--acc)}
+.clear .btn{width:100%;flex:none;margin-top:auto}
+.rec{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%;margin-top:12px}
+.rec div{border:2px solid var(--line);border-radius:16px;padding:10px 4px;font-size:15px;font-weight:700;color:var(--ink2);line-height:1.3}
+.rec b{display:block;font-size:28px;color:var(--ink);font-family:Inter,'Noto Sans KR',sans-serif}
+.rec .new{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:999px;background:var(--acc);color:var(--onacc);font-size:14px}
+.anim .rec .new{animation:pop .4s 1.2s both}
+.clear .adnote{margin:10px 0 0;font-size:15px;color:var(--ink2);font-weight:700}
+.reward{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:6px 14px;border-radius:999px;border:2px solid var(--goldline);background:#FFF6D8;font-weight:800;font-size:16px;color:#5C4200}
+/* 도감 */
+.book{flex:1;padding:4px 16px 20px}
+.book .head{display:flex;justify-content:space-between;align-items:flex-end;margin:8px 2px 10px}
+.book .head b{font-size:26px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{border-radius:20px;border:2.5px solid var(--ink);background:var(--card);padding:12px 10px 12px;text-align:center}
+.card .art{height:92px;display:flex;align-items:center;justify-content:center;gap:2px;border-radius:14px;background:var(--soft);margin-bottom:8px}
+.card .art svg{width:52px;height:52px}
+.card .art.ms{background:radial-gradient(ellipse at 50% 45%,#B57A45,#8E5A2E 72%);border-radius:50%/42%}
+.card .art .plus{font-weight:900;font-size:20px;color:var(--acc)}
+.card h3{margin:0;font-size:18px;font-weight:800;line-height:1.35}
+.card p{margin:2px 0 0;font-size:15px;color:var(--ink2);font-weight:700;line-height:1.4}
+.card.lock{border-style:dashed;border-color:var(--ink2);background:var(--bg)}
+.card.lock .art{background:transparent;border:2px dashed var(--ink2);font-size:34px;font-weight:900;color:var(--ink2)}
+.tabs{display:flex;gap:8px;margin:0 0 12px}
+.tabs span{height:42px;padding:0 16px;border-radius:999px;border:2px solid var(--line);display:inline-flex;align-items:center;font-weight:800;font-size:16px}
+.tabs span.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.map{position:relative;height:250px;border-radius:20px;background:var(--panel);margin-bottom:12px;overflow:hidden}
+.stamp{position:absolute;width:76px;text-align:center;color:#fff;font-weight:800;font-size:16px}
+.stamp .s{width:58px;height:58px;margin:0 auto 2px;border-radius:50%;border:3px solid #fff;display:grid;place-items:center;background:rgba(255,255,255,.1)}
+.stamp .s svg{width:44px;height:44px}
+.stamp.st-got .s{background:#FFFDF7;border-color:var(--gold)}
+.stamp.st-no .s{border-style:dashed;font-size:24px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+.test .phone{min-height:0}
+.test .stat{margin-top:12px}
+.test .acts{margin-top:10px;margin-bottom:10px}
+.calm *{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}
+</style>
+<script src="art.js"></script>
+</head>
+<body>
+<div class="phone" id="app"></div>
+<script>
+const Q = new URLSearchParams(location.search);
+const D = (Q.get('d') || 'A').toUpperCase();
+const S = Q.get('s') || 'play';
+const ANIM = Q.has('anim');
+const TEST = Q.has('test');   // 테스터 페이지(tile-test) 안에서: 설정 버튼 숨김, 판 깨면 부모에게 알림
+const tell = (m) => { try { parent.postMessage(Object.assign({ src: 'tile-play', d: D }, m), '*'); } catch (e) {} };
+if (TEST) document.documentElement.classList.add('test');
+// ── 방향마다 색 (밝은 바탕 기본, 원칙 9: 판·칸 대비 숫자는 README)
+const THEME = {
+  A: { bg:'#FFFFFF', card:'#FFFFFF', ink:'#1E1A16', ink2:'#4A4038', line:'#8C7F72', soft:'#EEF3FA', panel:'#FFFFFF',
+       tile:'#FFFDF7', tline:'#3A2E26', tedge:'#B9A585', shade:'rgba(255,255,255,.32)', acc:'#1F5FA8', onacc:'#FFFFFF', gold:'#F2C14E', goldline:'#A87A0C', good:'#1D6B3A', goodbg:'#E2F2E7' },
+  B: { bg:'#FFFFFF', card:'#FFFFFF', ink:'#1E1A16', ink2:'#4A4038', line:'#8C7F72', soft:'#FBF1E6', panel:'#7A4E2D',
+       tile:'#FFFDF7', tline:'#3A2E26', tedge:'#4E2F17', shade:'rgba(122,78,45,.3)', acc:'#A8352B', onacc:'#FFFFFF', gold:'#F2C14E', goldline:'#A87A0C', good:'#1D6B3A', goodbg:'#E2F2E7',
+       wood2:'#8E5A2E', woodline:'#5C3518', slotline:'#F3D7A8' },
+  C: { bg:'#FFFFFF', card:'#FFFFFF', ink:'#1E1A16', ink2:'#45505E', line:'#7F8A97', soft:'#EEF3F8', panel:'#17406B',
+       tile:'#FFFFFF', tline:'#17263A', tedge:'#0B223D', shade:'rgba(23,64,107,.3)', acc:'#17406B', onacc:'#FFFFFF', gold:'#F2C14E', goldline:'#A87A0C', good:'#1D6B3A', goodbg:'#E2F2E7' },
+}[D];
+for (const k in THEME) document.documentElement.style.setProperty('--' + k, THEME[k]);
+
+// ── 방향마다 규칙·그림
+const A_PAIRS = [ // 어울리는 짝: [왼쪽, 오른쪽, 맞추면 나오는 말]
+  ['spoon','chop','수저 한 벌!'], ['bap','kimchi','밥엔 김치!'], ['gyeol','a_v','ㄱ + ㅏ = 가'],
+  ['nieun','a_v','ㄴ + ㅏ = 나'], ['tteokguk','bok','설날엔 떡국!'], ['songpyeon','moon','추석엔 송편!'] ];
+const CFG = {
+  A: { title:'짝꿍 한 상', round:'판 4', fun:'같은 그림 말고, 어울리는 짝', labels:true,
+       pairs: A_PAIRS.flatMap(p => [p, p]),
+       table:{ name:'설날 아침 상', items:['bap','kimchi','tteokguk','guk','spoon','chop'] } },
+  B: { title:'한 상 차림', round:'판 7', fun:'짝을 맞출 때마다 상이 차려져요',
+       kinds:['bap','guk','kimchi','bulgogi','jeon','namul','spoon','chop'], extra:['bap','kimchi','jeon','namul'],
+       table:{ name:'불고기 백반 상', items:['bap','guk','kimchi','bulgogi','jeon','namul','spoon','chop'] } },
+  C: { title:'팔도 한 상', round:'전주 3 / 5', fun:'판을 깨며 한국을 여행해요',
+       kinds:['bibimbap','gukbap','kimchi','namul','buchae','hanok'], extra:['bibimbap','gukbap','kimchi','namul','buchae','hanok'],
+       table:{ name:'전주 비빔밥 상', items:['bibimbap','gukbap','kimchi','namul','spoon','chop'] } },
+}[D];
+
+// ── 판 모양: 아래층 5×4 + 위층 4 = 24장 (12짝). 좌표는 반 칸 단위
+const POS = [];
+for (let y = 0; y <= 6; y += 2) for (let x = 0; x <= 8; x += 2) POS.push({ x, y, z: 0 });
+[[3,1],[5,1],[3,5],[5,5]].forEach(([x, y]) => POS.push({ x, y, z: 1 }));
+let seed = +(Q.get('seed') || (TEST ? 1 + Math.floor(Math.random() * 2147483000) : 7));
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+let T = []; // {id,x,y,z,k,pair,gold,gone}
+const covered = (t, L) => L.some(u => !u.gone && u.z === t.z + 1 && Math.abs(u.x - t.x) < 2 && Math.abs(u.y - t.y) < 2);
+const side = (t, L, dx) => L.some(u => !u.gone && u.z === t.z && u.x === t.x + dx && Math.abs(u.y - t.y) < 2);
+const isFree = (t, L = T) => !t.gone && !covered(t, L) && (!side(t, L, -2) || !side(t, L, 2));
+
+function deal() { // 거꾸로 빼면서 짝을 정해요 → 항상 깰 수 있는 판
+  for (let tries = 0; tries < 200; tries++) {
+    const L = POS.map((p, i) => ({ id: i, ...p, gone: false }));
+    const bag = D === 'A' ? CFG.pairs.map(p => ({ a: p[0], b: p[1], say: p[2] }))
+      : [...CFG.kinds, ...CFG.extra].slice(0, 12).map(k => ({ a: k, b: k }));
+    bag.sort(() => rnd() - .5);
+    let ok = true;
+    for (const pr of bag) {
+      const free = L.filter(t => isFree(t, L));
+      if (free.length < 2) { ok = false; break; }
+      const i = Math.floor(rnd() * free.length); let j = Math.floor(rnd() * (free.length - 1)); if (j >= i) j++;
+      const [t1, t2] = [free[i], free[j]];
+      t1.k = pr.a; t2.k = pr.b; t1.say = t2.say = pr.say; t1.gone = t2.gone = true;
+    }
+    if (ok) { L.forEach(t => (t.gone = false)); const g = L.find(t => t.k === (D === 'A' ? 'spoon' : D === 'B' ? 'bulgogi' : 'hanok'));
+      if (g) L.filter(t => t.k === g.k || (D === 'A' && t.k === 'chop')).slice(0, 2).forEach(t => (t.gold = true)); return L; }
+  }
+}
+const partner = (a, b) => D === 'A' ? A_PAIRS.some(p => (p[0] === a.k && p[1] === b.k) || (p[1] === a.k && p[0] === b.k)) : a.k === b.k;
+const sayOf = (a, b) => D === 'A' ? (A_PAIRS.find(p => (p[0] === a.k && p[1] === b.k) || (p[1] === a.k && p[0] === b.k)) || [])[2] : ART_NAME[a.k] + ' 짝!';
+
+// ── 소리 (끌 수 있음). 콤보마다 오음계로 한 칸씩 올라가요
+let soundOn = true, calm = false, AC;
+const NOTES = [261.6, 293.7, 329.6, 392, 440, 523.3, 587.3, 659.3, 784, 880];
+function tone(f, t = 0, dur = .28, g = .13) {
+  if (!soundOn) return; AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+  const o = AC.createOscillator(), v = AC.createGain(); o.type = 'sine'; o.frequency.value = f;
+  const s = AC.currentTime + t; v.gain.setValueAtTime(0, s); v.gain.linearRampToValueAtTime(g, s + .02); v.gain.exponentialRampToValueAtTime(.0001, s + dur);
+  o.connect(v).connect(AC.destination); o.start(s); o.stop(s + dur + .05);
+}
+
+// ── 그리기
+const app = document.getElementById('app');
+const icon = { gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg>',
+  book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 4.5h6a2 2 0 0 1 2 2V20a2 2 0 0 0-2-2H4zM20 4.5h-6a2 2 0 0 0-2 2V20a2 2 0 0 1 2-2h6z"/></svg>',
+  snd:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+  mute:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 9.5h4l5-4v13l-5-4H4z"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>' };
+function bar() {
+  return `<div class="bar"><button class="ib" id="bk" aria-label="도감">${icon.book}도감</button>
+  <h1>${CFG.title} <small>${CFG.round} · ${CFG.fun}</small></h1>
+  <button class="ib" id="snd" aria-label="소리">${soundOn ? icon.snd : icon.mute}</button>
+  ${TEST ? '' : `<button class="ib" id="set" aria-label="설정">${icon.gear}</button>`}</div>`;
+}
+function topStrip() {
+  if (TEST && D === 'A') return '';   // 테스트 페이지는 바깥에 규칙 한 줄이 있어요
+  if (D === 'A') return `<div class="top pairhint"><span class="mini">${ART.gyeol}<i>+</i>${ART.a_v}</span>
+    <p>같은 그림이 아니에요.<br>어울리는 짝을 찾아요.</p></div>`;
+  if (D === 'B') return `<div class="top tray" id="tray">${['bap','guk','kimchi','bulgogi','jeon','namul','sujeo'].map(k => `<div class="slot" data-k="${k}"><div class="c"></div><span>${k === 'sujeo' ? '수저' : ART_NAME[k]}</span></div>`).join('')}</div>`;
+  return `<div class="top route"><div class="stop done"><div class="d">✓</div><span>서울</span></div><i class="rline"></i>
+    <div class="stop now"><div class="d">3</div><span>전주</span></div><i class="rline"></i>
+    <div class="stop later"><div class="d">·</div><span>부산</span></div><i class="rline"></i>
+    <div class="stop later"><div class="d">·</div><span>제주</span></div></div>`;
+}
+function playScreen() {
+  app.innerHTML = (TEST ? '' : bar()) + topStrip() +
+  `<div class="stat"><span>남은 짝 <b class="num" id="left">12</b></span><span class="combo" id="combo" hidden>연속 <span class="num" id="cn">2</span></span>${TEST ? `<button class="ib" id="snd" aria-label="소리">${soundOn ? icon.snd : icon.mute}</button>` : ''}</div>
+  <div class="boardwrap"><div class="board" id="board"></div></div>
+  <div class="toast" id="toast"></div>
+  <div class="acts"><button class="btn" id="hint">힌트 <small class="num" id="hn">3</small></button><button class="btn" id="shuf">섞기</button></div>
+  ${TEST ? '' : '<p class="foot">시간 제한 없어요 · 판 중간 광고 없어요</p>'}`;
+  drawBoard(); fitTest();
+  document.getElementById('hint').onclick = hint;
+  document.getElementById('shuf').onclick = shuffle;
+  document.getElementById('snd').onclick = () => { soundOn = !soundOn; document.getElementById('snd').innerHTML = soundOn ? icon.snd : icon.mute; };
+  if (!TEST) document.getElementById('set').onclick = () => adsSheet();
+  if (!TEST) document.getElementById('bk').onclick = () => bookScreen();
+}
+// 테스트 페이지: 판이 화면 높이에 다 들어오게 줄여요(최소 0.7배)
+function fitTest() {
+  if (!TEST) return; const w = document.querySelector('.boardwrap'); if (!w) return;
+  w.style.zoom = 1; const over = document.documentElement.scrollHeight - innerHeight;
+  if (over > 0) w.style.zoom = Math.max(0.7, (w.offsetHeight - over - 6) / w.offsetHeight);
+}
+addEventListener('resize', fitTest);
+let sel = null, combo = 0, hints = 3, golds = 0, best = 0, usedHints = 0;
+function drawBoard() {
+  const b = document.getElementById('board'); b.innerHTML = '';
+  [...T].sort((p, q) => p.z - q.z || p.y - q.y || p.x - q.x).forEach(t => {
+    if (t.gone) return;
+    const el = document.createElement('button'); el.className = 'tile' + (t.gold ? ' gold' : '');
+    el.style.left = (t.x * 34 - t.z * 5) + 'px'; el.style.top = (t.y * 45 - t.z * 8 + 6) + 'px'; el.style.zIndex = t.z * 10 + t.y;
+    el.innerHTML = (t.gold ? '<span class="star">★</span>' : '') + ART[t.k] + (CFG.labels ? `<span class="nm">${ART_NAME[t.k]}</span>` : '');
+    el.setAttribute('aria-label', ART_NAME[t.k] + (isFree(t) ? '' : ' (막혀 있어요)'));
+    if (!isFree(t)) { el.classList.add('blocked'); el.setAttribute('aria-disabled', 'true'); }
+    if (sel === t) el.classList.add('sel');
+    el.onclick = () => tap(t, el); t.el = el; b.appendChild(el);
+  });
+  document.getElementById('left').textContent = T.filter(t => !t.gone).length / 2;
+}
+function toast(msg) { const e = document.getElementById('toast'); e.textContent = msg; e.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => e.classList.remove('on'), 1100); }
+function setCombo(n) { const c = document.getElementById('combo'); c.hidden = n < 2; document.getElementById('cn').textContent = n; c.classList.add('bump'); setTimeout(() => c.classList.remove('bump'), 200); }
+function tap(t, el) {
+  if (!isFree(t)) return;
+  T.forEach(u => u.el && u.el.classList.remove('hint'));
+  if (!sel) { sel = t; el.classList.add('sel'); tone(NOTES[0] * .75, 0, .12, .06); return; }
+  if (sel === t) { sel = null; el.classList.remove('sel'); return; }
+  if (partner(sel, t)) {
+    const a = sel; sel = null; combo++; best = Math.max(best, combo); setCombo(combo);
+    tone(NOTES[Math.min(combo - 1, NOTES.length - 1)]); tone(NOTES[Math.min(combo + 1, NOTES.length - 1)], .09, .3, .08);
+    let msg = sayOf(a, t);
+    if (a.gold) { hints++; golds++; msg = '★ 황금 짝! 힌트 +1 (무료)'; document.getElementById('hn').textContent = hints; }
+    toast(msg);
+    if (D === 'B') fillSlot(a.k, true);
+    a.gone = t.gone = true; a.el.classList.add('gone'); t.el.classList.add('gone');
+    setTimeout(() => { if (T.every(u => u.gone)) clearScreen(true); else drawBoard(); }, 260);
+  } else {
+    combo = 0; setCombo(0); const old = sel; sel = t;
+    old.el.classList.remove('sel'); old.el.classList.add('wrong'); setTimeout(() => old.el.classList.remove('wrong'), 340);
+    el.classList.add('sel'); toast(D === 'A' ? '이 둘은 짝이 아니에요' : '그림이 달라요'); tone(196, 0, .18, .05);
+  }
+}
+function fillSlot(k, pop) { const key = k === 'spoon' || k === 'chop' ? 'sujeo' : k; const s = document.querySelector(`.slot[data-k="${key}"]`); if (!s) return; s.classList.add('on'); if (pop) s.classList.add('pop'); s.querySelector('.c').innerHTML = ART[key === 'sujeo' ? 'spoon' : k]; }
+function findPair() { const f = T.filter(t => isFree(t)); for (const a of f) for (const b of f) if (a !== b && partner(a, b)) return [a, b]; }
+function hint() { if (!hints) return toast('힌트를 다 썼어요'); const p = findPair(); if (!p) return toast('짝이 없어요. 섞어 볼까요?'); hints--; usedHints++; document.getElementById('hn').textContent = hints; p.forEach(t => t.el.classList.add('hint')); }
+function shuffle() { const L = T.filter(t => !t.gone), ks = L.map(t => [t.k, t.say, t.gold]).sort(() => Math.random() - .5); L.forEach((t, i) => ([t.k, t.say, t.gold] = ks[i])); sel = null; drawBoard(); }
+
+// ── 판 깬 순간: 물결 → 상 위에 그릇이 하나씩 → 빛 → 도감에 넣음 (광고는 '다음 판' 뒤에만)
+const SPOTS = [[165,66],[95,92],[235,92],[60,150],[270,150],[165,168],[115,206],[215,206]];
+function clearScreen(live) {
+  const items = CFG.table.items, anim = live || ANIM;
+  const box = document.createElement('div'); box.className = 'clear ' + (anim ? 'anim' : 'static') + (calm ? ' calm' : '');
+  const got = D === 'C' ? '전주 도장을 받았어요' : '도감에 넣었어요';
+  const sub = D === 'A' ? '짝 6가지를 찾아 상을 차렸어요' : D === 'B' ? '짝마다 그릇이 하나씩 올라갔어요' : '전주 판 5개 중 3번째';
+  box.innerHTML = `<span class="kick">${CFG.round} 완성</span><h2>${CFG.table.name}</h2><p class="sub">${sub}</p>
+    <div class="soban"><i class="glow"></i><div class="top"></div><i class="ripple"></i>${items.slice(0, 8).map((k, i) => `<div class="dish" style="left:${SPOTS[i][0]}px;top:${SPOTS[i][1]}px;animation-delay:${.35 + i * .12}s">${ART[k]}</div>`).join('')}</div>
+    ${golds || !live ? '<span class="reward">★ 황금 짝 보상: 힌트 +1 받았어요</span>' : ''}
+    <div class="got" style="width:100%"><div class="bar2">${got} <span class="num">${D === 'C' ? '7 / 24' : '4 / 12'}</span><div class="prog"><i style="width:${D === 'C' ? 29 : 33}%"></i></div></div></div>
+    <div class="rec"><div><b>${live ? best : 5}</b>가장 긴 연속${live && best < 5 ? '' : '<br><span class="new">새 기록!</span>'}</div><div><b>${live ? usedHints : 1}</b>힌트 쓴 번</div><div><b>12</b>맞춘 짝</div></div>
+    <button class="btn pri" id="next">다음 판</button>
+    ${TEST ? '' : `<p class="adnote">광고는 '다음 판'을 누른 뒤에만 가끔 나와요</p>`}`;
+  app.appendChild(box);
+  if (live) { [0, .12, .24, .36].forEach((t, i) => tone(NOTES[5 + i] || 880, .35 + t, .5, .1)); }
+  if (TEST && live) { box.querySelector('#next').textContent = '다음으로 →'; tell({ type: 'clear', best, hints: usedHints }); box.querySelector('#next').onclick = () => tell({ type: 'next' }); return; }
+  box.querySelector('#next').onclick = () => { T = deal(); combo = 0; golds = 0; best = 0; usedHints = 0; box.remove(); playScreen(); };
+}
+
+// ── 도감 (A 짝 도감 / B 한 상 도감 / C 여행 수첩)
+function bookScreen() {
+  let body = '';
+  if (D === 'A') {
+    const found = A_PAIRS.map(p => [p[0], p[1], p[2]]);
+    const more = [['?', '?', '부채 짝', '부산 판에서'], ['?', '?', 'ㅁ + ㅏ', '판 6에서']];
+    body = `<div class="head"><span>찾은 짝</span><b class="num">6 / 18</b></div><div class="cards">` +
+      found.map(p => `<div class="card"><div class="art">${ART[p[0]]}<span class="plus">+</span>${ART[p[1]]}</div><h3>${p[2]}</h3><p>${ART_NAME[p[0]]} + ${ART_NAME[p[1]]}</p></div>`).join('') +
+      more.map(m => `<div class="card lock"><div class="art">?</div><h3>아직 몰라요</h3><p>${m[3]} 만나요</p></div>`).join('') + '</div>';
+  } else if (D === 'B') {
+    const tabl = [['아침 밥상', ['bap','guk','kimchi']], ['설날 떡국 상', ['tteokguk','kimchi','jeon']], ['불고기 백반 상', ['bulgogi','bap','namul']], ['김밥 소풍', ['gimbap','kimchi']]];
+    body = `<div class="tabs"><span class="on">한 상</span><span>그릇</span></div><div class="head"><span>모은 상</span><b class="num">4 / 12</b></div><div class="cards">` +
+      tabl.map(t => `<div class="card"><div class="art ms">${t[1].map(k => ART[k]).join('')}</div><h3>${t[0]}</h3><p>${t[1].map(k => ART_NAME[k]).join(' · ')}</p></div>`).join('') +
+      `<div class="card lock"><div class="art">?</div><h3>추석 송편 상</h3><p>추석 판을 깨면</p></div><div class="card lock"><div class="art">?</div><h3>비빔밥 상</h3><p>판 10을 깨면</p></div></div>`;
+  } else {
+    const st = [['서울', 30, 16, 'gimbap', 1], ['전주', 40, 116, 'bibimbap', 1], ['부산', 250, 126, null, 0], ['강릉', 250, 16, null, 0], ['제주', 146, 164, null, 0]];
+    body = `<div class="tabs"><span class="on">여행 지도</span><span>명절 판</span></div><div class="map">` +
+      `<svg viewBox="0 0 358 250" style="position:absolute;inset:0" fill="none"><path d="M68 45 C 60 85, 70 115, 78 145 M78 145 C 150 185, 220 175, 288 155 M288 155 C 262 196, 222 210, 184 193 M68 45 C 140 26, 220 26, 288 45" stroke="#F2C14E" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></svg>` +
+      st.map(s => `<div class="stamp ${s[4] ? 'st-got' : 'st-no'}" style="left:${s[1]}px;top:${s[2]}px"><div class="s">${s[3] ? ART[s[3]] : '?'}</div>${s[0]}</div>`).join('') +
+      `</div><div class="head"><span>받은 도장</span><b class="num">7 / 24</b></div><div class="cards">` +
+      `<div class="card"><div class="art ms">${ART.bibimbap}${ART.gukbap}</div><h3>전주 한 상</h3><p>비빔밥 · 국밥</p></div>` +
+      `<div class="card"><div class="art">${ART.buchae}${ART.hanok}</div><h3>전주 기념품</h3><p>부채 · 한옥</p></div>` +
+      `<div class="card lock"><div class="art">?</div><h3>부산 한 상</h3><p>전주 판을 다 깨면</p></div>` +
+      `<div class="card lock"><div class="art">?</div><h3>설날 판</h3><p>설날 열흘 전부터</p></div></div>`;
+  }
+  app.innerHTML = `<div class="bar"><button class="ib" id="back" aria-label="판으로">← 판으로</button><h1>${D === 'C' ? '여행 수첩' : D === 'A' ? '짝 도감' : '한 상 도감'}</h1></div><div class="book">${body}</div>`;
+  document.getElementById('back').onclick = () => playScreen();
+}
+
+// ── 광고 안내 (설정 → 광고)
+function adsSheet() {
+  const o = document.createElement('div'); o.className = 'over';
+  o.innerHTML = `<div class="dim"></div><div class="sheet"><h2>광고 안내</h2><p class="lead">게임하는 동안 광고가 끼어들지 않아요.</p>
+  <ul class="checks"><li>판 중간에는 광고가 없어요</li><li>상이 차려지는 축하 화면도 끝까지 봐요. 광고는 '다음 판'을 누른 뒤에만 가끔 나와요</li><li>광고 때문에 보상이 사라지지 않아요</li><li>한 번 결제하면 광고가 계속 꺼져요. 구독이 아니에요</li></ul>
+  <div class="price"><span>광고 끄기 (한 번 결제)</span><b>가격 정하는 중</b></div>
+  <button class="btn pri" style="width:100%">광고 끄기</button>
+  <a class="link" href="#" id="later">나중에 할게요</a></div>`;
+  app.appendChild(o);
+  o.querySelector('#later').onclick = (e) => { e.preventDefault(); o.remove(); };
+  o.querySelector('.dim').onclick = () => o.remove();
+}
+
+// ── 시작 (캡처용 상태: s=play 는 몇 짝 뺀 모습)
+T = deal();
+if (S === 'book') bookScreen();
+else {
+  playScreen();
+  if (S !== 'clear-live') {
+    // 보기 좋은 중간 상태: 5짝 빼고, 하나 고르고, 연속 3
+    for (let n = 0; n < 5; n++) { const p = findPair(); if (p) p.forEach(t => (t.gone = true)); if (D === 'B' && p) fillSlot(p[0].k); }
+    drawBoard(); combo = 3; setCombo(3);
+    const p = findPair(); if (p) { sel = p[0]; drawBoard(); }
+    if (S === 'play' && Q.has('shot')) toast(D === 'A' ? 'ㄱ + ㅏ = 가' : D === 'B' ? '국 짝! 상에 올렸어요' : '국밥 짝!'), clearTimeout(toast.h), document.getElementById('toast').classList.add('on');
+  }
+  if (S === 'clear') clearScreen(false);
+  if (S === 'ads') adsSheet();
+  if (!Q.has('shot')) { combo = 0; setCombo(0); sel = null; T = deal(); drawBoard(); document.querySelectorAll('.slot').forEach(s => { s.classList.remove('on'); s.querySelector('.c').innerHTML = ''; }); }
+}
+</script>
+</body></html>

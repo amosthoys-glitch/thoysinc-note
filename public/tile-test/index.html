@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>타일 게임 두 가지 해 보기 — Thoys</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Inter:wght@700;800&display=swap" rel="stylesheet">
+<!-- 테스터용 한 장 (사용자 12/1 "A·B 둘 다 테스터에게 보여 줘"). 올릴 곳(안): www.thoysinc.com/tile-test/ — 사용자 "공개" 뒤 블로그 세션.
+     게임은 같은 폴더 play.html(?d=A|B&test=1)·art.js. 답은 Web3Forms → info 메일. 이름·연락처 안 받음.
+     바탕·칸: 디자인 시스템 안 2(흰 바탕 + 2px #6B7480). -->
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#fff;height:100%}
+body{font-family:'Noto Sans KR','Apple SD Gothic Neo',sans-serif;color:#1E1A16;font-size:19px;line-height:1.6;word-break:keep-all;-webkit-font-smoothing:antialiased}
+:lang(en) body{word-break:normal}
+button{font:inherit;color:inherit}
+.wrap{max-width:480px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid #E0DCD6}
+header .logo{width:30px;height:30px;border-radius:8px;background:#1F5FA8;display:grid;place-items:center;flex:none}
+header .logo svg{width:18px;height:18px}
+header b{flex:1;font-size:17px}
+header .step{font-size:15px;font-weight:700;color:#4A4038}
+.lang{height:40px;min-width:48px;padding:0 12px;border-radius:999px;border:2px solid #6B7480;background:#fff;font-weight:800;font-size:15px}
+main{flex:1;display:flex;flex-direction:column}
+section{padding:22px 18px 120px}
+h1{font-size:28px;line-height:1.3;margin:0 0 10px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:21px;line-height:1.4;margin:0 0 10px;font-weight:800}
+p{margin:0 0 12px}
+.muted{color:#4A4038}
+.card{border:2px solid #6B7480;border-radius:18px;padding:14px 16px;margin:12px 0}
+.games{display:grid;gap:10px;margin:14px 0}
+.g{display:flex;gap:12px;align-items:center;border:2px solid #6B7480;border-radius:18px;padding:12px 14px}
+.g .art{display:flex;flex:none}.g .art svg{width:40px;height:40px}
+.g b{display:block;font-size:19px}.g span{font-size:16px;color:#4A4038}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 14px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #E0DCD6}
+.bar .in{max-width:452px;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.btn{width:100%;min-height:60px;border-radius:16px;border:2px solid #1E1A16;background:#fff;font-size:20px;font-weight:800;cursor:pointer}
+.btn.pri{background:#1F5FA8;border-color:#1F5FA8;color:#fff}
+.btn:disabled{opacity:.45}
+.hint{font-size:15px;color:#4A4038;text-align:center;margin:0}
+/* 게임 화면 */
+.gamehead{padding:10px 16px 6px;border-bottom:1px solid #E0DCD6}
+.gamehead b{font-size:19px}
+.gamehead p{margin:2px 0 0;font-size:16px;color:#4A4038;line-height:1.45}
+.frame{flex:1;position:relative}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.done-tag{display:inline-block;margin-left:6px;padding:1px 10px;border-radius:999px;background:#E2F2E7;color:#1D6B3A;font-size:15px;font-weight:800}
+/* 질문 */
+fieldset{border:0;margin:0 0 22px;padding:0}
+legend{font-size:20px;font-weight:800;line-height:1.4;margin-bottom:10px;padding:0}
+legend small{display:block;font-size:15px;font-weight:600;color:#4A4038}
+.opts{display:grid;gap:8px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .box{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 14px;border:2px solid #6B7480;border-radius:14px;font-weight:700;font-size:18px;line-height:1.3}
+.opt .box::before{content:"";flex:none;width:24px;height:24px;border-radius:50%;border:2px solid #6B7480;background:#fff}
+.opt input:checked + .box{border-color:#1F5FA8;background:#EAF1FB;box-shadow:inset 0 0 0 1px #1F5FA8}
+.opt input:checked + .box::before{border-color:#1F5FA8;background:#1F5FA8;box-shadow:inset 0 0 0 4px #fff}
+.opt input:focus-visible + .box{outline:3px solid #1F5FA8;outline-offset:2px}
+.opt small{display:block;font-size:14.5px;font-weight:600;color:#4A4038}
+textarea{width:100%;min-height:96px;border:2px solid #6B7480;border-radius:14px;padding:12px;font:inherit;font-size:18px;resize:vertical}
+.err{color:#A11F1F;font-weight:800;font-size:16px;text-align:center;margin:0}
+.hp{position:absolute;left:-9999px}
+[hidden]{display:none!important}
+</style></head>
+<body>
+<div class="wrap">
+  <header><span class="logo"><svg viewBox="0 0 30 30" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5c3.5 1.6 7.3-1 11.2-5.6 3.9 4.6 7.7 7.2 11.2 5.6M12 26H9a1.7 1.7 0 0 1-1.7-1.7V17M23.6 17v7.4A1.7 1.7 0 0 1 22 26h-3.2v-5.2a3.2 3.2 0 0 0-6.3 0V26"/></svg></span>
+    <b data-t="brand">Thoys 게임 해 보기</b><span class="step" id="step"></span><button class="lang" id="lang" type="button">EN</button></header>
+  <main id="main"></main>
+</div>
+<div class="bar"><div class="in"><button class="btn pri" id="go" type="button"></button><p class="hint" id="hint"></p></div></div>
+<script>
+(function () {
+  // 답 받는 곳: 매장 리포트 소개 페이지와 같은 Web3Forms 공개 키(운영자 메일 info@thoysinc.com)
+  var ACCESS_KEY = 'e1003a6e-e369-42fc-a82e-2fc405cf90e7';
+  var ORDER = Math.random() < 0.5 ? ['A', 'B'] : ['B', 'A'];   // 사람마다 먼저 하는 게임을 무작위로
+  var lang = /^en/i.test(new URLSearchParams(location.search).get('lang') || '') ? 'en' : 'ko';
+  var stage = 0;            // 0 안내, 1 첫 게임, 2 둘째 게임, 3 질문, 4 고마워요
+  var R = { A: { sec: 0, cleared: false, best: 0 }, B: { sec: 0, cleared: false, best: 0 } };
+  var t0 = 0, sending = false;
+  var ART = {
+    A: '<svg viewBox="0 0 64 64" stroke="#3A2E26" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><text x="32" y="47" text-anchor="middle" font-family="serif" font-weight="900" font-size="44" fill="#1F4F8F" stroke="none">가</text></svg>',
+    B: '<svg viewBox="0 0 64 64" stroke="#3A2E26" stroke-width="2.5" stroke-linejoin="round"><ellipse cx="32" cy="40" rx="26" ry="14" fill="#9A6233"/><circle cx="22" cy="36" r="8" fill="#fff"/><circle cx="40" cy="34" r="8" fill="#C8463A"/><circle cx="32" cy="46" r="7" fill="#fff"/></svg>'
+  };
+  var S = {
+    ko: {
+      brand: 'Thoys 게임 해 보기', step: function (n) { return n + ' / 3'; },
+      name: { A: '짝꿍 한 상', B: '한 상 차림' },
+      rule: { A: '같은 그림이 아니라 어울리는 짝을 맞춰요. (숟가락↔젓가락, ㄱ+ㅏ=가)', B: '같은 그림 두 개를 맞추면 그릇이 상에 올라가요.' },
+      introH: '한국 타일 게임 두 가지를 해 봐 주세요',
+      intro: ['아직 만드는 중인 게임이에요. 두 게임을 한 판씩 해 보시고, 어느 쪽이 더 재미있었는지 알려 주세요.', '시간 제한은 없어요. 다 못 깨도 아래 버튼으로 넘어가면 돼요.', '이름·연락처는 받지 않아요. 3분쯤 걸려요.'],
+      firstTag: '먼저', start: '시작하기', startHint: '게임 두 개 → 질문 4개',
+      next: '다음으로', nextHint: '다 못 깨도 아래 버튼으로 넘어가요.', cleared: '깼어요',
+      gameN: function (i) { return '게임 ' + i; },
+      qH: '마지막으로 4가지만 물어볼게요',
+      q1: '어느 쪽이 더 재미있었나요?', q2: '계속하고 싶은 쪽은요?', q3: '한국 그림·한글이 좋았나요?', q4: '나이대를 골라 주세요', q5: '한 줄 의견 (선택)',
+      same: '비슷해요', both: '둘 다', neither: '둘 다 아니에요',
+      good: '좋았어요', soso: '상관없어요', bad: '별로였어요',
+      ages: ['20대', '30대', '40대', '50대', '60대', '70대 이상'],
+      played: function (i) { return i === 0 ? '처음에 한 게임' : '두 번째로 한 게임'; },
+      ph: '좋았던 점, 어려웠던 점 등', send: '답 보내기', sendHint: '이름·연락처 없이 답만 보내요',
+      need: '1~4번을 모두 골라 주세요', sendingT: '보내는 중…', fail: '보내지 못했어요. 잠시 뒤 다시 눌러 주세요.',
+      thanksH: '고맙습니다!', thanks: '보내 주신 답은 게임을 고르는 데만 써요.', again: '한 번 더 해 보기'
+    },
+    en: {
+      brand: 'Try Thoys games', step: function (n) { return n + ' / 3'; },
+      name: { A: 'Matching Pairs Table', B: 'Set the Table' },
+      rule: { A: 'Match tiles that go together, not the same picture. (spoon↔chopsticks, ㄱ+ㅏ=가)', B: 'Match two of the same picture and a dish goes on the table.' },
+      introH: 'Please try two Korean tile games',
+      intro: ['These games are still in progress. Play one round of each and tell us which one you enjoyed more.', 'No time limit. If you can\'t finish, just tap the button below to move on. The games are in Korean, but you can play by the pictures.', 'We don\'t ask for your name or contact. About 3 minutes.'],
+      firstTag: 'first', start: 'Start', startHint: '2 games → 4 questions',
+      next: 'Next', nextHint: 'Not finished? Tap the button below to move on.', cleared: 'Cleared',
+      gameN: function (i) { return 'Game ' + i; },
+      qH: 'Just 4 quick questions',
+      q1: 'Which one was more fun?', q2: 'Which one would you keep playing?', q3: 'Did you like the Korean pictures and Hangul?', q4: 'Your age group', q5: 'One-line comment (optional)',
+      same: 'About the same', both: 'Both', neither: 'Neither',
+      good: 'Liked it', soso: 'Doesn\'t matter', bad: 'Not really',
+      ages: ['20s', '30s', '40s', '50s', '60s', '70+'],
+      played: function (i) { return i === 0 ? 'the one you played first' : 'the one you played second'; },
+      ph: 'What you liked, what was hard…', send: 'Send answers', sendHint: 'Answers only — no name or contact',
+      need: 'Please answer questions 1–4', sendingT: 'Sending…', fail: 'Couldn\'t send. Please try again in a moment.',
+      thanksH: 'Thank you!', thanks: 'Your answers are used only to choose which game to make.', again: 'Play again'
+    }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var main = $('main'), go = $('go'), hint = $('hint'), step = $('step');
+  function L() { return S[lang]; }
+
+  function render() {
+    var s = L();
+    document.documentElement.lang = lang;
+    document.title = lang === 'ko' ? '타일 게임 두 가지 해 보기 — Thoys' : 'Try two tile games — Thoys';
+    document.querySelector('[data-t=brand]').textContent = s.brand;
+    $('lang').textContent = lang === 'ko' ? 'EN' : '한국어';
+    $('lang').hidden = stage === 1 || stage === 2;   // 게임 중에는 언어 버튼을 숨겨요(판이 다시 시작되지 않게)
+    step.textContent = stage >= 1 && stage <= 3 ? s.step(stage) : '';
+    go.disabled = false; go.hidden = false;
+    if (stage === 0) {
+      main.innerHTML = '<section><h1>' + s.introH + '</h1>' + s.intro.map(function (p) { return '<p class="muted">' + p + '</p>'; }).join('') +
+        '<div class="games">' + ORDER.map(function (d, i) { return '<div class="g"><span class="art">' + ART[d] + '</span><div><b>' + s.gameN(i + 1) + ' · ' + s.name[d] + '</b><span>' + s.rule[d] + '</span></div></div>'; }).join('') + '</div></section>';
+      go.textContent = s.start; hint.textContent = s.startHint;
+    } else if (stage === 1 || stage === 2) {
+      var d = ORDER[stage - 1];
+      main.innerHTML = '<div class="gamehead"><b>' + s.gameN(stage) + ' · ' + s.name[d] + '</b><span class="done-tag" id="done" hidden>✓ ' + s.cleared + '</span><p>' + s.rule[d] + ' <b style="font-size:16px">' + s.nextHint + '</b></p></div>' +
+        '<div class="frame"><iframe title="' + s.name[d] + '" src="play.html?d=' + d + '&test=1"></iframe></div>';
+      go.textContent = s.next + ' →'; hint.textContent = s.nextHint;
+      t0 = Date.now();
+      document.body.style.paddingBottom = '0';
+      hint.hidden = true;
+      main.style.flex = 'none';   // 아래 고정 버튼 밑으로 판이 들어가지 않게
+      main.style.height = 'calc(100dvh - ' + (document.querySelector('header').offsetHeight + document.querySelector('.bar').offsetHeight) + 'px)';
+    } else if (stage === 3) {
+      main.style.height = ''; main.style.flex = ''; hint.hidden = false;
+      var opt = function (name, val, label, sub) { return '<label class="opt"><input type="radio" name="' + name + '" value="' + val + '"><span class="box"><span>' + label + (sub ? '<small>' + sub + '</small>' : '') + '</span></span></label>'; };
+      var ab = function (name, extra) { return ORDER.map(function (d, i) { return opt(name, d, s.name[d], s.played(i)); }).join('') + extra; };
+      main.innerHTML = '<section><h1>' + s.qH + '</h1><form id="f" novalidate>' +
+        '<fieldset><legend>1. ' + s.q1 + '</legend><div class="opts">' + ab('fun', opt('fun', 'same', s.same)) + '</div></fieldset>' +
+        '<fieldset><legend>2. ' + s.q2 + '</legend><div class="opts">' + ab('keep', opt('keep', 'both', s.both) + opt('keep', 'neither', s.neither)) + '</div></fieldset>' +
+        '<fieldset><legend>3. ' + s.q3 + '</legend><div class="opts">' + opt('korean', 'good', s.good) + opt('korean', 'soso', s.soso) + opt('korean', 'bad', s.bad) + '</div></fieldset>' +
+        '<fieldset><legend>4. ' + s.q4 + '</legend><div class="opts two">' + s.ages.map(function (a, i) { return opt('age', ['20s', '30s', '40s', '50s', '60s', '70+'][i], a); }).join('') + '</div></fieldset>' +
+        '<fieldset><legend>5. ' + s.q5 + '</legend><textarea name="comment" maxlength="300" placeholder="' + s.ph + '"></textarea></fieldset>' +
+        '<label class="hp" aria-hidden="true">Leave empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label>' +
+        '<p class="err" id="err" hidden></p></form></section>';
+      go.textContent = s.send; hint.textContent = s.sendHint;
+    } else {
+      main.innerHTML = '<section style="text-align:center;padding-top:60px"><h1>' + s.thanksH + '</h1><p class="muted">' + s.thanks + '</p></section>';
+      go.textContent = s.again; hint.textContent = '';
+    }
+    window.scrollTo(0, 0);
+  }
+
+  function leaveGame() {
+    var d = ORDER[stage - 1];
+    R[d].sec += Math.round((Date.now() - t0) / 1000);
+  }
+
+  function submit() {
+    var s = L(), f = $('f'), err = $('err');
+    var v = function (n) { var x = f.querySelector('input[name="' + n + '"]:checked'); return x ? x.value : ''; };
+    var data = { fun: v('fun'), keep: v('keep'), korean: v('korean'), age: v('age') };
+    if (!data.fun || !data.keep || !data.korean || !data.age) { err.textContent = s.need; err.hidden = false; err.scrollIntoView({ block: 'center' }); return; }
+    if (sending) return; sending = true; go.disabled = true; go.textContent = s.sendingT; err.hidden = true;
+    var body = {
+      access_key: ACCESS_KEY,
+      subject: '[타일 테스트] 재미 ' + data.fun + ' · 계속 ' + data.keep + ' · ' + data.age,
+      from_name: 'Thoys 타일 테스트',
+      order: ORDER.join(' → '),
+      fun_more: data.fun, keep_playing: data.keep, korean_art: data.korean, age_group: data.age,
+      comment: f.comment.value.trim(),
+      A_cleared: R.A.cleared ? 'yes' : 'no', A_seconds: R.A.sec, A_best_combo: R.A.best,
+      B_cleared: R.B.cleared ? 'yes' : 'no', B_seconds: R.B.sec, B_best_combo: R.B.best,
+      page_language: lang,
+      botcheck: f.botcheck.checked
+    };
+    fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }); })
+      .then(function (j) { if (j && j.success) { stage = 4; render(); } else { throw 0; } })
+      .catch(function () { err.textContent = s.fail; err.hidden = false; go.disabled = false; go.textContent = s.send; })
+      .then(function () { sending = false; });
+  }
+
+  go.addEventListener('click', function () {
+    if (stage === 0) { stage = 1; render(); }
+    else if (stage === 1 || stage === 2) { leaveGame(); stage++; render(); }
+    else if (stage === 3) submit();
+    else { location.reload(); }
+  });
+  main.addEventListener('change', function () { var e = $('err'); if (e) e.hidden = true; });
+  $('lang').addEventListener('click', function () { lang = lang === 'ko' ? 'en' : 'ko'; render(); });
+  // 게임 안에서 판을 깨면 알려 줘요 → "깼어요" 표시, 판 깬 화면의 "다음으로"도 같은 일을 해요
+  window.addEventListener('message', function (e) {
+    var m = e.data || {};
+    if (m.src !== 'tile-play' || !(stage === 1 || stage === 2) || m.d !== ORDER[stage - 1]) return;
+    if (m.type === 'clear') { R[m.d].cleared = true; R[m.d].best = m.best || 0; var t = $('done'); if (t) t.hidden = false; }
+    if (m.type === 'next') { leaveGame(); stage++; render(); }
+  });
+  render();
+})();
+</script>
+</body></html>
