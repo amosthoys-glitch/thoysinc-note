@@ -41,7 +41,8 @@ figure{margin:0}
 /* 머리 */
 header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line2)}
 .top .wrap{display:flex;align-items:center;gap:10px;min-height:60px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:17px;flex:1;min-width:0;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:800;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden}
+.brand>span:not(.logo){overflow:hidden;text-overflow:ellipsis}
 .brand .logo{width:32px;height:32px;border-radius:9px;background:var(--acc);display:grid;place-items:center;flex:none}
 .brand .logo svg{width:19px;height:19px}
 .brand small{font-weight:600;color:var(--ink2);font-size:14px}
@@ -51,7 +52,8 @@ header.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px so
 .langs{display:flex;gap:4px;flex:none}
 .langs button{height:36px;min-width:40px;padding:0 9px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);font:700 14px var(--f-body);cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-@media (max-width:400px){html:not([lang="ko"]) .brand small{display:none}}
+/* 좁은 폭: "by Thoys" 숨김 — 한국어도 375px 에서 언어 버튼 밑으로 겹쳐서(11/30 공개 뒤 블로그 팀 확인) 모든 언어 420px 아래 */
+@media (max-width:420px){.brand small{display:none}}
 
 /* 버튼 */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--srs-btn-h);padding:8px 22px;border-radius:var(--srs-btn-radius);font:800 18px/1.25 var(--f-body);text-decoration:none;border:2px solid var(--ink);color:var(--ink);background:#fff;cursor:pointer;text-align:center}
@@ -191,7 +193,7 @@ footer a{color:var(--ink2)}
       <h1 data-t="h1">Clover 기록으로 <em>'이번 달 남는 돈'</em>을 휴대폰에서 언제든</h1>
       <span class="refresh">↻ <span data-t="refresh">매시간 새로</span></span>
       <p class="sub" data-t="sub">쓰시던 Clover 기록을 읽기만 해서 새는 곳을 한 화면으로 보여 드려요. 임대료 같은 고정비를 넣으시면 이번 달 남는 돈까지 나와요. 가격·메뉴·결제는 건드리지 않아요.</p>
-      <p class="price" data-t="price"><span class="it">카페·디저트 월 <b>$59</b></span> · <span class="it">음식점 월 <b>$99</b></span> · <span class="it">처음 설치 <b>$199</b>(한 번)</span></p>
+      <p class="price" data-t="price"><span class="it">카페·디저트 월 <b>$59</b> ·</span> <span class="it">음식점 월 <b>$99</b> ·</span> <span class="it">처음 설치 <b>$199</b>(한 번)</span></p>
       <div class="btns">
         <a class="btn pri" href="#demo" data-t="demo" data-track="hero_demo">무료 시연 신청</a>
         <a class="btn" href="#price" data-t="see">가격 보기</a>
@@ -365,7 +367,7 @@ footer a{color:var(--ink2)}
       h1:"<em>What you actually kept this month</em>, from your Clover records — on your phone anytime",
       refresh:"refreshed every hour",
       sub:"Store Report only reads your existing Clover records and shows where money leaks on one screen. Add rent and other fixed costs and it shows what you kept this month. It never touches prices, menus or payments.",
-      price:"<span class=\"it\">Cafés <b>$59</b>/mo</span> · <span class=\"it\">Restaurants <b>$99</b>/mo</span> · <span class=\"it\">one-time setup <b>$199</b></span>",
+      price:"<span class=\"it\">Cafés <b>$59</b>/mo ·</span> <span class=\"it\">Restaurants <b>$99</b>/mo ·</span> <span class=\"it\">one-time setup <b>$199</b></span>",
       under:"We start with sample screens (about 30 minutes). If you like, we can also show your own Clover data — you enter the key yourself, and if you don't sign up, the data on our laptop is deleted.",
       "ask-h2":"What owners ask first",
       q1:"What's left after delivery-app fees?", a1:"Enter your DoorDash and Uber Eats commission rates and you see sales after fees, app by app.",
@@ -413,7 +415,7 @@ footer a{color:var(--ink2)}
       h1:"<em>\"Tháng này còn lại bao nhiêu\"</em> — từ dữ liệu Clover của quán, xem trên điện thoại bất cứ lúc nào",
       refresh:"cập nhật mỗi giờ",
       sub:"Store Report chỉ đọc dữ liệu Clover bạn đang dùng và cho bạn thấy tiền đi đâu trên một màn hình. Nhập tiền thuê nhà và các chi phí cố định là thấy tháng này còn lại bao nhiêu. Không thay đổi giá, thực đơn hay thanh toán.",
-      price:"<span class=\"it\">Quán cà phê <b>$59</b>/tháng</span> · <span class=\"it\">Quán ăn <b>$99</b>/tháng</span> · <span class=\"it\">phí cài đặt một lần <b>$199</b></span>",
+      price:"<span class=\"it\">Quán cà phê <b>$59</b>/tháng ·</span> <span class=\"it\">Quán ăn <b>$99</b>/tháng ·</span> <span class=\"it\">phí cài đặt một lần <b>$199</b></span>",
       under:"Trước tiên chúng tôi cho bạn xem màn hình mẫu (khoảng 30 phút). Nếu muốn, có thể xem bằng dữ liệu Clover của quán bạn — bạn tự nhập khoá, và nếu không dùng, dữ liệu trên máy tính xách tay sẽ được xoá.",
       "ask-h2":"Chủ quán hay hỏi trước",
       q1:"Trừ phí ứng dụng giao hàng thì còn lại bao nhiêu?", a1:"Nhập tỷ lệ phí DoorDash, Uber Eats là thấy doanh thu sau phí theo từng ứng dụng.",
