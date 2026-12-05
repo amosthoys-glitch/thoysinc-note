@@ -17,7 +17,9 @@
      앱 사실(이름·한 줄·가격·상태·링크): report-maker/docs/apps-hub-facts.md(앱 팀 12/4). 매장 리포트 줄은 /store-report/ 원문.
      들어가는 앱 5개: Dollar Steps · 매장 리포트 · 가늠 · 시민권 20문항 · Blob Blaster. 빙고·뽁뽁이·moah 빼요(사용자 12/4 "빼").
      한국어는 아래 HTML, 영어는 맨 아래 스크립트의 T.en 한곳에 모았어요(store-report 페이지와 같은 방식).
-     App Store 배지는 Apple 공식 파일(img/badge-appstore-ko.svg · -en.svg)을 받아 넣어요. Play 배지는 없어요(모두 비공개 테스트).
+     App Store 배지는 Apple 공식 파일(img/badge-appstore-ko.svg · -en.svg)을 받아 넣어요. Apple 지침 "Use one App Store badge per layout"라서
+     배지는 Dollar Steps 칸 하나뿐이고, 시민권 20문항·Blob Blaster는 글자 버튼 "App Store에서 보기"예요(디자인 bb19c64). Play 배지는 없어요.
+     개인정보 처리방침은 바닥에 앱별 링크로 모았어요.
      캠페인 링크: pt=129781237(계정 공개 공급자 토큰, 마케팅 dollar-steps-campaign-links.md와 같음). ct로 칸별 집계. -->
 </head>
 <body>
@@ -88,8 +90,7 @@
       </div>
       <p class="price"><span class="tag free" data-t="free">무료</span><span data-t="free-line">무료 · 광고·결제 없음</span></p>
       <div class="acts">
-        <a class="appstore" href="https://apps.apple.com/us/app/civics-20-65-20-citizenship/id6839854026?pt=129781237&amp;ct=apps-hub-civics&amp;mt=8" data-track="cv_store"><img src="img/badge-appstore-ko.svg" data-badge onerror="this.parentNode.hidden=true" onload="this.parentNode.hidden=false" alt="App Store에서 다운로드" data-talt="badge-alt"></a>
-        <a class="more" href="https://apps.apple.com/us/app/civics-20-65-20-citizenship/id6839854026?pt=129781237&amp;ct=apps-hub-civics-more&amp;mt=8" data-t="more" data-track="cv_more">자세히</a>
+        <a class="btn store" href="https://apps.apple.com/us/app/civics-20-65-20-citizenship/id6839854026?pt=129781237&amp;ct=apps-hub-civics&amp;mt=8" data-t="store-view" data-track="cv_store">App Store에서 보기</a>
       </div>
     </article>
   </div>
@@ -106,25 +107,24 @@
       </div>
       <p class="price"><span class="tag free" data-t="free">무료</span><span data-t="free-line">무료 · 광고·결제 없음</span></p>
       <div class="acts">
-        <a class="appstore" href="https://apps.apple.com/us/app/blob-blaster-auto-fire-arcade/id6839854389?pt=129781237&amp;ct=apps-hub-blob&amp;mt=8" data-track="bb_store"><img src="img/badge-appstore-ko.svg" data-badge onerror="this.parentNode.hidden=true" onload="this.parentNode.hidden=false" alt="App Store에서 다운로드" data-talt="badge-alt"></a>
+        <a class="btn store" href="https://apps.apple.com/us/app/blob-blaster-auto-fire-arcade/id6839854389?pt=129781237&amp;ct=apps-hub-blob&amp;mt=8" data-t="store-view" data-track="bb_store">App Store에서 보기</a>
         <a class="more" href="https://app.thoysinc.com/blob-blaster/en/" data-t="more" data-track="bb_more">자세히</a>
       </div>
     </article>
   </div>
 </div></section>
-<!-- ⑤ 개인정보 처리방침 — 앱별로 한곳에 모음(컨트롤러 12/4 전달) -->
-<section class="sec privacy"><div class="wrap">
-  <h2 data-t="privacy">개인정보 처리방침</h2>
-  <ul class="plist">
-      <li><a class="small" href="https://app.thoysinc.com/dollar-steps/privacy.html" data-href-en="https://app.thoysinc.com/dollar-steps/en/privacy.html">Dollar Steps</a></li>
-      <li><a class="small" href="https://app.thoysinc.com/privacy.html" data-href-en="https://app.thoysinc.com/en/privacy.html"><span data-t="gn-name">가늠</span></a></li>
-      <li><a class="small" href="https://app.thoysinc.com/civics20/privacy.html" data-href-en="https://app.thoysinc.com/civics20/en/privacy.html"><span data-t="cv-name">시민권 20문항</span></a></li>
-      <li><a class="small" href="https://app.thoysinc.com/blob-blaster/privacy.html" data-href-en="https://app.thoysinc.com/blob-blaster/en/privacy.html">Blob Blaster</a></li>
-  </ul>
-</div></section>
 </main>
 
-<footer><div class="wrap">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</div></footer>
+<footer><div class="wrap">
+  <p class="pv"><b data-t="pv-h">개인정보 처리방침</b>
+    <a href="https://app.thoysinc.com/dollar-steps/privacy.html" data-href-en="https://app.thoysinc.com/dollar-steps/en/privacy.html">Dollar Steps</a>
+    <a href="https://app.thoysinc.com/privacy.html" data-href-en="https://app.thoysinc.com/en/privacy.html" data-t="gn-name">가늠</a>
+    <a href="https://app.thoysinc.com/civics20/privacy.html" data-href-en="https://app.thoysinc.com/civics20/en/privacy.html" data-t="cv-name">시민권 20문항</a>
+    <a href="https://app.thoysinc.com/blob-blaster/privacy.html" data-href-en="https://app.thoysinc.com/blob-blaster/en/privacy.html">Blob Blaster</a></p>
+  <!-- Apple 배지를 쓰면 Apple 상표 표시를 페이지에 한 번(App Store Marketing Guidelines) -->
+  <p class="tm">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+  <p>Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</p>
+</div></footer>
 
 <script>
 // 방문 통계: thoysinc.com 다른 페이지와 같은 Application Insights(appi-thoysinc-note)로 보냅니다.
@@ -177,7 +177,8 @@
     'gn-status': 'Use it on the web now · App Store in review · Android in testing', 'gn-web': 'Use on the web',
     'cv-name': 'Civics 20', 'cv-one': 'Unofficial 65/20 study guide',
     'free-line': 'Free · no ads, no purchases',
-    'bb-one': 'Drag, dodge, pop the blobs'
+    'bb-one': 'Drag, dodge, pop the blobs',
+    'store-view': 'View on the App Store', 'pv-h': 'Privacy policies'
   } };
   var nodes = document.querySelectorAll('[data-t]');
   var alts = document.querySelectorAll('[data-talt]');

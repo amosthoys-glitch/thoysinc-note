@@ -58,6 +58,8 @@ header.top .brand img { height: 26px; width: auto; display: block; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; }
 .btn.web { background: var(--ink); color: #fff; }
 .btn.demo { background: #fff; color: var(--sr); }
+/* 글자 버튼 "App Store에서 보기" — 배지는 페이지에 하나뿐(Apple 지침)이라 나머지 앱은 이 버튼 */
+.btn.store { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
 /* App Store 배지 — Apple 공식 검은 배지 파일 그대로(바꾸지 않음). 높이 40px, 둘레 10px(높이의 1/4) 비움 */
 .appstore { display: inline-block; margin: 10px 10px 10px 0; line-height: 0; }
 .appstore img { height: 40px; width: auto; display: block; }
@@ -79,13 +81,14 @@ header.top .brand img { height: 26px; width: auto; display: block; }
 
 /* 배지 파일이 없거나 안 열리면 배지 링크를 숨김(빈 그림 대신) */
 .appstore[hidden] { display: none; }
-/* 개인정보 처리방침 모음 */
-.privacy h2 { font-size: 20px; }
-.plist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
-.plist .small { font-size: 15px; }
 
 footer { border-top: 1px solid var(--hair); margin-top: 24px; }
 footer .wrap { padding-block: 20px 36px; font-size: 14px; color: var(--muted); }
+footer p { margin: 0 0 8px; }
+footer .pv { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
+footer .pv b { color: var(--ink); margin-right: 4px; }
+footer .pv a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
+footer .tm { font-size: 12px; }
 
 @media (max-width: 760px) {
   .intro { padding-block: 24px 4px; }
