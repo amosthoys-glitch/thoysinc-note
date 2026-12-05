@@ -1,0 +1,96 @@
+/* thoysinc.com/apps — Thoys 앱 모음 (A안 확정, 사용자 12/4 "A안으로 해")
+   원본: dev/thoys-design mockups/2026-12-04-apps-hub/handoff/apps/apps.css — 고칠 때는 디자인 팀 원본을 고친 뒤 다시 복사해요.
+   밝은 화면만. 대비는 흰 바탕 #FFFFFF 기준(WCAG). */
+:root {
+  --font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  --bg: #FFFFFF;
+  --ink: #191F28;        /* 본문·제목 16.9:1 */
+  --ink2: #38414D;       /* 한 줄 소개 11.0:1 */
+  --muted: #434C58;      /* 상태·작은 글 8.70:1 */
+  --line: #6B7480;       /* 칸 테두리 2px 4.74:1 */
+  --hair: #D3D9E0;       /* 머리·바닥 구분선(칸 아님) */
+  --ds: #154FAE;         /* Dollar Steps 칸 테두리 7.60:1, "유료 기능" 꼬리표 바탕(흰 글씨 7.60:1) */
+  --ds-soft: #E7EFFC;    /* Dollar Steps 칸 면(위 글자 14.31:1) */
+  --sr: #94401D;         /* 사장님 띠 바탕(흰 글씨 6.98:1) — 매장 리포트 페이지 강조 글자 색 */
+  --sr-sub: #FFE3D3;     /* 띠 위 설명 글자 5.71:1 */
+  --free: #1D6B3A; --free-bg: #E2F2E7;  /* "무료" 꼬리표 5.62:1 */
+  --radius: 18px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ds); outline-offset: 2px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+/* 머리 */
+header.top { border-bottom: 1px solid var(--hair); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+header.top .brand { display: inline-flex; align-items: center; min-height: 44px; }
+header.top .brand img { height: 26px; width: auto; display: block; }
+.langs { display: flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.langs button { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink2); background: #fff; border: 0; padding: 0 16px; min-height: 44px; cursor: pointer; }
+.langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+
+/* 제목 */
+.intro { padding-block: 36px 8px; }
+.intro h1 { margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em; }
+.sec { padding-block: 28px; }
+.sec h2 { margin: 0 0 16px; font-size: 24px; letter-spacing: -0.01em; }
+
+/* 앱 카드 — 흰 칸 + 2px 테두리(바탕과 4.74:1), 그림자 없음 */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.card { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.card .head { display: flex; gap: 14px; align-items: center; }
+.card .ic { width: 64px; height: 64px; border-radius: 15px; flex: none; display: block; border: 1px solid var(--hair); }
+.card h3 { margin: 0; font-size: 21px; line-height: 1.3; }
+.one { margin: 0; font-size: 17px; color: var(--ink2); }
+.one:empty { display: none; }
+.price { margin: 0; font-size: 15px; font-weight: 600; }
+.tag { display: inline-block; font-size: 13px; font-weight: 800; border-radius: 6px; padding: 1px 8px; margin-right: 6px; vertical-align: 1px; }
+.tag.paid { background: var(--ds); color: #fff; }
+.tag.free { background: var(--free-bg); color: var(--free); border: 1px solid var(--free); }
+.status { margin: 0; font-size: 14px; color: var(--muted); }
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: auto; padding-top: 4px; }
+.more { font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+.small { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; }
+.btn.web { background: var(--ink); color: #fff; }
+.btn.demo { background: #fff; color: var(--sr); }
+/* App Store 배지 — Apple 공식 검은 배지 파일 그대로(바꾸지 않음). 높이 40px, 둘레 10px(높이의 1/4) 비움 */
+.appstore { display: inline-block; margin: 10px 10px 10px 0; line-height: 0; }
+.appstore img { height: 40px; width: auto; display: block; }
+
+/* Dollar Steps 큰 칸 */
+.feat { border-color: var(--ds); background: var(--ds-soft); }
+.feat h3 { font-size: 26px; }
+.feat .ic { width: 88px; height: 88px; border-radius: 20px; }
+
+/* 가게 사장님 띠 */
+.band { background: var(--sr); color: #fff; }
+.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding-block: 28px; }
+.band .kick { font-size: 14px; font-weight: 800; letter-spacing: .04em; color: var(--sr-sub); margin: 0; }
+.band h2 { margin: 2px 0 6px; font-size: 26px; line-height: 1.3; }
+.band p { margin: 0; color: var(--sr-sub); }
+.band .price { color: #fff; margin-top: 8px; }
+.band .acts { margin: 0; padding: 0; }
+.band .more { color: #fff; }
+
+/* 배지 파일이 없거나 안 열리면 배지 링크를 숨김(빈 그림 대신) */
+.appstore[hidden] { display: none; }
+/* 개인정보 처리방침 모음 */
+.privacy h2 { font-size: 20px; }
+.plist { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 24px; }
+.plist .small { font-size: 15px; }
+
+footer { border-top: 1px solid var(--hair); margin-top: 24px; }
+footer .wrap { padding-block: 20px 36px; font-size: 14px; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .intro { padding-block: 24px 4px; }
+  .intro h1 { font-size: 28px; }
+  .cards { grid-template-columns: 1fr; }
+  .band .wrap { grid-template-columns: 1fr; }
+  .feat .ic { width: 72px; height: 72px; }
+}
