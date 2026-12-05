@@ -235,9 +235,9 @@ footer a{color:var(--ink2)}
           <li data-t="r3">메뉴별 원가: 레시피(재료·양)를 넣으면 자동 계산, 재료 값이 바뀌면 남는 돈도 바뀌어요</li>
           <li data-t="r4">팁 나누기: 가게 방식(4가지 중)대로 자동 계산</li>
           <li data-t="r5">시간대별 매출과 인력: 사람이 남거나 모자란 시간 찾기</li>
-          <li data-t="r6">영수증 사진 읽기 월 60장 포함</li>
+          <li data-t="r6">영수증 사진 AI 읽기: 쓴 만큼 따로(금액은 상담 때 안내)</li>
         </ul>
-        <p class="small" data-t="plan-small">처음 설치 $199(한 번) · 결제 방법·기간·환불·세금은 상담 뒤 정해요 · Clover 요금제는 그대로예요</p>
+        <p class="small" data-t="plan-small">처음 설치 $199(한 번) · 가게 전용 서버 약 $14/월은 사장님 카드로 DigitalOcean에 직접 · 사용료는 Zelle·현금·체크로 받아요 · 기간·환불·세금은 상담 뒤 정해요 · Clover 요금제는 그대로예요</p>
       </div>
       <div class="card plan" id="plan-c" role="tabpanel" aria-labelledby="tab-c" hidden>
         <h3><span data-t="tab-c">카페·디저트</span><span class="p" data-t="c-p">$59<small>/월 · 매장 한 곳</small></span></h3>
@@ -246,9 +246,9 @@ footer a{color:var(--ink2)}
           <li data-t="c2">메뉴별 남는 돈: 재료·포장 뺀 뒤, 많이 팔리는데 덜 남는 메뉴 찾기</li>
           <li data-t="c3">토핑 추가 비율: 직원별 비교</li>
           <li data-t="c4">배달 수수료 뺀 진짜 이익(앱 수수료율을 넣거나 정산 파일을 올리시면)</li>
-          <li data-t="c5">영수증 사진 읽기 월 60장 포함</li>
+          <li data-t="c5">영수증 사진 AI 읽기: 쓴 만큼 따로(금액은 상담 때 안내)</li>
         </ul>
-        <p class="small" data-t="plan-small">처음 설치 $199(한 번) · 결제 방법·기간·환불·세금은 상담 뒤 정해요 · Clover 요금제는 그대로예요</p>
+        <p class="small" data-t="plan-small">처음 설치 $199(한 번) · 가게 전용 서버 약 $14/월은 사장님 카드로 DigitalOcean에 직접 · 사용료는 Zelle·현금·체크로 받아요 · 기간·환불·세금은 상담 뒤 정해요 · Clover 요금제는 그대로예요</p>
       </div>
     </div>
   </div>
@@ -383,10 +383,10 @@ footer a{color:var(--ink2)}
       r3:"Recipe-based cost per menu item that updates with ingredient prices",
       r4:"Tip splitting in your store's method",
       r5:"Sales and labor by hour",
-      r6:"60 receipt photos read per month included",
+      r6:"AI receipt reading: billed by use (we quote it when we talk)",
       c1:"Waste and loss by reason", c2:"What each item really earns", c3:"Topping attach rate by staff",
-      c4:"True profit after delivery fees (enter app commission rates or upload settlement files)", c5:"60 receipt photos read per month included",
-      "plan-small":"One-time setup $199 · Payment method, term, refunds and taxes are decided after we talk · Your Clover plan stays the same",
+      c4:"True profit after delivery fees (enter app commission rates or upload settlement files)", c5:"AI receipt reading: billed by use (we quote it when we talk)",
+      "plan-small":"One-time setup $199 · Your own server (about $14/month) is paid with your card directly to DigitalOcean · We accept Zelle, cash or check · Term, refunds and taxes are decided after we talk · Your Clover plan stays the same",
       "math-h2":"In numbers",
       m1:"<b>Cut your food-cost ratio by just 1 percentage point</b><br>For a store with $60,000 in monthly sales, that's <b>$600</b> a month, <b>$7,200</b> a year",
       m2:"<b>One less person for one slow hour a day</b><br>Assuming $15/hour and 30 days: <b>$450</b> a month",
@@ -431,10 +431,10 @@ footer a{color:var(--ink2)}
       r3:"Giá vốn từng món theo công thức (nguyên liệu, định lượng), tự đổi khi giá nguyên liệu đổi",
       r4:"Chia tiền tip theo cách của quán (4 cách)",
       r5:"Doanh thu và nhân sự theo giờ",
-      r6:"Đã gồm đọc 60 ảnh hoá đơn mỗi tháng",
+      r6:"Đọc ảnh hoá đơn bằng AI: tính theo số lượng dùng (báo giá khi tư vấn)",
       c1:"Lượng làm ra, bỏ đi và thiệt hại theo lý do", c2:"Mỗi món thật sự còn lại bao nhiêu", c3:"Tỷ lệ mua thêm topping theo nhân viên",
-      c4:"Lợi nhuận thật sau phí giao hàng (khi nhập tỷ lệ phí ứng dụng hoặc tải tệp quyết toán lên)", c5:"Đã gồm đọc 60 ảnh hoá đơn mỗi tháng",
-      "plan-small":"Phí cài đặt một lần $199 · Cách thanh toán, thời hạn, hoàn tiền, thuế sẽ thống nhất sau khi tư vấn · Gói Clover giữ nguyên",
+      c4:"Lợi nhuận thật sau phí giao hàng (khi nhập tỷ lệ phí ứng dụng hoặc tải tệp quyết toán lên)", c5:"Đọc ảnh hoá đơn bằng AI: tính theo số lượng dùng (báo giá khi tư vấn)",
+      "plan-small":"Phí cài đặt một lần $199 · Máy chủ riêng của quán (khoảng $14/tháng) chủ quán trả trực tiếp cho DigitalOcean bằng thẻ · Phí dùng nhận bằng Zelle, tiền mặt hoặc séc · Thời hạn, hoàn tiền, thuế sẽ thống nhất sau khi tư vấn · Gói Clover giữ nguyên",
       "math-h2":"Tính thử",
       m1:"<b>Giảm tỷ lệ nguyên liệu 1%p</b><br>Quán doanh thu $60,000/tháng còn thêm <b>$600</b>/tháng, <b>$7,200</b>/năm",
       m2:"<b>Bớt một người trong một giờ vắng mỗi ngày</b><br>Giả định $15/giờ, 30 ngày: <b>$450</b>/tháng",
