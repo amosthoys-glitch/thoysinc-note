@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Inter:wght@700;800&family=Be+Vietnam+Pro:wght@500;700;800&display=swap">
-<link rel="stylesheet" href="store-report-site.css">
+<link rel="stylesheet" href="/store-report/store-report-site.css">
 <!-- 소개 페이지 방향 2 '한국어 사장님 상담형'(사용자 11/30 "소개 페이지는 2번으로 해").
      모양: 디자인 팀 thoys-design 085dc60 — 토큰 store-report-site.css(--srs-*, tokens/apps 복사본, 바꿀 땐 원본을 고친 뒤 다시 복사),
            본보기 mockups/2026-11-30-store-report-site/site-d2.html, 줄 깨짐 고친 법 5가지 HANDOFF-d2.md.
@@ -213,7 +213,7 @@ footer a{color:var(--ink2)}
       <div class="card qa"><h3 data-t="q4">화면은 한국어예요?</h3><p data-t="a4">한국어 · English · Tiếng Việt 중에서 골라요.</p></div>
     </div>
     <figure class="shot">
-      <div class="phone"><img data-img="home" src="img/sample-home-ko.webp" width="540" height="1169" alt="휴대폰 첫 화면 예시 — 가짜 음식점 샘플 데이터" data-talt="alt-home"></div>
+      <div class="phone"><img data-img="home" src="/store-report/img/sample-home-ko.webp" width="540" height="1169" alt="휴대폰 첫 화면 예시 — 가짜 음식점 샘플 데이터" data-talt="alt-home"></div>
       <figcaption class="cap" data-t="cap"><span class="tag">샘플 데이터</span> — 실제 가게 숫자가 아니에요</figcaption>
     </figure>
   </div>
@@ -477,7 +477,7 @@ footer a{color:var(--ink2)}
     nodes.forEach(function(n){ var k = n.getAttribute('data-t'); if (d[k] != null) n.innerHTML = d[k]; });
     phs.forEach(function(n){ var k = n.getAttribute('data-tph'); if (d[k] != null) n.setAttribute('placeholder', d[k]); });
     alts.forEach(function(n){ var k = n.getAttribute('data-talt'); if (d[k] != null) n.setAttribute('alt', d[k]); });
-    document.querySelectorAll('img[data-img]').forEach(function(n){ n.src = 'img/sample-' + n.dataset.img + '-' + lang + '.webp'; });
+    document.querySelectorAll('img[data-img]').forEach(function(n){ n.src = '/store-report/img/sample-' + n.dataset.img + '-' + lang + '.webp'; });
     cur = lang;
     document.documentElement.lang = lang;
     document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
