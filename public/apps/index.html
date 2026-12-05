@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
-<link rel="stylesheet" href="apps.css">
+<link rel="stylesheet" href="/apps/apps.css">
 <!-- thoysinc.com/apps 앱 모음 페이지 — A안 '대상별 묶음'(사용자 12/4 "A안으로 해", 주소 "ㅇㅋ /apps로 해").
      모양: 디자인 팀 thoys-design mockups/2026-12-04-apps-hub/handoff/ (넘기는 법 HANDOFF-apps.md).
      앱 사실(이름·한 줄·가격·상태·링크): report-maker/docs/apps-hub-facts.md(앱 팀 12/4). 매장 리포트 줄은 /store-report/ 원문.
@@ -26,7 +26,7 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="img/thoys-logo.svg" alt="Thoys" width="111" height="26"></a>
+    <a class="brand" href="/"><img src="/apps/img/thoys-logo.svg" alt="Thoys" width="111" height="26"></a>
     <div class="langs" role="group" aria-label="Language">
       <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -41,13 +41,13 @@
 <section class="sec"><div class="wrap">
   <article class="card feat">
     <div class="head">
-      <img class="ic" src="img/dollar-steps-192.png" alt="" width="88" height="88">
+      <img class="ic" src="/apps/img/dollar-steps-192.png" alt="" width="88" height="88">
       <div><h3>Dollar Steps</h3><p class="one" data-t="ds-one">한국어로 배우는 미국 돈</p></div>
     </div>
     <p class="one" data-t="ds-sub">401(k)·IRA·사회보장을 한국어 5분 수업으로</p>
     <p class="price"><span class="tag paid" data-t="paid">유료 기능</span><span data-t="ds-price">무료로 시작 · 모든 수업 열기 $9.99(한 번)</span></p>
     <div class="acts">
-      <a class="appstore" href="https://apps.apple.com/us/app/dollar-steps/id6840712326?pt=129781237&amp;ct=apps-hub-top&amp;mt=8" data-track="ds_top"><img src="img/badge-appstore-ko.svg" data-badge onerror="this.parentNode.hidden=true" onload="this.parentNode.hidden=false" alt="App Store에서 다운로드" data-talt="badge-alt"></a>
+      <a class="appstore" href="https://apps.apple.com/us/app/dollar-steps/id6840712326?pt=129781237&amp;ct=apps-hub-top&amp;mt=8" data-track="ds_top"><img src="/apps/img/badge-appstore-ko.svg" data-badge onerror="this.parentNode.hidden=true" onload="this.parentNode.hidden=false" alt="App Store에서 다운로드" data-talt="badge-alt"></a>
       <a class="more" href="https://apps.apple.com/us/app/dollar-steps/id6840712326?pt=129781237&amp;ct=apps-hub-ds-more&amp;mt=8" data-t="more" data-track="ds_more">자세히</a>
     </div>
   </article>
@@ -73,7 +73,7 @@
   <div class="cards">
     <article class="card">
       <div class="head">
-        <img class="ic" src="img/ganeum-192.png" alt="" width="64" height="64">
+        <img class="ic" src="/apps/img/ganeum-192.png" alt="" width="64" height="64">
         <div><h3 data-t="gn-name">가늠</h3><p class="one" data-t="gn-one">입력은 세 칸, 리포트는 자동으로</p></div>
       </div>
       <p class="price"><span class="tag paid" data-t="paid">유료 기능</span><span data-t="gn-price">무료 · 개인 플러스 $4.99(한 번) · 비즈니스 월 $7.99(15일 무료 체험)</span></p>
@@ -85,7 +85,7 @@
     </article>
     <article class="card">
       <div class="head">
-        <img class="ic" src="img/civics20-192.png" alt="" width="64" height="64">
+        <img class="ic" src="/apps/img/civics20-192.png" alt="" width="64" height="64">
         <div><h3 data-t="cv-name">시민권 20문항</h3><p class="one" data-t="cv-one">65/20 어르신 시험 공부 (비공식)</p></div>
       </div>
       <p class="price"><span class="tag free" data-t="free">무료</span><span data-t="free-line">무료 · 광고·결제 없음</span></p>
@@ -102,7 +102,7 @@
   <div class="cards">
     <article class="card">
       <div class="head">
-        <img class="ic" src="img/blob-192.png" alt="" width="64" height="64">
+        <img class="ic" src="/apps/img/blob-192.png" alt="" width="64" height="64">
         <div><h3>Blob Blaster</h3><p class="one" data-t="bb-one">끌어서 피하고 블롭을 터뜨려요</p></div>
       </div>
       <p class="price"><span class="tag free" data-t="free">무료</span><span data-t="free-line">무료 · 광고·결제 없음</span></p>
@@ -195,7 +195,7 @@
     alts.forEach(function(n){ var k = n.getAttribute('data-talt'); if (d[k] != null) n.setAttribute('alt', d[k]); });
     hrefs.forEach(function(n){ n.setAttribute('href', n.getAttribute('data-href-' + lang) || n.getAttribute('data-href-ko')); });
     // 배지는 화면 언어에 맞는 Apple 공식 배지(한국어 화면 = 한국어 배지)
-    document.querySelectorAll('img[data-badge]').forEach(function(n){ n.src = 'img/badge-appstore-' + lang + '.svg'; });
+    document.querySelectorAll('img[data-badge]').forEach(function(n){ n.src = '/apps/img/badge-appstore-' + lang + '.svg'; });
     document.documentElement.lang = lang;
     document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
     document.title = titles[lang];
