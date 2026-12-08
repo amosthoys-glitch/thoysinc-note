@@ -90,4 +90,17 @@ footer{padding:28px max(20px,4vw) 48px;font-size:14px;color:#4A433C}footer .fw{m
 :lang(en) .tear .big{font-size:clamp(72px,7.4vw,112px);white-space:nowrap}
 @media (max-width:860px){:lang(en) .c3 h2{font-size:clamp(30px,8.6vw,40px)}:lang(en) .dues a{grid-template-columns:84px 1fr;row-gap:2px}:lang(en) .dues .dw{grid-column:2}}
 .top .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;font-weight:700;color:#2A2420;text-decoration:none}.top .lang:hover{text-decoration:underline}.top .r{display:flex;align-items:center;gap:16px}
+.c5 h2.disp{container-type:inline-size}
+/* moah 그림: 검색창 + 조직도. 무리마다 색(--c 진한 색 면·흰 글, --s 옅은 색 면·진한 글) */
+.mz{width:min(640px,100%);justify-self:stretch;margin:0 auto;font-size:18px;line-height:1.3;color:#2A2420}
+.mq{display:flex;align-items:center;gap:12px;min-height:64px;padding:0 18px;border-radius:16px;background:#FAF3EA;font-size:22px}.mq svg{flex:none;color:#7A6656}.mq b{font-weight:700}
+.mq i{width:2px;height:26px;margin-left:-8px;background:#B5643D}.mq em{margin-left:auto;font-style:normal;font-size:14px;font-weight:700;color:#5E4E42;border:1.5px solid #B9A48F;border-radius:8px;padding:2px 9px}
+@media (prefers-reduced-motion:no-preference){.mq i{animation:mzc 1.1s steps(1) infinite}@keyframes mzc{50%{opacity:0}}}
+.mtree,.mtree ul{list-style:none;margin:0;padding:0}.mtree{margin-left:29px}.mtree ul{margin-left:22px}
+.mtree li{position:relative;padding:12px 0 0 30px}.mtree li::before{content:"";position:absolute;left:0;top:0;bottom:0;border-left:2px solid #8C7766}.mtree li:last-child::before{bottom:auto;height:37px}
+.mtree li::after{content:"";position:absolute;left:0;top:36px;width:30px;border-top:2px solid #8C7766}
+.mtree li>span{display:block;padding:11px 16px;border-radius:16px;border:1.5px solid var(--c);background:var(--s);font-weight:700}
+.mtree .gl{display:inline-block!important;background:var(--c)!important;border:0!important;color:#fff;border-radius:14px!important;padding:11px 18px!important}
+.mtree .g1{--c:#A1502C;--s:#FBE8DB}.mtree .g2{--c:#1C6660;--s:#DCEFEB}.mtree .g3{--c:#3B4C8C;--s:#E2E6F6}
+@media (max-width:860px){.c5 .vis{margin-top:8px}.mz{font-size:16px}.mq{min-height:56px;font-size:20px}.mtree{margin-left:24px}.mtree ul{margin-left:16px}.mtree li{padding-left:22px}.mtree li::after{width:22px;top:34px}.mtree li:last-child::before{height:35px}.mtree li>span{padding:10px 14px}}
 .c0 picture{display:contents}
