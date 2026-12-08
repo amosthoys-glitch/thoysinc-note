@@ -1,0 +1,46 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Jongmin (Amos) Jung
+// 새 홈 <head> — 웹 디자인 확정판 순서 그대로(파비콘 → Thoys Home Display preload → home.css → Pretendard(PC만) → js 표시),
+// 앞뒤로 사이트 공통(운영 주소로 보내기, 검색 인증, 미리보기 noindex)만 더했어요. AdSense 광고 코드는 승인 전까지 넣지 않아요.
+interface Props { lang: 'ko' | 'en'; title: string; description: string; }
+const { lang, title, description } = Astro.props;
+const self = lang === 'ko' ? 'https://www.thoysinc.com/' : 'https://www.thoysinc.com/en/';
+const isPreview = import.meta.env.PUBLIC_NOINDEX === 'true';
+---
+<meta charset="utf-8" />
+<script is:inline>
+	(function () {
+		var h = location.hostname;
+		if (/\.azurestaticapps\.net$/.test(h) || h === 'thoysinc.com') {
+			location.replace('https://www.thoysinc.com' + location.pathname + location.search + location.hash);
+		}
+	})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>{title}</title>
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="description" content={description} />
+<link rel="canonical" href={self} />
+<link rel="alternate" hreflang="ko" href="https://www.thoysinc.com/" />
+<link rel="alternate" hreflang="en" href="https://www.thoysinc.com/en/" />
+<link rel="alternate" hreflang="x-default" href="https://www.thoysinc.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={self} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content="https://www.thoysinc.com/assets/home/img/hero-grand-canyon-1600.jpg" />
+<meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="naver-site-verification" content="15f7ba4bcbe2075a521e794842aa1fd8961dc626" />
+{!isPreview && <meta name="google-adsense-account" content="ca-pub-1192328371285794" />}
+{isPreview && <meta name="robots" content="noindex, nofollow" />}
+<link rel="sitemap" href="https://www.thoysinc.com/sitemap-index.xml" />
+<link rel="preload" as="font" href="/assets/home/fonts/ThoysHomeDisplay-Light.woff2" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/home/home.css" />
+<link rel="preload" href="/fonts/pretendard/pretendard-700.css" as="style" media="(min-width: 900px)" onload="this.onload=null;this.rel='stylesheet'" />
+<link rel="stylesheet" href="/fonts/pretendard/pretendard-400.css" media="(min-width: 900px)" />
+<noscript><link rel="stylesheet" href="/fonts/pretendard/pretendard-700.css" media="(min-width: 900px)" /></noscript>
+<script is:inline>document.documentElement.classList.add('js');</script>

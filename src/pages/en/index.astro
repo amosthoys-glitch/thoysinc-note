@@ -1,14 +1,22 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Jongmin (Amos) Jung
-import Base from '../../layouts/Base.astro';
-import NoteList from '../../components/NoteList.astro';
-import { SITE } from '../../data/site';
-
-const lang = 'en' as const;
-const s = SITE[lang];
+// 새 홈(방향 2 · 쇼케이스 카드, 웹 디자인 확정판 2026-12-07). 보험 노트 글 주소는 그대로예요.
+import HomeHead from '../../components/HomeHead.astro';
+import raw from '../../home/en-body.html?raw';
+import { renderHome } from '../../lib/home';
+const body = renderHome(raw, 'en');
 ---
-
-<Base lang={lang} section="posts" title={`${s.brand} — ${s.eyebrow}`} description={s.lede}>
-	<NoteList lang={lang} />
-</Base>
+<!doctype html>
+<html lang="en">
+	<head>
+		<HomeHead lang="en" title="Thoys — Don't miss what costs you" description="Deadlines, rule changes, money you may be owed — checked with official sources, explained simply." />
+	</head>
+	<body>
+		<Fragment set:html={body} />
+		<script is:inline src="/assets/home/home.js" defer></script>
+		<script>
+			import '../../scripts/analytics';
+		</script>
+	</body>
+</html>

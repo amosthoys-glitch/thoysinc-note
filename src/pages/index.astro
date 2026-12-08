@@ -1,17 +1,22 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Jongmin (Amos) Jung
-import Base from '../layouts/Base.astro';
-import NoteList from '../components/NoteList.astro';
-import { SITE } from '../data/site';
-
-const lang = 'ko' as const;
-const s = SITE[lang];
-// 검색 결과용 설명(화면 소개 문구보다 조금 길게. Bing: 설명이 너무 짧음, 2026-11-25).
-const metaDescription =
-	"은퇴 준비를 처음 시작하는 분을 위한 보험·연금 노트입니다. 애리조나 라이선스 에이전트가 생명보험, 고정·인덱스 연금, 401(k)·IRA·Roth IRA, 사업주 절세 플랜을 상담에서 가장 많이 받는 질문 순서대로 쉬운 말로 풀어 씁니다. 매주 신문 칼럼도 함께 올립니다.";
+// 새 홈(방향 2 · 쇼케이스 카드, 웹 디자인 확정판 2026-12-07). 보험 노트 글 주소는 그대로예요.
+import HomeHead from '../components/HomeHead.astro';
+import raw from '../home/ko-body.html?raw';
+import { renderHome } from '../lib/home';
+const body = renderHome(raw, 'ko');
 ---
-
-<Base lang={lang} section="posts" title={`${s.brand} — ${s.eyebrow}`} description={metaDescription}>
-	<NoteList lang={lang} />
-</Base>
+<!doctype html>
+<html lang="ko">
+	<head>
+		<HomeHead lang="ko" title="Thoys — 놓치면 손해인 것부터" description="마감일, 바뀌는 제도, 받을 수 있는 돈. 공식 자료로 확인해 쉬운 말로 알려 드려요." />
+	</head>
+	<body>
+		<Fragment set:html={body} />
+		<script is:inline src="/assets/home/home.js" defer></script>
+		<script>
+			import '../scripts/analytics';
+		</script>
+	</body>
+</html>
