@@ -19,7 +19,7 @@ const s = SITE[lang];
 	<div class="inner">
 		<span class="title">{s.brand}</span>
 		<nav class="navlinks">
-			<a href={href(lang)} aria-current={section === 'posts' ? 'true' : 'false'}>{s.navPosts}</a>
+			<a href={href(lang, 'insurance')} aria-current={section === 'posts' ? 'true' : 'false'}>{s.navPosts}</a>
 			<a href={href(lang, 'glossary')} aria-current={section === 'gloss' ? 'true' : 'false'}>
 				{s.navGloss}
 			</a>

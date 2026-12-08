@@ -1,0 +1,15 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Jongmin (Amos) Jung
+// Insurance notes list (the old home page). Moved here on 2026-12-07 when the new home took /. Note URLs are unchanged.
+import Base from '../../layouts/Base.astro';
+import NoteList from '../../components/NoteList.astro';
+import { SITE } from '../../data/site';
+
+const lang = 'en' as const;
+const s = SITE[lang];
+---
+
+<Base lang={lang} path="insurance" section="posts" title={`${s.brand} — ${s.eyebrow}`} description={s.lede}>
+	<NoteList lang={lang} />
+</Base>

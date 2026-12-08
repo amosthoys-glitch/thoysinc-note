@@ -48,5 +48,7 @@ export function renderHome(raw: string, lang: 'ko' | 'en', today = phoenixToday(
 			html = head + tail;
 		}
 	}
+	// 홈 바닥의 보험 칼럼 길(확정판은 #insurance 자리표시) → www 안 목록 페이지(2026-12-07 컨트롤러 결정)
+	html = html.replace(/href="#insurance"(\s+data-todo="[^"]*")?/g, `href="${lang === 'en' ? '/en/insurance/' : '/insurance/'}"`);
 	return html;
 }

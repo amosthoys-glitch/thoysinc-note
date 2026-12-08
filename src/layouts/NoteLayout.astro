@@ -40,9 +40,9 @@ const jsonLd = {
 	url: pageUrl,
 	mainEntityOfPage: pageUrl,
 	articleSection: catLabel,
-	author: { '@type': 'Person', name: 'Myongah Jung', url: new URL(href(lang), Astro.site).toString() },
+	author: { '@type': 'Person', name: 'Myongah Jung', url: new URL(href(lang, 'insurance'), Astro.site).toString() },
 	publisher: { '@type': 'Organization', name: 'Thoys', url: 'https://www.thoysinc.com/' },
-	isPartOf: { '@type': 'Blog', name: s.brand, url: new URL(href(lang), Astro.site).toString() },
+	isPartOf: { '@type': 'Blog', name: s.brand, url: new URL(href(lang, 'insurance'), Astro.site).toString() },
 };
 ---
 
@@ -58,7 +58,7 @@ const jsonLd = {
 	jsonLd={jsonLd}
 	compactMasthead
 >
-	<a class="back" href={href(lang)}>{back}</a>
+	<a class="back" href={href(lang, 'insurance')}>{back}</a>
 	<article>
 		<Photo photo={note.data.photo} />
 		<header>

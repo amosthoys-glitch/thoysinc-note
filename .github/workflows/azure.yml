@@ -9,6 +9,9 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # 매일 애리조나 00:10(UTC 07:10)에 같은 내용을 다시 빌드해요. 새 홈의 마감 D-숫자를 그날 기준으로 맞추려는 것뿐이에요(2026-12-07 컨트롤러 결정).
+  schedule:
+    - cron: '10 7 * * *'
 
 permissions:
   contents: read
