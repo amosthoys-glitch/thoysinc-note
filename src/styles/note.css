@@ -25,13 +25,15 @@
   --rail:       116px;
 
   /* 표제 — 크고 굵고 자간을 좁혀서 대비를 만듭니다 (웹폰트 없이) */
-  --display: "Pretendard Variable", "Pretendard", "Segoe UI Variable Display", "SF Pro Display", -apple-system,
-             BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic",
-             system-ui, sans-serif;
-  --sans:  "Pretendard Variable", "Pretendard", "Segoe UI Variable Text", "Segoe UI", "Malgun Gothic",
-           "Apple SD Gothic Neo", system-ui, sans-serif;
+  /* 글꼴(2026-12-07 디자인 팀 blog-fonts.md): 휴대폰 본문은 시스템 글꼴, PC(900px 이상) 본문은 Pretendard 400, 제목(--display)은 Pretendard 700 */
+  --display: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  --sans:  -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
   --mono:  "Cascadia Mono", Consolas, "SFMono-Regular", ui-monospace, monospace;
 }
+@media (min-width: 900px) {
+  :root { --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif; }
+}
+h1, h2, h3 { font-family: var(--display); }
 /* 다크 모드는 기기 설정을 따라가지 않아요. 기기가 다크 모드여도 밝은 화면으로 보여요
    (2026-11-28 디자인 1단계, 사용자 "1단계만 지금"). 아래 data-theme 값은 사용자가 직접 고를 때만 쓰여요. */
 :root[data-theme="dark"] {
@@ -102,7 +104,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mh-body { padding-top: 58px; max-width: 20em; }
 .mh-body .eyebrow { color: var(--seal); }
 .masthead h1 {
-  font-family: var(--display); font-weight: 750; font-size: clamp(36px, 6.4vw, 60px);
+  font-family: var(--display); font-weight: 700; font-size: clamp(36px, 6.4vw, 60px);
   line-height: 1.06; letter-spacing: -.038em; margin: 16px 0 18px; text-wrap: balance;
 }
 .masthead .lede { margin: 0; font-size: 16px; line-height: 1.7; color: color-mix(in srgb, var(--deep-ink) 74%, transparent); max-width: 30em; }
@@ -215,7 +217,7 @@ article > .cover { margin-top: 0; margin-bottom: 34px; }
 article { max-width: var(--measure); }
 article header { padding: 22px 0 30px; border-bottom: 1px solid var(--ink); margin-bottom: 34px; }
 article h1 {
-  font-family: var(--display); font-weight: 750; font-size: clamp(30px, 4.8vw, 44px);
+  font-family: var(--display); font-weight: 700; font-size: clamp(30px, 4.8vw, 44px);
   line-height: 1.1; letter-spacing: -.036em; margin: 14px 0 16px; text-wrap: balance;
 }
 article .dek { margin: 0; color: var(--ink-soft); font-size: 17px; }
