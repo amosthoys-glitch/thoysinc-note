@@ -6,9 +6,8 @@
 <meta name="color-scheme" content="light">
 <title>매장 리포트 — Clover POS 음식점·카페용</title>
 <meta name="description" content="Clover POS 쓰시는 음식점·카페 사장님께. Clover 기록을 읽기만 해서 '이번 달 남는 돈'을 휴대폰에서 언제든. 배달앱 수수료를 뺀 매출, 메뉴별 원가, 팁 나누기, 시간대별 인력.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Inter:wght@700;800&family=Be+Vietnam+Pro:wght@500;700;800&display=swap">
+<!-- 글꼴은 기기 글꼴만 써요(12/7 컨트롤러: 느린 모바일 첫 화면 4.3초 → 기준 2.5초). 구글 글꼴 CSS 가 첫 화면을 막고 한글 글꼴 조각 15개쯤(약 450KB)을 받던 것을 뺐어요.
+     안드로이드 한글 기본 글꼴이 Noto 라 모양은 거의 같고, 아이폰은 Apple SD Gothic Neo, 윈도는 맑은 고딕으로 보여요. -->
 <link rel="stylesheet" href="/store-report/store-report-site.css">
 <link rel="stylesheet" href="/assets/footer.css">
 <!-- 소개 페이지 방향 2 '한국어 사장님 상담형'(사용자 11/30 "소개 페이지는 2번으로 해").
@@ -213,7 +212,7 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       <div class="card qa"><h3 data-t="q4">화면은 한국어예요?</h3><p data-t="a4">한국어 · English · Tiếng Việt 중에서 골라요.</p></div>
     </div>
     <figure class="shot">
-      <div class="phone"><img data-img="home" src="/store-report/img/sample-home-ko.webp" width="540" height="1169" alt="휴대폰 첫 화면 예시 — 가짜 음식점 샘플 데이터" data-talt="alt-home"></div>
+      <div class="phone"><img data-img="home" loading="lazy" decoding="async" src="/store-report/img/sample-home-ko.webp" width="540" height="1169" alt="휴대폰 첫 화면 예시 — 가짜 음식점 샘플 데이터" data-talt="alt-home"><script>/* 언어에 맞는 그림을 처음부터(한국어 그림을 받고 다시 받지 않게, 12/7) — 아래 apply()의 언어 고르기와 같은 순서 */(function(){var i=document.currentScript.previousElementSibling,ok=/^(ko|en|vi)$/,l="";try{l=new URLSearchParams(location.search).get("lang")||""}catch(e){}if(!ok.test(l)){try{l=localStorage.getItem("sr-lang")||""}catch(e){l=""}}if(!ok.test(l)){l=(navigator.language||"ko").slice(0,2);if(!ok.test(l))l="en"}if(l!=="ko")i.src=i.getAttribute("src").replace("-ko.webp","-"+l+".webp")})()</script></div>
       <figcaption class="cap" data-t="cap"><span class="tag">샘플 데이터</span> — 실제 가게 숫자가 아니에요</figcaption>
     </figure>
   </div>
