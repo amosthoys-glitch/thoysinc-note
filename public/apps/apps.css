@@ -1,99 +1,117 @@
-/* thoysinc.com/apps — Thoys 앱 모음 (A안 확정, 사용자 12/4 "A안으로 해")
-   원본: dev/thoys-design mockups/2026-12-04-apps-hub/handoff/apps/apps.css — 고칠 때는 디자인 팀 원본을 고친 뒤 다시 복사해요.
-   밝은 화면만. 대비는 흰 바탕 #FFFFFF 기준(WCAG). */
-:root {
-  --font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
-  --bg: #FFFFFF;
-  --ink: #191F28;        /* 본문·제목 16.9:1 */
-  --ink2: #38414D;       /* 한 줄 소개 11.0:1 */
-  --muted: #434C58;      /* 상태·작은 글 8.70:1 */
-  --line: #6B7480;       /* 칸 테두리 2px 4.74:1 */
-  --hair: #D3D9E0;       /* 머리·바닥 구분선(칸 아님) */
-  --ds: #154FAE;         /* Dollar Steps 칸 테두리 7.60:1, "유료 기능" 꼬리표 바탕(흰 글씨 7.60:1) */
-  --ds-soft: #E7EFFC;    /* Dollar Steps 칸 면(위 글자 14.31:1) */
-  --sr: #94401D;         /* 사장님 띠 바탕(흰 글씨 6.98:1) — 매장 리포트 페이지 강조 글자 색 */
-  --sr-sub: #FFE3D3;     /* 띠 위 설명 글자 5.71:1 */
-  --free: #1D6B3A; --free-bg: #E2F2E7;  /* "무료" 꼬리표 5.62:1 */
-  --radius: 18px;
-  color-scheme: light;
+/* thoysinc.com/apps — 홈 방향 2와 같은 쇼케이스 카드 (🌐 웹 디자인 2026-12-07, 컨트롤러 "C를 m2 카드식으로"). 만든 곳: thoys-design web/apps/m2/build.mjs (홈 m2.mjs와 같은 CSS).
+   글꼴: 제목·머리말 "Thoys Home Display"(SUIT를 쓸 글자만 남기고 이름을 바꾼 수정본 — SIL OFL 1.1, Copyright (c) 2022 SUNN, /apps/fonts/SUIT-OFL.txt)
+         본문 휴대폰 시스템 글꼴 · PC Pretendard 400/700(사이트 공통 /fonts/pretendard/, 블로그와 같은 방식). */
+:root{--sans-sys:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;--sans:var(--sans-sys)}
+@media (min-width:900px){:root{--sans:"Pretendard",var(--sans-sys)}}
+@font-face{font-family:"Thoys Home Display";font-weight:300;font-display:swap;src:url("/apps/fonts/ThoysHomeDisplay-Light.woff2") format("woff2")}@font-face{font-family:"Thoys Home Display";font-weight:700;font-display:swap;src:url("/apps/fonts/ThoysHomeDisplay-Bold.woff2") format("woff2")}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font:400 17px/1.7 var(--sans);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}p,h1,h2,h3,ul,ol{margin:0}ul,ol{padding:0;list-style:none}img{max-width:100%;display:block}
+.disp{font-family:"Thoys Home Display",var(--sans-sys);font-weight:300;letter-spacing:-.035em;line-height:1.06}
+.eb{font-family:"Thoys Home Display",var(--sans-sys);font-weight:700;font-size:14px;letter-spacing:.16em;text-transform:uppercase}
+.dues li.none{padding:14px 4px;font-weight:700}.dues li.today b{font-family:inherit!important;font-size:20px!important;font-weight:700!important;white-space:nowrap}.ph{margin:30px 0 0;font-size:18px;font-weight:700;letter-spacing:-.01em}
+:focus-visible{outline:3px solid #F0B48F;outline-offset:3px}
+.disp:has(> .mt){container-type:inline-size}.mt{display:block;font-size:min(1em,10.4cqi)}@media(max-width:600px){.mt{font-size:min(1em,12.6cqi)}}
+body{background:#EDE6DB;color:#2A2420}
+.top{position:fixed;inset:12px 12px auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:999px;background:rgba(255,250,241,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.top img{height:26px;width:auto}.dots{display:flex;gap:0}.dots a{width:24px;height:24px;display:grid;place-items:center}.dots a::before{content:"";width:12px;height:12px;border-radius:6px;background:#C9B6A0}.dots a.on{width:36px}.dots a.on::before{background:#B5643D;width:28px}
+.deck{padding:12px}
+.card{position:sticky;top:12px;min-height:calc(100svh - 24px);border-radius:28px;overflow:hidden;overflow:clip;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(88px,10vh,120px) clamp(24px,5vw,80px) clamp(40px,6vh,72px);transform-origin:50% 0}
+.card .eb{opacity:.9}.card h2,.card h1{font-size:clamp(46px,6.4vw,104px);margin:18px 0 0}.card .lead{font-size:clamp(17px,1.4vw,20px);margin-top:22px;max-width:30em}
+.card .vis{display:grid;place-items:center;position:relative}
+.card .art{width:min(460px,96%)}
+/* 폰 틀: 모든 카드가 같은 비율(9:19.5)·같은 모서리·같은 테두리. 실제 폰 한 화면만 넣어요 */
+.dev{margin:0;aspect-ratio:9/19.5;height:min(620px,calc(100svh - 200px));border-radius:46px;border:9px solid #111;background:#111;overflow:hidden;box-shadow:0 40px 80px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.14)}
+.dev img{display:block;width:100%;height:100%;object-fit:cover;border-radius:37px}
+/* 꼭 보여 줄 숫자를 확대한 조각(Apple 제품 페이지처럼 폰 옆에 떠 있음) */
+.stage{position:relative;display:grid;place-items:center;width:100%}
+.zoom{position:absolute;left:max(-6%,-40px);bottom:12%;width:min(340px,62%);margin:0;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 28px 60px rgba(0,0,0,.38);border:3px solid #fff}
+.zoom img{display:block;width:100%;height:auto}
+.zoom figcaption{position:absolute;left:12px;top:-34px;font-size:14px;font-weight:700;color:#fff}
+/* 앱 모음: 같은 틀 3개를 부채꼴로, 카드 아래 가장자리에서 일부러 잘려요 */
+.c4{align-items:stretch;padding-bottom:0}.c4 .txt{align-self:center;padding-bottom:clamp(40px,6vh,72px)}
+.fan{position:relative;align-self:end;height:min(560px,calc(100svh - 170px));width:100%;margin-bottom:-90px}
+.fan .dev{position:absolute;bottom:0;left:50%;height:100%;transform-origin:50% 100%}
+/* 부채꼴: 기울기는 작게(12/7 사용자 "가늠 폰이 너무 기울어") — 자리·각도는 변수로, 휴대폰에서 따로 줄여요 */
+.fan{--fx:54%;--fr:5deg}.fan .f1{transform:translateX(-50%) translateX(calc(var(--fx) * -1)) rotate(calc(var(--fr) * -1))}.fan .f2{transform:translateX(-50%);z-index:2}.fan .f3{transform:translateX(-50%) translateX(var(--fx)) rotate(var(--fr))}
+/* 곧 마감: 뜯어 쓰는 달력 + 마감 줄 */
+.tear{position:relative;width:min(380px,88%);aspect-ratio:4/4.4}
+.tear .pg{position:absolute;inset:0;border-radius:26px;background:#FFFFFF;box-shadow:0 24px 50px rgba(42,36,32,.16)}
+.tear .pg.b2{transform:rotate(6deg) translate(14px,10px);background:#F3E6D6}.tear .pg.b1{transform:rotate(-4deg) translate(-10px,6px);background:#F8EEE2}
+.tear .front{display:flex;flex-direction:column;justify-content:center;padding:28px 30px;transform-origin:50% 0;overflow:hidden}
+.tear .front::before{content:"";position:absolute;left:0;right:0;top:0;height:58px;background:#9B2C1E}
+.tear .front::after{content:"";position:absolute;left:18%;right:18%;top:22px;height:14px;background:repeating-linear-gradient(90deg,#FFFAF1 0 10px,transparent 10px 30px);border-radius:7px}
+.tear .big{font-family:"Thoys Home Display",var(--sans-sys);font-weight:300;font-size:clamp(96px,11vw,150px);line-height:.95;color:#9B2C1E;letter-spacing:-.03em;margin-top:30px}
+.tear .when{font-weight:700;font-size:22px;margin-top:10px;color:#2A2420}.tear .what{font-size:17px;color:#4A433C;margin-top:4px}
+.dues{list-style:none;margin:26px 0 0;padding:0;border-top:2px solid #2A2420}.dues li{border-bottom:1px solid #CDBBA6}
+.dues a{display:grid;grid-template-columns:96px 84px 1fr;gap:12px;align-items:baseline;padding:12px 4px;text-decoration:none;color:inherit}
+.dues b{font-family:"Thoys Home Display",var(--sans-sys);font-weight:300;font-size:34px;line-height:1;color:#9B2C1E;white-space:nowrap}.dues .dd{font-weight:700;white-space:nowrap}.dues .dw{font-size:16px;color:#4A433C}
+.dues li:first-child a{background:#9B2C1E;color:#fff;border-radius:14px;padding:14px 12px;margin:8px 0}.dues li:first-child b,.dues li:first-child .dw{color:#fff}
+.c0{background:#2A1C14;color:#fff;grid-template-columns:1fr;align-items:end}.c0 img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%}.c0::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,13,8,.7),rgba(22,13,8,.15) 70%),linear-gradient(0deg,rgba(22,13,8,.55),transparent 50%)}.c0 .txt{position:relative;z-index:1}
+.c1{background:#FFFAF1}.c1 .eb{color:#9A4B2A}
+.c2{background:#1546A0;color:#fff}
+.c3{background:#1F3B33;color:#fff}.c3 .eb{color:#F0B48F}
+/* 매장 리포트 제목은 길어서(12/7 "Clover POS 기록으로 / 이번 달 남는 돈을 한눈에") PC 2줄·휴대폰 3줄이 되게 조금 작게 */
+.c3 h2{font-size:clamp(32px,4.5vw,72px)}
+.c4{background:#9A4B2A;color:#fff}
+.c5{background:#2A2420;color:#FAF3EA}.c5 .eb{color:#F0B48F;text-transform:none;letter-spacing:.08em}
+.cta{display:inline-flex;align-items:center;gap:10px;margin-top:28px;min-height:52px;padding:0 26px;border-radius:999px;background:#fff;color:#2A1C14;font-weight:700;text-decoration:none}
+.c1 .cta{background:#2A1C14;color:#fff}
+.posts{margin-top:8px;display:grid;gap:8px}.posts a{font-weight:700;text-decoration:none}.posts span{display:block;font-size:14px;color:#675E55}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.facts li{border:2px solid currentColor;border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px}
+.apps{display:grid;gap:14px;margin-top:22px}.apps li{display:flex;gap:14px;align-items:center}.apps img{width:56px;height:56px;border-radius:14px}.apps b{display:block}.apps span{font-size:15px;opacity:.95}
+.mpts{display:grid;gap:12px;margin-top:26px}.mpts li{display:flex;align-items:center;gap:12px;font-size:19px;font-weight:700}.mpts li::before{content:"";flex:none;width:12px;height:12px;border-radius:50%;background:#F0B48F}.mnote{margin-top:26px;font-size:14px;color:#DCCFC2}
+footer{padding:28px max(20px,4vw) 48px;font-size:14px;color:#4A433C}footer .fw{max-width:1240px;margin:0 auto}footer .brand{font-size:17px;color:#2A2420;margin-bottom:14px}footer .links{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}footer .links a{display:inline-flex;align-items:center;min-height:32px}footer .pw{margin-top:10px}
+@media (prefers-reduced-motion:no-preference){
+  /* 첫 화면 사진에 천천히 다가가요(Ken Burns) — 동작 줄이기면 멈춤 */
+  .c0 img.bg{animation:kb 24s ease-in-out infinite alternate;transform-origin:62% 55%}@keyframes kb{from{transform:scale(1)}to{transform:scale(1.14) translate(-1.5%,-1%)}}
+  html.js .rise{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}html.js .rise.in{opacity:1;transform:none}
 }
-* { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-a { color: inherit; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--ds); outline-offset: 2px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+  .card:not(:last-child){animation:sink linear both;animation-timeline:view();animation-range:exit-crossing 0% exit-crossing 100%}@keyframes sink{to{transform:scale(.92);filter:brightness(.7)}}
+  /* 카드가 올라올 때 폰이 기울어진 채 올라와 바로 서고, 확대 조각은 옆에서 미끄러져 들어와요 */
+  .stage .dev{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 70%}@keyframes up{from{transform:translateY(170px) rotate(-10deg)}to{transform:none}}
+  .stage .zoom{animation:slide linear both;animation-timeline:view();animation-range:entry 20% entry 100%}@keyframes slide{from{transform:translateX(-70px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+  .fan .f1{animation:f1 linear both;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes f1{from{transform:translateX(-50%) translateY(140px)}to{transform:translateX(-50%) translateX(calc(var(--fx) * -1)) rotate(calc(var(--fr) * -1))}}
+  .fan .f3{animation:f3 linear both;animation-timeline:view();animation-range:entry 0% entry 40%}@keyframes f3{from{transform:translateX(-50%) translateY(140px)}to{transform:translateX(-50%) translateX(var(--fx)) rotate(var(--fr))}}
+  .tear .front{animation:flip linear both;animation-timeline:view();animation-range:entry 20% entry 100%}@keyframes flip{from{transform:perspective(900px) rotateX(-75deg);opacity:.2}to{transform:none;opacity:1}}
+}}
+@media (max-width:860px){.card{position:relative;top:auto;grid-template-columns:1fr;min-height:auto;padding:88px 22px 40px;border-radius:24px}.c0{min-height:calc(100svh - 24px)}
+  .dev{height:460px;border-radius:40px;border-width:8px}.dev img{border-radius:32px}
+  .zoom{left:0;bottom:10%;width:min(250px,70%);border-radius:18px}
+  .c4{padding-bottom:0}.c4 .txt{padding-bottom:0}.fan{height:340px;margin:28px 0 -60px}.fan .dev{border-width:6px;border-radius:30px}.fan .dev img{border-radius:24px}.fan{--fx:44%;--fr:4deg}
+  .c3 h2{font-size:clamp(32px,9.8vw,46px)}.tear{width:min(300px,86%)}.dues a{grid-template-columns:78px 82px 1fr;gap:10px}.dues b{font-size:28px}}
+@media (max-width:360px){.dues a{grid-template-columns:minmax(70px,auto) 1fr}.dues .dw{grid-column:1/-1}.dev{height:420px}.fan{height:300px}}
+.skip{position:absolute;left:12px;top:-80px;z-index:100;padding:12px 18px;border-radius:10px;background:#2A2420;color:#fff;font-size:15px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
+.money{padding:30px max(20px,4vw) 0}.money p{max-width:1240px;margin:0 auto;padding-bottom:24px;border-bottom:1px solid #CDBBA6;font-size:15px;color:#4A433C}.money b{color:#2A2420;margin-right:10px;font-size:16px}
+:lang(en) .dues li.today b{white-space:normal;line-height:1.1}
+/* 영어판: 매장 리포트 제목은 줄 바꿈 없이 칸에 맞춰 흐르게, 휴대폰 마감 줄은 날짜 아래에 글이 오게(영어 글이 길어서) */
+:lang(en) .c3 h2{font-size:clamp(32px,4vw,64px)}
+:lang(en) .tear .big{font-size:clamp(72px,7.4vw,112px);white-space:nowrap}
+@media (max-width:860px){:lang(en) .c3 h2{font-size:clamp(30px,8.6vw,40px)}:lang(en) .dues a{grid-template-columns:84px 1fr;row-gap:2px}:lang(en) .dues .dw{grid-column:2}}
+.top .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;font-weight:700;color:#2A2420;text-decoration:none}.top .lang:hover{text-decoration:underline}.top .r{display:flex;align-items:center;gap:16px}
 
-/* 머리 */
-header.top { border-bottom: 1px solid var(--hair); }
-header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
-header.top .brand { display: inline-flex; align-items: center; min-height: 44px; }
-header.top .brand img { height: 26px; width: auto; display: block; }
-.langs { display: flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
-.langs button { font: inherit; font-size: 14px; font-weight: 700; color: var(--ink2); background: #fff; border: 0; padding: 0 16px; min-height: 44px; cursor: pointer; }
-.langs button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-
-/* 제목 */
-.intro { padding-block: 36px 8px; }
-.intro h1 { margin: 0; font-size: 34px; line-height: 1.25; letter-spacing: -0.02em; }
-.sec { padding-block: 28px; }
-.sec h2 { margin: 0 0 16px; font-size: 24px; letter-spacing: -0.01em; }
-
-/* 앱 카드 — 흰 칸 + 2px 테두리(바탕과 4.74:1), 그림자 없음 */
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
-.card { background: #fff; border: 2px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-.card .head { display: flex; gap: 14px; align-items: center; }
-.card .ic { width: 64px; height: 64px; border-radius: 15px; flex: none; display: block; border: 1px solid var(--hair); }
-.card h3 { margin: 0; font-size: 21px; line-height: 1.3; }
-.one { margin: 0; font-size: 17px; color: var(--ink2); }
-.one:empty { display: none; }
-.price { margin: 0; font-size: 15px; font-weight: 600; }
-.tag { display: inline-block; font-size: 13px; font-weight: 800; border-radius: 6px; padding: 1px 8px; margin-right: 6px; vertical-align: 1px; }
-.tag.paid { background: var(--ds); color: #fff; }
-.tag.free { background: var(--free-bg); color: var(--free); border: 1px solid var(--free); }
-.status { margin: 0; font-size: 14px; color: var(--muted); }
-.acts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: auto; padding-top: 4px; }
-.more { font-size: 15px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
-.small { font-size: 14px; font-weight: 500; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; min-height: 44px; display: inline-flex; align-items: center; }
-.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 20px; border-radius: 12px; font-weight: 800; font-size: 16px; text-decoration: none; }
-.btn.web { background: var(--ink); color: #fff; }
-.btn.demo { background: #fff; color: var(--sr); }
-/* 글자 버튼 "App Store에서 보기" — 배지는 페이지에 하나뿐(Apple 지침)이라 나머지 앱은 이 버튼 */
-.btn.store { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
-/* App Store 배지 — Apple 공식 검은 배지 파일 그대로(바꾸지 않음). 높이 40px, 둘레 10px(높이의 1/4) 비움 */
-.appstore { display: inline-block; margin: 10px 10px 10px 0; line-height: 0; }
-.appstore img { height: 40px; width: auto; display: block; }
-
-/* Dollar Steps 큰 칸 */
-.feat { border-color: var(--ds); background: var(--ds-soft); }
-.feat h3 { font-size: 26px; }
-.feat .ic { width: 88px; height: 88px; border-radius: 20px; }
-
-/* 가게 사장님 띠 */
-.band { background: var(--sr); color: #fff; }
-.band .wrap { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px 32px; align-items: center; padding-block: 28px; }
-.band .kick { font-size: 14px; font-weight: 800; letter-spacing: .04em; color: var(--sr-sub); margin: 0; }
-.band h2 { margin: 2px 0 6px; font-size: 26px; line-height: 1.3; }
-.band p { margin: 0; color: var(--sr-sub); }
-.band .price { color: #fff; margin-top: 8px; }
-.band .acts { margin: 0; padding: 0; }
-.band .more { color: #fff; }
-
-/* 배지 파일이 없거나 안 열리면 배지 링크를 숨김(빈 그림 대신) */
-.appstore[hidden] { display: none; }
-
-footer { border-top: 1px solid var(--hair); margin-top: 24px; }
-footer .wrap { padding-block: 20px 36px; font-size: 14px; color: var(--muted); }
-footer p { margin: 0 0 8px; }
-footer .pv { display: flex; flex-wrap: wrap; align-items: center; gap: 0 16px; }
-footer .pv b { color: var(--ink); margin-right: 4px; }
-footer .pv a { min-height: 44px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 3px; }
-footer .tm { font-size: 12px; }
-
-@media (max-width: 760px) {
-  .intro { padding-block: 24px 4px; }
-  .intro h1 { font-size: 28px; }
-  .cards { grid-template-columns: 1fr; }
-  .band .wrap { grid-template-columns: 1fr; }
-  .feat .ic { width: 72px; height: 72px; }
-}
+/* /apps 카드 색(글씨 대비 4.5:1 이상) */
+.a1{background:#1546A0;color:#fff}
+.a2{background:#1F3B33;color:#fff}.a2 .eb{color:#F0B48F}.a2 h2{font-size:clamp(32px,4.5vw,72px)}
+.a3{background:#FFFAF1}.a3 .eb{color:#9A4B2A}.a3 .cta{background:#2A1C14;color:#fff}
+.a4{background:#9A4B2A;color:#fff}
+.a5{background:#2A2420;color:#FAF3EA}.a5 .eb{color:#F0B48F}
+.card .eb.ic{display:flex;align-items:center;gap:12px;text-transform:none;letter-spacing:.06em}.card .eb img{width:44px;height:44px;border-radius:11px;flex:none}
+.price{margin-top:18px;font-size:17px;font-weight:700}.note{margin-top:10px;font-size:15px}
+.ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:28px}.ctas .cta{margin-top:0}
+.ctas .sub{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+/* 앱 아이콘을 폰 옆에 띄워요(확대 조각이 없는 카드) */
+.zoom.ic{width:clamp(96px,10vw,132px);left:max(-4%,-30px);bottom:16%;border-radius:26px;border:0;background:transparent}
+/* 첫 화면: 홈과 같은 사용자 사진의 왼쪽(협곡 쪽)을 보여 줘요 + 앱 바로 가기 */
+.c0 img.bg{object-position:22% 50%}
+@media (prefers-reduced-motion:no-preference){.c0 img.bg{transform-origin:22% 55%}}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;max-width:46em}.jump a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 6px;border-radius:999px;background:rgba(20,12,8,.6);border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:15px;text-decoration:none}.jump img{width:32px;height:32px;border-radius:8px}.jump a.noic{padding-left:16px}
+.top .home{display:inline-flex;align-items:center;min-height:44px}
+footer .pv{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px;margin-top:6px}footer .pv a,footer .links a{display:inline-flex;align-items:center;min-height:32px}footer .tm{margin-top:10px}
+:lang(en) .a2 h2,:lang(en) .a4 h2{font-size:clamp(32px,4vw,64px)}
+br.m{display:none}
+@media (max-width:860px){br.m{display:inline}br.d{display:none}}
+@media (max-width:359px){.top .dots{display:none}}
+@media (max-width:860px){.a2 h2{font-size:clamp(32px,9.8vw,46px)}:lang(en) .a2 h2,:lang(en) .a4 h2{font-size:clamp(30px,8.6vw,40px)}.c0 h1.disp{font-size:clamp(36px,10.4vw,52px)}.zoom.ic{width:92px;left:2%;bottom:12%}}
+.c0 picture{display:contents}

@@ -2,214 +2,45 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light">
-<title>Thoys 앱</title>
-<meta name="description" content="Dollar Steps, 매장 리포트, 가늠, 시민권 20문항, Blob Blaster — Thoys가 만든 앱">
-<!-- 아이폰 Safari 맨 위 Smart App Banner: 한 페이지에 앱 하나만 → Dollar Steps (App Store id 6840712326) -->
-<meta name="apple-itunes-app" content="app-id=6840712326">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thoys 앱 — 바쁜 하루, 잠깐 쉬어 가고 하나 채워 가요</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="description" content="한국어로 배우는 미국 돈, Clover POS 가게의 이번 달 남는 돈, 가계부·가게 장부, 시민권 시험 공부, 쉬는 시간 게임.">
+<link rel="canonical" href="https://www.thoysinc.com/apps/">
+<link rel="alternate" hreflang="ko" href="https://www.thoysinc.com/apps/">
+<link rel="alternate" hreflang="en" href="https://www.thoysinc.com/en/apps/">
+<link rel="alternate" hreflang="x-default" href="https://www.thoysinc.com/apps/">
+<meta property="og:title" content="Thoys 앱 — 바쁜 하루, 잠깐 쉬어 가고 하나 채워 가요">
+<meta property="og:description" content="한국어로 배우는 미국 돈, Clover POS 가게의 이번 달 남는 돈, 가계부·가게 장부, 시민권 시험 공부, 쉬는 시간 게임.">
+<meta property="og:image" content="https://www.thoysinc.com/apps/img/hero-grand-canyon-1600.jpg">
+<link rel="preload" as="font" href="/apps/fonts/ThoysHomeDisplay-Light.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/apps/apps.css">
-<!-- thoysinc.com/apps 앱 모음 페이지 — A안 '대상별 묶음'(사용자 12/4 "A안으로 해", 주소 "ㅇㅋ /apps로 해").
-     모양: 디자인 팀 thoys-design mockups/2026-12-04-apps-hub/handoff/ (넘기는 법 HANDOFF-apps.md).
-     앱 사실(이름·한 줄·가격·상태·링크): report-maker/docs/apps-hub-facts.md(앱 팀 12/4). 매장 리포트 줄은 /store-report/ 원문.
-     들어가는 앱 5개: Dollar Steps · 매장 리포트 · 가늠 · 시민권 20문항 · Blob Blaster. 빙고·뽁뽁이·moah 빼요(사용자 12/4 "빼").
-     한국어는 아래 HTML, 영어는 맨 아래 스크립트의 T.en 한곳에 모았어요(store-report 페이지와 같은 방식).
-     App Store 배지는 Apple 공식 파일(img/badge-appstore-ko.svg · -en.svg)을 받아 넣어요. Apple 지침 "Use one App Store badge per layout"라서
-     배지는 Dollar Steps 칸 하나뿐이고, 시민권 20문항·Blob Blaster는 글자 버튼 "App Store에서 보기"예요(디자인 bb19c64). Play 배지는 없어요.
-     개인정보 처리방침은 바닥에 앱별 링크로 모았어요.
-     캠페인 링크: pt=129781237(계정 공개 공급자 토큰, 마케팅 dollar-steps-campaign-links.md와 같음). ct로 칸별 집계. -->
+<link rel="preload" href="/fonts/pretendard/pretendard-700.css" as="style" media="(min-width: 900px)" onload="this.onload=null;this.rel='stylesheet'">
+<link rel="stylesheet" href="/fonts/pretendard/pretendard-400.css" media="(min-width: 900px)">
+<noscript><link rel="stylesheet" href="/fonts/pretendard/pretendard-700.css" media="(min-width: 900px)"></noscript>
+<script>document.documentElement.classList.add('js');if(/[?&]lang=en(&|$)/.test(location.search))location.replace('/en/apps/'+location.search.replace(/([?&])lang=en(&|$)/,'$1').replace(/[?&]$/,'')+location.hash);</script>
+<!-- thoysinc.com/apps 새 판 — 홈 방향 2와 같은 쇼케이스 카드 (🌐 웹 디자인 2026-12-07). 만든 곳: thoys-design web/apps/m2/build.mjs. 넣는 법: web/apps/handoff/HANDOFF-apps.md.
+     사진: 사용자 촬영 thoysinc-life/public/images/grand-canyon/cover-south-rim.jpg(홈과 같은 사진, 왼쪽 부분). 앱 화면: 우리 앱(샘플 자료·데모 가게).
+     가늠 상태(12/7): 웹 공개 · App Store 심사 중 · Android 비공개 테스트 — 출시되면 apps-ko.mjs·apps-en.mjs의 facts만 바꿔요. -->
 </head>
 <body>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><img src="/apps/img/thoys-logo.svg" alt="Thoys" width="111" height="26"></a>
-    <div class="langs" role="group" aria-label="Language">
-      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
-  </div>
-</header>
-
-<main>
-<section class="intro"><div class="wrap"><h1 data-t="h1">Thoys 앱</h1></div></section>
-
-<!-- ① 개인 맨 앞: Dollar Steps -->
-<section class="sec"><div class="wrap">
-  <article class="card feat">
-    <div class="head">
-      <img class="ic" src="/apps/img/dollar-steps-192.png" alt="" width="88" height="88">
-      <div><h3>Dollar Steps</h3><p class="one" data-t="ds-one">한국어로 배우는 미국 돈</p></div>
-    </div>
-    <p class="one" data-t="ds-sub">401(k)·IRA·사회보장을 한국어 5분 수업으로</p>
-    <p class="price"><span class="tag paid" data-t="paid">유료 기능</span><span data-t="ds-price">무료로 시작 · 모든 수업 열기 $9.99(한 번)</span></p>
-    <div class="acts">
-      <a class="appstore" href="https://apps.apple.com/us/app/dollar-steps/id6840712326?pt=129781237&amp;ct=apps-hub-top&amp;mt=8" data-track="ds_top"><img src="/apps/img/badge-appstore-ko.svg" data-badge onerror="this.parentNode.hidden=true" onload="this.parentNode.hidden=false" alt="App Store에서 다운로드" data-talt="badge-alt"></a>
-      <a class="more" href="https://apps.apple.com/us/app/dollar-steps/id6840712326?pt=129781237&amp;ct=apps-hub-ds-more&amp;mt=8" data-t="more" data-track="ds_more">자세히</a>
-    </div>
-  </article>
-</div></section>
-
-<!-- ② 가게 사장님 띠: 매장 리포트 -->
-<section class="band"><div class="wrap">
-  <div>
-    <p class="kick" data-t="sr-kick">가게 사장님</p>
-    <h2 data-t="sr-name">매장 리포트</h2>
-    <p data-t="sr-h">Clover 기록으로 ‘이번 달 남는 돈’을 휴대폰에서 언제든</p>
-    <p class="price" data-t="sr-price">카페·디저트 월 $59 · 음식점 월 $99 · 처음 설치 $199(한 번)</p>
-  </div>
-  <div class="acts">
-    <a class="btn demo" href="/store-report/#demo" data-t="sr-demo" data-track="sr_demo">무료 시연 신청</a>
-    <a class="more" href="/store-report/" data-t="sr-more" data-track="sr_more">자세히 보기</a>
-  </div>
-</div></section>
-
-<!-- ③ 개인·가족 -->
-<section class="sec"><div class="wrap">
-  <h2 data-t="h-family">개인·가족</h2>
-  <div class="cards">
-    <article class="card">
-      <div class="head">
-        <img class="ic" src="/apps/img/ganeum-192.png" alt="" width="64" height="64">
-        <div><h3 data-t="gn-name">가늠</h3><p class="one" data-t="gn-one">입력은 세 칸, 리포트는 자동으로</p></div>
-      </div>
-      <p class="price"><span class="tag paid" data-t="paid">유료 기능</span><span data-t="gn-price">무료 · 개인 플러스 $4.99(한 번) · 비즈니스 월 $7.99(15일 무료 체험)</span></p>
-      <p class="status" data-t="gn-status">웹에서 바로 쓸 수 있어요 · App Store 심사 중 · Android 테스트 중</p>
-      <div class="acts">
-        <a class="btn web" href="https://app.thoysinc.com/app/" data-t="gn-web" data-track="gn_web">웹에서 바로 쓰기</a>
-        <a class="more" href="https://app.thoysinc.com/" data-t="more" data-track="gn_more">자세히</a>
-      </div>
-    </article>
-    <article class="card">
-      <div class="head">
-        <img class="ic" src="/apps/img/civics20-192.png" alt="" width="64" height="64">
-        <div><h3 data-t="cv-name">시민권 20문항</h3><p class="one" data-t="cv-one">65/20 어르신 시험 공부 (비공식)</p></div>
-      </div>
-      <p class="price"><span class="tag free" data-t="free">무료</span><span data-t="free-line">무료 · 광고·결제 없음</span></p>
-      <div class="acts">
-        <a class="btn store" href="https://apps.apple.com/us/app/civics-20-65-20-citizenship/id6839854026?pt=129781237&amp;ct=apps-hub-civics&amp;mt=8" data-t="store-view" data-track="cv_store">App Store에서 보기</a>
-      </div>
-    </article>
-  </div>
-</div></section>
-
-<!-- ④ 게임 -->
-<section class="sec"><div class="wrap">
-  <h2 data-t="h-games">게임</h2>
-  <div class="cards">
-    <article class="card">
-      <div class="head">
-        <img class="ic" src="/apps/img/blob-192.png" alt="" width="64" height="64">
-        <div><h3>Blob Blaster</h3><p class="one" data-t="bb-one">끌어서 피하고 블롭을 터뜨려요</p></div>
-      </div>
-      <p class="price"><span class="tag free" data-t="free">무료</span><span data-t="free-line">무료 · 광고·결제 없음</span></p>
-      <div class="acts">
-        <a class="btn store" href="https://apps.apple.com/us/app/blob-blaster-auto-fire-arcade/id6839854389?pt=129781237&amp;ct=apps-hub-blob&amp;mt=8" data-t="store-view" data-track="bb_store">App Store에서 보기</a>
-        <a class="more" href="https://app.thoysinc.com/blob-blaster/en/" data-t="more" data-track="bb_more">자세히</a>
-      </div>
-    </article>
-  </div>
-</div></section>
+<a class="skip" href="#main">본문 바로 가기</a>
+<header class="top"><a class="home" href="/"><img src="/apps/img/thoys-logo-small.svg" alt="Thoys 홈으로" width="92" height="26"></a><div class="r"><nav class="dots" aria-label="카드"><a href="#hero" aria-label="1번째 카드" class="on"></a><a href="#ds" aria-label="2번째 카드"></a><a href="#sr" aria-label="3번째 카드"></a><a href="#gn" aria-label="4번째 카드"></a><a href="#cv" aria-label="5번째 카드"></a><a href="#bb" aria-label="6번째 카드"></a></nav><a class="lang" href="/en/apps/" hreflang="en" lang="en">English</a></div></header>
+<main class="deck" id="main">
+<section class="card c0" id="hero"><picture><source media="(max-width:860px) and (orientation:portrait)" srcset="/apps/img/hero-apps-m.avif" type="image/avif"><source media="(max-width:860px) and (orientation:portrait)" srcset="/apps/img/hero-apps-m.webp" type="image/webp"><source srcset="/apps/img/hero-grand-canyon-1600.avif" type="image/avif"><source srcset="/apps/img/hero-grand-canyon-1600.webp" type="image/webp"><img class="bg" src="/apps/img/hero-grand-canyon-1600.jpg" alt="" width="1600" height="778" fetchpriority="high"></picture><div class="txt"><p class="eb">Thoys 앱</p><h1 class="disp">바쁜 하루,<br>잠깐 쉬어 가고<br>하나 채워 가요</h1><p class="lead hsub">미국 돈 공부, 시민권 공부, 가계부와 가게 매출을 챙기고, 게임 한 판으로 숨 돌려요.</p><nav class="jump" aria-label="앱 바로 가기"><a href="#ds"><img src="/apps/img/dollar-steps-96.webp" alt="" width="64" height="64">Dollar Steps</a><a href="#sr" class="noic">매장 리포트</a><a href="#gn"><img src="/apps/img/ganeum-96.webp" alt="" width="64" height="64">가늠</a><a href="#cv"><img src="/apps/img/civics20-96.webp" alt="" width="64" height="64">시민권 20문항</a><a href="#bb"><img src="/apps/img/blob-96.webp" alt="" width="64" height="64">Blob Blaster</a></nav></div></section>
+<section class="card a1" id="ds"><div class="txt rise"><p class="eb ic"><img src="/apps/img/dollar-steps-96.webp" alt="" width="64" height="64" loading="lazy"><span>Dollar Steps · 한국어로 배우는 미국 돈</span></p><h2 class="disp">401(k)가 뭐예요?<br>5분 수업으로 알아봐요</h2><p class="lead">IRA·Roth·사회보장까지, 한국어 5분 수업과 퀴즈로 배워요. 수업마다 IRS·SSA 원문 출처도 같이 보여 드려요.</p><ul class="facts"><li>수업 37개</li><li>퀴즈 111문항</li><li>로그인 없이</li></ul><p class="price">무료로 시작 · 모든 수업 열기 $9.99(한 번, 구독 아님)</p><p class="note">교육용 자료예요. 상품을 권유하지 않고, 투자·세무 조언이 아니에요.</p><div class="ctas"><a class="cta" href="https://apps.apple.com/us/app/dollar-steps/id6840712326?pt=129781237&amp;ct=apps-hub-ds&amp;mt=8" data-track="ds_top">App Store에서 보기 →</a></div></div><div class="vis" data-bleed><div class="stage"><figure class="dev"><img src="/apps/img/scr-ds.webp" alt="Dollar Steps 수업 화면: 401(k)는 무엇인가" width="600" height="1300" loading="lazy"></figure><figure class="zoom"><img src="/apps/img/chip-ds.webp" alt="확대: 내 저금통 3/37 수업, 이어서 읽기" width="720" height="500" loading="lazy"></figure></div></div></section>
+<section class="card a2" id="sr"><div class="txt rise"><p class="eb"><span>매장 리포트 · 가게 사장님</span></p><h2 class="disp">Clover POS 기록으로<br>이번 달 남는 돈을 한눈에</h2><p class="lead">휴대폰으로 언제든 슥 확인해요. Clover POS 기록은 읽기만 해요.</p><ul class="facts"><li>카페·디저트 월 $59</li><li>음식점 월 $99</li><li>처음 설치 $199(한 번)</li></ul><div class="ctas"><a class="cta" href="/store-report/#demo" data-track="sr_demo">무료 시연 신청 →</a><a class="sub" href="/store-report/" data-track="sr_more">자세히 보기</a></div></div><div class="vis" data-bleed><div class="stage"><figure class="dev"><img src="/apps/img/scr-sr.webp" alt="매장 리포트 휴대폰 화면(데모 가게)" width="600" height="1300" loading="lazy"></figure><figure class="zoom"><img src="/apps/img/chip-sr.webp" alt="확대: 순매출 $1,753, 지난주 같은 기간 +16.8%(데모)" width="720" height="321" loading="lazy"></figure></div></div></section>
+<section class="card a3" id="gn"><div class="txt rise"><p class="eb ic"><img src="/apps/img/ganeum-96.webp" alt="" width="64" height="64" loading="lazy"><span>가늠 · 가계부·가게 장부</span></p><h2 class="disp">세 칸만 채우면,<br>리포트가 뚝딱!</h2><p class="lead">품목과 금액만 넣으면 이번 달 남은 돈과 월말 예보가 바로 나와요. 가입도 은행 연동도 없이, 기록은 내 기기에만.</p><ul class="facts"><li>웹에서 바로 쓰기</li><li>App Store 심사 중</li><li>Android 테스트 중</li></ul><p class="price">무료 · 개인 플러스 $4.99(한 번) · 비즈니스 월 $7.99(15일 무료 체험)</p><div class="ctas"><a class="cta" href="https://app.thoysinc.com/app/" data-track="gn_web">웹에서 바로 쓰기 →</a><a class="sub" href="https://app.thoysinc.com/" data-track="gn_more">자세히</a></div></div><div class="vis" data-bleed><div class="stage"><figure class="dev"><img src="/apps/img/scr-ganeum.webp" alt="가늠 가계부 화면" width="600" height="1300" loading="lazy"></figure><figure class="zoom ic"><img src="/apps/img/ganeum-192.png" alt="" width="192" height="192" loading="lazy"></figure></div></div></section>
+<section class="card a4" id="cv"><div class="txt rise"><p class="eb ic"><img src="/apps/img/civics20-96.webp" alt="" width="64" height="64" loading="lazy"><span>시민권 20문항 · 65세 이상 · 영주권 20년 이상</span></p><h2 class="disp">별표 20문항만,<br>크게 보고, 듣고.</h2><p class="lead">한 문제씩 듣고 익힌 뒤, 모의시험으로 확인해 봐요. 한국어·베트남어·영어로 볼 수 있어요.</p><ul class="facts"><li>무료</li><li>광고·결제 없음</li></ul><p class="note">비공식 공부 앱이에요.</p><div class="ctas"><a class="cta" href="https://apps.apple.com/us/app/civics-20-65-20-citizenship/id6839854026?pt=129781237&amp;ct=apps-hub-civics&amp;mt=8" data-track="cv_store">App Store에서 보기 →</a></div></div><div class="vis" data-bleed><div class="stage"><figure class="dev"><img src="/apps/img/scr-civics.webp" alt="시민권 20문항 문제 화면" width="600" height="1300" loading="lazy"></figure><figure class="zoom ic"><img src="/apps/img/civics20-192.png" alt="" width="192" height="192" loading="lazy"></figure></div></div></section>
+<section class="card a5" id="bb"><div class="txt rise"><p class="eb ic"><img src="/apps/img/blob-96.webp" alt="" width="64" height="64" loading="lazy"><span>Blob Blaster · 쉬는 시간 게임</span></p><h2 class="disp">몽땅 터뜨려!</h2><p class="lead">피하는 건 손가락이, 쏘는 건 우주선이 알아서 해요. 단계마다 강화 카드를 고르고, 5단계마다 나오는 보스까지 쓰러뜨려 봐요.</p><ul class="facts"><li>무료</li><li>광고·결제 없음</li><li>가입 없이</li><li>오프라인</li></ul><div class="ctas"><a class="cta" href="https://apps.apple.com/us/app/blob-blaster-auto-fire-arcade/id6839854389?pt=129781237&amp;ct=apps-hub-blob&amp;mt=8" data-track="bb_store">App Store에서 보기 →</a><a class="sub" href="https://app.thoysinc.com/blob-blaster/en/" data-track="bb_more">자세히</a></div></div><div class="vis" data-bleed><div class="stage"><figure class="dev"><img src="/apps/img/scr-blob-play.webp" alt="Blob Blaster 전투 화면: 숫자 블롭이 몰려오고 아래 우주선이 자동으로 쏴요" width="600" height="1300" loading="lazy"></figure><figure class="zoom"><img src="/apps/img/chip-blob.webp" alt="확대: 총알에 맞아 놀란 분홍 블롭" width="600" height="450" loading="lazy"></figure></div></div></section>
 </main>
-
-<footer><div class="wrap">
-  <p class="pv"><b data-t="pv-h">개인정보 처리방침</b>
-    <a href="https://app.thoysinc.com/dollar-steps/privacy.html" data-href-en="https://app.thoysinc.com/dollar-steps/en/privacy.html">Dollar Steps</a>
-    <a href="https://app.thoysinc.com/privacy.html" data-href-en="https://app.thoysinc.com/en/privacy.html" data-t="gn-name">가늠</a>
-    <a href="https://app.thoysinc.com/civics20/privacy.html" data-href-en="https://app.thoysinc.com/civics20/en/privacy.html" data-t="cv-name">시민권 20문항</a>
-    <a href="https://app.thoysinc.com/blob-blaster/privacy.html" data-href-en="https://app.thoysinc.com/blob-blaster/en/privacy.html">Blob Blaster</a></p>
-  <!-- Apple 배지를 쓰면 Apple 상표 표시를 페이지에 한 번(App Store Marketing Guidelines) -->
-  <p class="tm">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
-  <p>Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</p>
-</div></footer>
-
-<script>
-// 방문 통계: thoysinc.com 다른 페이지와 같은 Application Insights(appi-thoysinc-note)로 보냅니다.
-// 쿠키를 쓰지 않아 동의 배너가 필요 없습니다. 원본: thoysinc-note src/scripts/analytics.ts
-(function(){
-  var KEY = 'e981b35b-c66a-4737-b998-7be12a1a9ffd';
-  var URL_ = 'https://centralus-2.in.applicationinsights.azure.com/v2/track';
-  var sid = Math.random().toString(36).slice(2, 12);
-  // 들어온 경로(?src=azt-board 등, 마케팅 store-report-site-copy.md 3절): 소문자·숫자·하이픈만
-  var src = ''; try { src = (new URLSearchParams(location.search).get('src') || '').toLowerCase(); } catch (e) {}
-  if (!/^[a-z0-9-]{1,40}$/.test(src)) src = '';
-  window.srSource = src;
-  function send(type, baseData){
-    var body = JSON.stringify({
-      name: 'Microsoft.ApplicationInsights.' + KEY.replace(/-/g, '') + '.' + (type === 'PageViewData' ? 'PageView' : 'Event'),
-      time: new Date().toISOString(), iKey: KEY,
-      tags: { 'ai.operation.name': location.pathname, 'ai.session.id': sid, 'ai.device.type': 'Browser' },
-      data: { baseType: type, baseData: Object.assign({ ver: 2 }, baseData) }
-    });
-    try {
-      fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true })
-        .catch(function(){ if (navigator.sendBeacon) navigator.sendBeacon(URL_, new Blob([body], { type: 'text/plain;charset=UTF-8' })); });
-    } catch (e) {}
-  }
-  window.srTrack = {
-    page: function(){ send('PageViewData', { name: document.title, url: location.href, duration: '00:00:00.000',
-      properties: { lang: document.documentElement.lang, referrer: document.referrer || '(direct)', src: src || '(none)' } }); },
-    event: function(name, props){ send('EventData', { name: name, properties: Object.assign({ page: location.pathname, lang: document.documentElement.lang, src: src || '(none)' }, props || {}) }); }
-  };
-})();
-</script>
-
-<script>
-(function(){
-  // ── 영어 문구는 여기 한곳 ── 출처: report-maker/docs/apps-hub-facts.md(App Store 영어 부제 원문), /store-report/ 영어 원문.
-  // Dollar Steps "401(k)…" 줄은 영어 원문이 없어 영어에서는 비워요(빈 줄은 CSS가 숨겨요).
-  var T = { en: {
-    'h1': 'Thoys apps',
-    'ds-one': 'US money lessons in Korean', 'ds-sub': '',
-    'paid': 'Paid', 'free': 'Free',
-    'ds-price': 'Free to start · unlock all lessons $9.99 (one time)',
-    'privacy': 'Privacy policy', 'more': 'Details', 'badge-alt': 'Download on the App Store',
-    'sr-kick': 'FOR STORE OWNERS', 'sr-name': 'Store Report',
-    'sr-h': 'What you actually kept this month, from your Clover records — on your phone anytime',
-    'sr-price': 'Café &amp; dessert $59/mo · Restaurants $99/mo · Setup $199 (one time)',
-    'sr-demo': 'Book a free demo', 'sr-more': 'Learn more',
-    'h-family': 'For you and your family', 'h-games': 'Games',
-    'gn-name': 'Ganeum', 'gn-one': 'Three fields in, a report out',
-    'gn-price': 'Free · Personal Plus $4.99 once · Business $7.99/mo (15-day free trial)',
-    'gn-status': 'Use it on the web now · App Store in review · Android in testing', 'gn-web': 'Use on the web',
-    'cv-name': 'Civics 20', 'cv-one': 'Unofficial 65/20 study guide',
-    'free-line': 'Free · no ads, no purchases',
-    'bb-one': 'Drag, dodge, pop the blobs',
-    'store-view': 'View on the App Store', 'pv-h': 'Privacy policies'
-  } };
-  var nodes = document.querySelectorAll('[data-t]');
-  var alts = document.querySelectorAll('[data-talt]');
-  var hrefs = document.querySelectorAll('[data-href-en]');
-  var ko = {};
-  nodes.forEach(function(n){ ko[n.getAttribute('data-t')] = n.innerHTML; });
-  alts.forEach(function(n){ ko[n.getAttribute('data-talt')] = n.getAttribute('alt'); });
-  hrefs.forEach(function(n){ n.setAttribute('data-href-ko', n.getAttribute('href')); });
-  T.ko = ko;
-  var titles = { ko: 'Thoys 앱', en: 'Thoys apps' };
-  function apply(lang){
-    var d = T[lang] || ko;
-    nodes.forEach(function(n){ var k = n.getAttribute('data-t'); if (d[k] != null) n.innerHTML = d[k]; });
-    alts.forEach(function(n){ var k = n.getAttribute('data-talt'); if (d[k] != null) n.setAttribute('alt', d[k]); });
-    hrefs.forEach(function(n){ n.setAttribute('href', n.getAttribute('data-href-' + lang) || n.getAttribute('data-href-ko')); });
-    // 배지는 화면 언어에 맞는 Apple 공식 배지(한국어 화면 = 한국어 배지)
-    document.querySelectorAll('img[data-badge]').forEach(function(n){ n.src = '/apps/img/badge-appstore-' + lang + '.svg'; });
-    document.documentElement.lang = lang;
-    document.querySelectorAll('.langs button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === lang)); });
-    document.title = titles[lang];
-    try { localStorage.setItem('apps-lang', lang); } catch (e) {}
-  }
-  document.querySelectorAll('.langs button').forEach(function(b){ b.addEventListener('click', function(){ apply(b.dataset.lang); }); });
-  var start = '';
-  try { start = new URLSearchParams(location.search).get('lang') || ''; } catch (e) {}
-  if (!T[start]) { try { start = localStorage.getItem('apps-lang') || ''; } catch (e) { start = ''; } }
-  if (!T[start]) { var nl = (navigator.language || 'ko').slice(0, 2); start = T[nl] ? nl : 'en'; }
-  apply(start);
-  if (window.srTrack) srTrack.page();
-  document.querySelectorAll('[data-track]').forEach(function(a){ a.addEventListener('click', function(){ if (window.srTrack) srTrack.event('cta_' + a.dataset.track); }); });
-})();
-</script>
+<footer><div class="fw"><p class="brand">Thoys는 'The House Of Your Servant'를 줄인 이름이에요. 찾아오신 분께 도움이 되는 집이고 싶어요.</p>
+<p class="pv"><span>개인정보 처리방침</span><a href="https://app.thoysinc.com/dollar-steps/privacy.html">Dollar Steps</a><a href="https://app.thoysinc.com/privacy.html">가늠</a><a href="https://app.thoysinc.com/civics20/privacy.html">시민권 20문항</a><a href="https://app.thoysinc.com/blob-blaster/privacy.html">Blob Blaster</a></p>
+<p class="links"><a href="https://life.thoysinc.com/contact/">문의</a><a href="/">Thoys 홈으로</a></p>
+<p class="tm">Apple and the Apple logo are trademarks of Apple Inc., registered in the U.S. and other countries.</p>
+<p class="pw">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</p></div></footer>
+<script src="/apps/apps.js" defer></script>
 </body>
 </html>
