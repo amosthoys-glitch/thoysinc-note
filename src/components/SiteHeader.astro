@@ -1,0 +1,23 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Jongmin (Amos) Jung
+// Thoys 공통 머리 줄 v1(A안) — thoys-design web/footer/parts/header-www-insurance-ko·en (9c0769e, 2026-12-08).
+// 모양은 src/styles/header.css. 언어 링크는 같은 글의 반대 언어 주소(altHref)로 가요.
+import { type Lang } from '../data/site';
+
+interface Props {
+	lang: Lang;
+	altHref: string;
+}
+const { lang, altHref } = Astro.props;
+const ko = lang === 'ko';
+---
+
+<header class="th" data-site="www-insurance">
+	<a class="th-name" href={ko ? '/insurance/' : '/en/insurance/'}>Thoys 보험 노트</a>
+	<nav class="th-menu" aria-label={ko ? '메뉴' : 'Menu'}></nav>
+	<div class="th-end">
+		<a class="th-lang" href={altHref} hreflang={ko ? 'en' : 'ko'} lang={ko ? 'en' : 'ko'}>{ko ? 'English' : '한국어'}</a>
+		<a class="th-thoys" href={ko ? 'https://www.thoysinc.com/' : 'https://www.thoysinc.com/en/'} aria-label={ko ? 'Thoys 홈으로' : 'Thoys home'}><img src="/assets/brand/thoys-symbol-fill.svg" alt="" width="16" height="16" />Thoys</a>
+	</div>
+</header>

@@ -13,8 +13,8 @@ a{color:inherit}p,h1,h2,h3,ul,ol{margin:0}ul,ol{padding:0;list-style:none}img{ma
 :focus-visible{outline:3px solid #F0B48F;outline-offset:3px}
 .disp:has(> .mt){container-type:inline-size}.mt{display:block;font-size:min(1em,10.4cqi)}@media(max-width:600px){.mt{font-size:min(1em,12.6cqi)}}
 body{background:#EDE6DB;color:#2A2420}
-.top{position:fixed;inset:12px 12px auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:999px;background:rgba(255,250,241,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.top img{height:26px;width:auto}.dots{display:flex;gap:0}.dots a{width:24px;height:24px;display:grid;place-items:center}.dots a::before{content:"";width:12px;height:12px;border-radius:6px;background:#C9B6A0}.dots a.on{width:36px}.dots a.on::before{background:#B5643D;width:28px}
+.top{position:fixed;inset:12px 12px auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:10px 18px;border-radius:999px;background:rgba(255,250,241,.94);border:1px solid rgba(42,36,32,.18);box-shadow:0 6px 20px rgba(42,36,32,.08);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.top img{height:26px;width:auto}@media (max-width:899px){.top{padding:4px 12px 4px 18px;border-radius:24px}}.dots{display:flex;gap:0}.dots a{width:24px;height:24px;display:grid;place-items:center}.dots a::before{content:"";width:12px;height:12px;border-radius:6px;background:#C9B6A0}.dots a.on{width:36px}.dots a.on::before{background:#B5643D;width:28px}
 .deck{padding:12px}
 .card{position:sticky;top:12px;min-height:calc(100svh - 24px);border-radius:28px;overflow:hidden;overflow:clip;margin-bottom:12px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(24px,4vw,64px);padding:clamp(88px,10vh,120px) clamp(24px,5vw,80px) clamp(40px,6vh,72px);transform-origin:50% 0}
 .card .eb{opacity:.9}.card h2,.card h1{font-size:clamp(46px,6.4vw,104px);margin:18px 0 0}.card .lead{font-size:clamp(17px,1.4vw,20px);margin-top:22px;max-width:30em}
@@ -89,7 +89,7 @@ footer{padding:28px max(20px,4vw) 48px;font-size:14px;color:#4A433C}footer .fw{m
 :lang(en) .c3 h2{font-size:clamp(32px,4vw,64px)}
 :lang(en) .tear .big{font-size:clamp(72px,7.4vw,112px);white-space:nowrap}
 @media (max-width:860px){:lang(en) .c3 h2{font-size:clamp(30px,8.6vw,40px)}:lang(en) .dues a{grid-template-columns:84px 1fr;row-gap:2px}:lang(en) .dues .dw{grid-column:2}}
-.top .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;font-weight:700;color:#2A2420;text-decoration:none}.top .lang:hover{text-decoration:underline}.top .r{display:flex;align-items:center;gap:16px}
+.top .lang{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:15px;font-weight:700;color:#2A2420;text-decoration:none}.top .lang:hover{text-decoration:underline}.top .r{display:flex;align-items:center;gap:16px}
 .c5 h2.disp{container-type:inline-size}
 /* moah 그림: 검색창 + 조직도. 무리마다 색(--c 진한 색 면·흰 글, --s 옅은 색 면·진한 글) */
 .mz{width:min(640px,100%);justify-self:stretch;margin:0 auto;font-size:18px;line-height:1.3;color:#2A2420}
@@ -103,4 +103,71 @@ footer{padding:28px max(20px,4vw) 48px;font-size:14px;color:#4A433C}footer .fw{m
 .mtree .gl{display:inline-block!important;background:var(--c)!important;border:0!important;color:#fff;border-radius:14px!important;padding:11px 18px!important}
 .mtree .g1{--c:#A1502C;--s:#FBE8DB}.mtree .g2{--c:#1C6660;--s:#DCEFEB}.mtree .g3{--c:#3B4C8C;--s:#E2E6F6}
 @media (max-width:860px){.c5 .vis{margin-top:8px}.mz{font-size:16px}.mq{min-height:56px;font-size:20px}.mtree{margin-left:24px}.mtree ul{margin-left:16px}.mtree li{padding-left:22px}.mtree li::after{width:22px;top:34px}.mtree li:last-child::before{height:35px}.mtree li>span{padding:10px 14px}}
+/* Thoys 공통 바닥글 v1 — www(홈·/apps·보험 칼럼)·life·blog 세 사이트가 같은 파일을 써요. 웹 디자인 팀 web/footer/ (2026-12-08)
+   순서: ① 그 사이트 고지 글 ② 링크 줄 ③ Thoys 사이트 ④ SNS ⑤ Powered by 줄. 문구는 parts/*.html, 고지 글은 각 사이트 원문 그대로예요.
+   모든 규칙은 footer.tf 아래에만 걸려요. 사이트 CSS의 footer{…}·p{margin}·img{border-radius}·a{color}가 새어 들어와도 이 파일이 이겨요.
+   색(먹색 바탕 #2A2420 위): 본문 #DCD0C2 10.1:1 · 링크 #FAF3EA 13.9:1 · 작은 제목 #C4B5A4 7.7:1. 글자는 모두 14px 이상, 누르는 곳은 높이 44px. */
+footer.tf {
+  --tf-bg: #2A2420;
+  --tf-ink: #FAF3EA;
+  --tf-soft: #DCD0C2;
+  --tf-mute: #C4B5A4;
+  --tf-line: rgba(250, 243, 234, .18);
+  display: block;
+  margin: 56px 0 0;
+  padding: 40px max(20px, 4vw) calc(36px + env(safe-area-inset-bottom, 0px));
+  background: var(--tf-bg);
+  color: var(--tf-soft);
+  font: 400 14px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
+  letter-spacing: 0;
+  text-align: left;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+footer.tf *, footer.tf *::before, footer.tf *::after { box-sizing: border-box; }
+footer.tf p { margin: 0; max-width: none; font-size: inherit; line-height: inherit; }
+footer.tf img { display: block; max-width: none; border-radius: 0; }
+footer.tf a { color: var(--tf-ink); text-decoration: underline; text-decoration-color: rgba(250, 243, 234, .45); text-underline-offset: 3px; }
+footer.tf a:hover { color: var(--tf-ink); text-decoration-color: currentColor; }
+footer.tf a:focus-visible { outline: 2px solid #F0B48F; outline-offset: 2px; border-radius: 4px; }
+footer.tf .tf-in { max-width: 1120px; margin: 0 auto; display: grid; gap: 28px; }
+
+/* ① 고지 글 */
+footer.tf .tf-note { display: grid; gap: 12px; align-content: start; max-width: 70ch; }
+footer.tf .tf-lead { font-size: 16px; line-height: 1.6; color: var(--tf-ink); }
+footer.tf .tf-note a { padding: 6px 0; } /* 글 속 링크도 누르는 곳 높이 32px쯤 */
+
+/* ②③④ 링크 묶음 */
+footer.tf .tf-nav { display: grid; gap: 18px; padding-top: 22px; border-top: 1px solid var(--tf-line); }
+footer.tf .tf-h { margin: 0 0 2px; font-size: 14px; line-height: 1.5; font-weight: 400; color: var(--tf-mute); }
+footer.tf .tf-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 22px; margin: 0; padding: 0; list-style: none; }
+footer.tf .tf-row a { display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; text-decoration: none; }
+footer.tf .tf-row a:hover { text-decoration: underline; }
+footer.tf .tf-row .tf-lab { color: var(--tf-mute); }
+
+/* ④ SNS: life 바닥 줄을 그대로 옮겨요(thoysinc-life site.css .footlinks.social). 공식 로고 파일, 크기(24·24, YouTube 37×32)와 로고 사이 간격 12px을 바꾸지 않아요.
+   누르는 곳도 life처럼 padding 10px + margin -10px(44px). 간격 12px은 Facebook 규칙(로고 폭 절반 이상)에도 맞아요. 줄 맨 앞 로고는 글자 줄과 왼쪽 끝을 맞춰요. */
+footer.tf .tf-sns .tf-row { gap: 6px 12px; padding: 10px 0; }
+footer.tf .tf-sns a { min-height: 0; padding: 10px; margin: -10px; }
+footer.tf .tf-sns a:first-child { margin-left: -10px; }
+footer.tf .tf-sns img { width: 24px; height: 24px; }
+footer.tf .tf-sns img.yt { width: 37px; height: 32px; }
+
+/* ⑤ Powered by 줄: 채운 심볼만(글자 로고 그림 없음, brand.md), 글자 높이쯤 14px */
+footer.tf .tf-pw { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; padding-top: 20px; border-top: 1px solid var(--tf-line); color: var(--tf-mute); }
+footer.tf .tf-pw .tf-by { display: inline-flex; align-items: center; gap: 6px; }
+footer.tf .tf-pw img { width: 14px; height: 14px; }
+/* 좁은 휴대폰: "Powered by Thoys"와 ©를 두 줄로(줄 첫머리에 · 가 오지 않게) */
+@media (max-width: 519px) {
+  footer.tf .tf-pw { flex-direction: column; align-items: flex-start; }
+  footer.tf .tf-pw .tf-dot { display: none; }
+}
+
+/* PC: 왼쪽 ① 고지 글, 오른쪽 ②③④, 아래 ⑤ (읽는 순서는 그대로) */
+@media (min-width: 900px) {
+  footer.tf { padding-top: 56px; }
+  footer.tf .tf-in { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 72px; row-gap: 36px; }
+  footer.tf .tf-nav { padding-top: 0; border-top: 0; align-content: start; }
+  footer.tf .tf-pw { grid-column: 1 / -1; }
+}
 .c0 picture{display:contents}

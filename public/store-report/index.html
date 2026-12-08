@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@500;700;800&family=Inter:wght@700;800&family=Be+Vietnam+Pro:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="/store-report/store-report-site.css">
+<link rel="stylesheet" href="/assets/footer.css">
 <!-- 소개 페이지 방향 2 '한국어 사장님 상담형'(사용자 11/30 "소개 페이지는 2번으로 해").
      모양: 디자인 팀 thoys-design 085dc60 — 토큰 store-report-site.css(--srs-*, tokens/apps 복사본, 바꿀 땐 원본을 고친 뒤 다시 복사),
            본보기 mockups/2026-11-30-store-report-site/site-d2.html, 줄 깨짐 고친 법 5가지 HANDOFF-d2.md.
@@ -122,9 +123,8 @@ form.demo input:focus,form.demo select:focus,form.demo textarea:focus{border-col
 .form-status.ok{background:var(--ok-soft);color:var(--ok)}
 .form-status.err{background:var(--srs-sample-bg);color:var(--srs-sample-ink)}
 
-footer{border-top:1px solid var(--line2);padding:22px 0 calc(var(--srs-sticky-h) + 48px);font-size:14px;color:var(--ink2);line-height:1.6}
-footer div+div{margin-top:6px}
-footer a{color:var(--ink2)}
+/* 공통 바닥글 v1(thoys-design web/footer, 2026-12-08) — 모양은 /assets/footer.css. 휴대폰에서는 아래 고정 버튼에 가리지 않게 여백만 더해요. */
+footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) + 48px + env(safe-area-inset-bottom, 0px))}
 
 /* 휴대폰 아래 고정 버튼 — 첫 화면 버튼이 보이는 동안은 숨김(스크립트) */
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line2);padding:10px max(14px,env(safe-area-inset-left,0px)) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;transition:transform .2s ease}
@@ -164,7 +164,7 @@ footer a{color:var(--ink2)}
   form.demo{margin-top:0;grid-template-columns:1fr 1fr}
   form.demo .full{grid-column:1/-1}
   .sticky{display:none}
-  footer{padding-bottom:28px}
+  footer.tf[data-site="www-store-report"]{padding-bottom:calc(36px + env(safe-area-inset-bottom, 0px))}
 }
 </style>
 </head>
@@ -312,12 +312,19 @@ footer a{color:var(--ink2)}
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div>Powered by Thoys · © 2026 Jongmin Jung · <a href="https://www.thoysinc.com" target="_blank" rel="noopener">thoysinc.com</a></div>
-    <div data-t="legal">Clover는 Fiserv, Inc.의 상표입니다. 매장 리포트는 Fiserv 또는 Clover와 제휴하거나 보증을 받은 제품이 아닙니다. 그 밖의 회사·제품 이름은 각 소유자의 상표입니다.</div>
-    <div data-t="wx">날씨 데이터: Open-Meteo.com (CC BY 4.0) · 화면 속 매장과 숫자는 데모 데이터입니다.</div>
-  </div>
+<!-- Thoys 공통 바닥글 v1 · www-store-report · ko — 웹 디자인 팀 thoys-design web/footer (2026-12-08). 모양은 footer.css, 고지 글은 원문 그대로. -->
+<footer class="tf" data-site="www-store-report">
+<div class="tf-in">
+<div class="tf-note">
+<p data-t="legal">Clover는 Fiserv, Inc.의 상표입니다. 매장 리포트는 Fiserv 또는 Clover와 제휴하거나 보증을 받은 제품이 아닙니다. 그 밖의 회사·제품 이름은 각 소유자의 상표입니다.</p>
+<p data-t="wx">날씨 데이터: Open-Meteo.com (CC BY 4.0) · 화면 속 매장과 숫자는 데모 데이터입니다.</p>
+</div>
+<div class="tf-nav">
+<nav aria-label="Thoys 사이트"><p class="tf-h" data-t="f_sites">Thoys 사이트</p><p class="tf-row"><a href="https://www.thoysinc.com/" data-t="f_home">Thoys 홈</a><a href="https://life.thoysinc.com/" data-t="f_life">미국살이 노트</a><a href="https://blog.thoysinc.com/" data-t="f_it">IT 블로그</a><a href="https://www.thoysinc.com/apps/" data-t="f_apps">앱 모음</a></p></nav>
+
+</div>
+<p class="tf-pw"><span class="tf-by">Powered by <img src="/assets/brand/thoys-symbol-fill-white.svg" alt="" width="14" height="14"> Thoys</span><span class="tf-dot" aria-hidden="true">·</span><span>© 2026 Jongmin (Amos) Jung</span></p>
+</div>
 </footer>
 
 <div class="sticky">
@@ -407,7 +414,7 @@ footer a{color:var(--ink2)}
       "f-send":"Send demo request", "f-privacy":"We use this only to contact you about the demo. We never sell it or use it for ads.",
       "st-need":"Please fill in store name, your name and a valid email.", "st-sending":"Sending…", "st-ok":"Thank you. Your request has been sent; we'll contact you soon.", "st-err":"Sending failed. Please try again in a moment.",
       legal:"Clover is a trademark of Fiserv, Inc. Store Report is not affiliated with or endorsed by Fiserv or Clover. Other company and product names are trademarks of their owners.",
-      wx:"Weather data: Open-Meteo.com (CC BY 4.0) · Stores and numbers on screen are demo data."
+      wx:"Weather data: Open-Meteo.com (CC BY 4.0) · Stores and numbers on screen are demo data.", f_sites:"Thoys sites", f_home:"Thoys home", f_life:"미국살이 노트 (Life in the US)", f_it:"IT blog", f_apps:"Apps"
     },
     vi: {
       brand:"Store Report", demo:"Đăng ký xem thử miễn phí", see:"Xem bảng giá", "demo-short":"Xem thử miễn phí", text:"Nhắn tin",
@@ -455,7 +462,7 @@ footer a{color:var(--ink2)}
       "f-send":"Gửi đăng ký xem thử", "f-privacy":"Thông tin chỉ dùng để liên hệ về buổi xem thử, không bán và không dùng cho quảng cáo.",
       "st-need":"Vui lòng nhập tên quán, họ tên và email hợp lệ.", "st-sending":"Đang gửi…", "st-ok":"Cảm ơn bạn. Đăng ký đã được gửi, chúng tôi sẽ sớm liên hệ.", "st-err":"Gửi không thành công. Vui lòng thử lại sau ít phút.",
       legal:"Clover là nhãn hiệu của Fiserv, Inc. Store Report không liên kết với và không được Fiserv hay Clover bảo trợ. Các tên công ty, sản phẩm khác là nhãn hiệu của chủ sở hữu.",
-      wx:"Dữ liệu thời tiết: Open-Meteo.com (CC BY 4.0) · Quán và số liệu trên màn hình là dữ liệu mẫu."
+      wx:"Dữ liệu thời tiết: Open-Meteo.com (CC BY 4.0) · Quán và số liệu trên màn hình là dữ liệu mẫu.", f_sites:"Các trang Thoys", f_home:"Trang chủ Thoys", f_life:"미국살이 노트 (Life in the US)", f_it:"Blog IT", f_apps:"Ứng dụng"
     }
   };
   var nodes = document.querySelectorAll('[data-t]');

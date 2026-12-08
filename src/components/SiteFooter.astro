@@ -1,6 +1,8 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Jongmin (Amos) Jung
+// Thoys 공통 바닥글 v1 — thoys-design web/footer/parts/www-insurance-ko·en (9c0769e, 2026-12-08).
+// 고지 글은 site.ts 원문 그대로(footLic·footDisc). 보험 칼럼에는 ©를 넣지 않아요(사용자 12/8 결정). 모양은 src/styles/footer.css.
 import { SITE, type Lang } from '../data/site';
 
 interface Props {
@@ -8,18 +10,26 @@ interface Props {
 }
 const { lang } = Astro.props;
 const s = SITE[lang];
+const ko = lang === 'ko';
 ---
 
-<footer class="site">
-	<div class="foot">
-		<p class="lic">{s.footLic}</p>
-		<p class="disc">{s.footDisc}</p>
-		<p class="disc">
-			{lang === 'ko' ? '함께 운영하는 블로그: ' : 'Also by Thoys: '}
-			<a href="https://life.thoysinc.com/">{lang === 'ko' ? '미국살이 노트 (미국 생활 정보)' : '미국살이 노트 (life in the US, Korean)'}</a>
-			· <a href="https://blog.thoysinc.com/">{lang === 'ko' ? 'IT 블로그' : 'IT blog'}</a>
-			· <a href={lang === 'ko' ? 'https://app.thoysinc.com/' : 'https://app.thoysinc.com/en/'}>{lang === 'ko' ? '가늠 (가계부·가게 장부 앱)' : 'Ganeum (budget & shop-ledger app)'}</a>
-		</p>
-		<p class="tech">{s.footTech} · <a href="/privacy/">{lang === 'ko' ? '개인정보처리방침' : 'Privacy Policy'}</a></p>
-	</div>
+<footer class="tf" data-site="www-insurance">
+<div class="tf-in">
+<div class="tf-note">
+<p>{s.footLic}</p>
+<p>{s.footDisc}</p>
+</div>
+<div class="tf-nav">
+<nav aria-label={ko ? '사이트 안내' : 'Site links'}>
+<p class="tf-row"><a href="/privacy/">{ko ? '개인정보처리방침' : 'Privacy Policy'}</a></p>
+</nav>
+{ko ? (
+<nav aria-label="Thoys 사이트"><p class="tf-h">Thoys 사이트</p><p class="tf-row"><a href="https://www.thoysinc.com/">Thoys 홈</a><a href="https://life.thoysinc.com/">미국살이 노트</a><a href="https://blog.thoysinc.com/">IT 블로그</a><a href="https://www.thoysinc.com/apps/">앱 모음</a></p></nav>
+) : (
+<nav aria-label="Thoys sites"><p class="tf-h">Thoys sites</p><p class="tf-row"><a href="https://www.thoysinc.com/en/">Thoys home</a><a href="https://life.thoysinc.com/en/">미국살이 노트 (Life in the US)</a><a href="https://blog.thoysinc.com/">IT blog</a><a href="https://www.thoysinc.com/en/apps/">Apps</a></p></nav>
+)}
+<div class="tf-sns"><p class="tf-h">{ko ? '릴스로도 만나요' : 'Watch our reels'}</p><p class="tf-row"><a href="https://www.instagram.com/thoys.life/" target="_blank" rel="noopener" aria-label="Instagram @thoys.life" title="Instagram @thoys.life"><img src="/assets/brand/Instagram_Glyph_White.svg" alt="" width="24" height="24" loading="lazy"></a><a href="https://www.facebook.com/profile.php?id=61596738938034" target="_blank" rel="noopener" aria-label="Facebook 미국살이 노트" title="Facebook 미국살이 노트"><img src="/assets/brand/Facebook_Logo_Primary.png" alt="" width="24" height="24" loading="lazy"></a><a href="https://www.youtube.com/@thoyslife" target="_blank" rel="noopener" aria-label="YouTube 미국살이 노트 /@thoyslife" title="YouTube 미국살이 노트 /@thoyslife"><img class="yt" src="/assets/brand/yt_icon_red_digital.png" alt="" width="37" height="32" loading="lazy"></a></p></div>
+</div>
+<p class="tf-pw"><span class="tf-by">Powered by <img src="/assets/brand/thoys-symbol-fill-white.svg" alt="" width="14" height="14"> Thoys</span></p>
+</div>
 </footer>

@@ -2,10 +2,13 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Jongmin (Amos) Jung
 import '../styles/note.css';
+import '../styles/header.css';
+import '../styles/footer.css';
 import { getImage } from 'astro:assets';
 import Masthead from '../components/Masthead.astro';
 import StickyBar from '../components/StickyBar.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
 import TermTip from '../components/TermTip.astro';
 import { SITE, type Lang } from '../data/site';
 import { DEFAULT_PHOTO, PHOTOS, type PhotoKey } from '../data/photos';
@@ -121,7 +124,8 @@ const cardUrl = new URL(card.src, Astro.site);
 	</head>
 	<body>
 		<StickyBar lang={lang} altHref={altHref} section={section} />
-		<Masthead lang={lang} altHref={altHref} compact={compactMasthead} />
+		<SiteHeader lang={lang} altHref={altHref} />
+		{!compactMasthead && <Masthead lang={lang} altHref={altHref} />}
 		<main>
 			<slot />
 		</main>
