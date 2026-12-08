@@ -1,8 +1,6 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Jongmin (Amos) Jung
-// Pretendard 400·700(OFL 1.1) 직접 두기 — /fonts/pretendard/, 2026-12-07 디자인 팀 blog-fonts.md
-import '../styles/pretendard.css';
 import '../styles/note.css';
 import { getImage } from 'astro:assets';
 import Masthead from '../components/Masthead.astro';
@@ -78,6 +76,10 @@ const favicon =
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		{/* 밝은 화면 고정(디자인 1단계, 2026-11-28). */}
 		<meta name="color-scheme" content="light" />
+		{/* Pretendard(OFL 1.1, /fonts/pretendard/) — 첫 화면을 막지 않게 700은 preload 뒤 적용, 400은 PC(900px 이상)에서만 받아요(2026-12-07 디자인 팀 blog-fonts.md 9번). */}
+		<link rel="preload" href="/fonts/pretendard/pretendard-700.css" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+		<link rel="stylesheet" href="/fonts/pretendard/pretendard-400.css" media="(min-width: 900px)" />
+		<noscript><link rel="stylesheet" href="/fonts/pretendard/pretendard-700.css" /></noscript>
 		<title>{title}</title>
 		<meta name="description" content={description} />
 		<meta name="naver-site-verification" content="15f7ba4bcbe2075a521e794842aa1fd8961dc626" />
