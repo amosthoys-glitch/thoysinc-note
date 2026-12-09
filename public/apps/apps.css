@@ -100,6 +100,7 @@ footer{padding:28px max(20px,4vw) 48px;font-size:14px;color:#4A433C}footer .fw{m
 .card .eb.ic{display:flex;align-items:center;gap:12px;text-transform:none;letter-spacing:.06em}.card .eb img{width:44px;height:44px;border-radius:11px;flex:none}
 .price{margin-top:18px;font-size:17px;font-weight:700}.note{margin-top:10px;font-size:15px}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:28px}.ctas .cta{margin-top:0}
+.ctas .badge{display:inline-block;line-height:0}.ctas .badge img{display:block;height:48px;width:auto}
 .ctas .sub{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
 /* 앱 아이콘을 폰 옆에 띄워요(확대 조각이 없는 카드) */
 .zoom.ic{width:clamp(96px,10vw,132px);left:max(-4%,-30px);bottom:16%;border-radius:26px;border:0;background:transparent}
