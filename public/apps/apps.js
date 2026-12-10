@@ -1,5 +1,5 @@
 // thoysinc.com/apps 스크립트(홈 방향 2와 같음). 없어도 글은 다 보여요.
-// 방문·누르기 기록은 지금 /apps와 같은 이름(data-track: ds_top·sr_demo·sr_more·gn_web·gn_more·cv_store·bb_store·bb_more)이에요.
+// 방문·누르기 기록은 지금 /apps와 같은 이름(data-track: ds_top·sr_demo·sr_more·gn_play·gn_web·gn_more·cv_store·bb_store·bb_more)이에요.
 // 첫 화면을 먼저 그린 뒤(한 프레임 뒤) 돌려요. 카드가 화면에 들어오면 흐릿하게 올라오기(한 번) + 위 점 표시. '동작 줄이기'면 처음부터 다 보여요.
 (function(run){if(window.requestAnimationFrame)requestAnimationFrame(function(){setTimeout(run,0);});else run();})(function(){
 (function(){var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,els=document.querySelectorAll('.rise');
