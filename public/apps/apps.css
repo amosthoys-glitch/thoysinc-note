@@ -101,6 +101,8 @@ footer{padding:28px max(20px,4vw) 48px;font-size:14px;color:#4A433C}footer .fw{m
 .price{margin-top:18px;font-size:17px;font-weight:700}.note{margin-top:10px;font-size:15px}
 .ctas{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:28px}.ctas .cta{margin-top:0}
 .ctas .badge{display:inline-block;line-height:0}.ctas .badge img{display:block;height:48px;width:auto}
+/* Google Play 배지: 공식 PNG를 고치지 않고 둘레 투명 여백만 음수 여백으로 덮어, 보이는 검은 부분 = App Store 배지와 같은 48px 높이(Google: 다른 배지와 같거나 크게) */
+.ctas .badge.gp img[src$="-ko.png"]{height:63px;margin:-7.3px 0 -7.7px}.ctas .badge.gp img[src$="-en.png"]{height:72px;margin:-11.8px}
 .ctas .sub{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
 /* 앱 아이콘을 폰 옆에 띄워요(확대 조각이 없는 카드) */
 .zoom.ic{width:clamp(96px,10vw,132px);left:max(-4%,-30px);bottom:16%;border-radius:26px;border:0;background:transparent}
