@@ -1,0 +1,118 @@
+---
+// SPDX-License-Identifier: MIT
+// Copyright (c) 2026 Jongmin (Amos) Jung
+// 영어 개인정보처리방침(2026-12-12 법적 점검 7번). 내용은 한국어판 src/pages/privacy.astro와 같아요. 한쪽을 고치면 다른 쪽도 같이 고쳐요.
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site';
+import { EMAIL } from '../../data/cta';
+
+const lang = 'en' as const;
+const s = SITE[lang];
+// Update this date whenever the content changes.
+const UPDATED = 'December 12, 2026';
+---
+
+<Base
+	lang={lang}
+	path="privacy"
+	section="privacy"
+	title={`Privacy Policy — ${s.brand}`}
+	description="How thoysinc.com (the Thoys home page and Thoys Insurance Notes) handles visitor information."
+>
+	<article class="prose privacy">
+		<h1>Privacy Policy</h1>
+		<p class="updated">Last updated: {UPDATED}</p>
+
+		<p>
+			www.thoysinc.com (the Thoys home page and the Thoys Insurance Notes column, "this site") cares about your privacy. This page
+			explains what information this site actually handles and how. 미국살이 노트 (life.thoysinc.com), the IT blog (blog.thoysinc.com)
+			and our apps each follow their own privacy policies.
+		</p>
+
+		<h2>1. Information you give us</h2>
+		<p>
+			This site has no sign-up or comments. We receive your name, contact details and message only when you book a consultation or
+			contact us by email. We use this information only for the consultation and our reply, and we do not sell it or give it to
+			third parties for marketing. Personal financial or health information learned during a consultation is kept confidential under
+			the rules that apply to insurance business.
+		</p>
+		<p>
+			Consultations are booked through a Microsoft Outlook booking page. Information you enter when booking is also processed under
+			Microsoft's privacy policy.
+		</p>
+
+		<h2>2. Visit statistics</h2>
+		<p>
+			To learn which pages and articles are read, we record page visits and consultation button clicks with Microsoft Azure
+			Application Insights. The record includes the page address, the previous page address and the browser language. It
+			<b>does not use cookies</b>, so return visits are not tied to the same person. No personally identifying information such as
+			your name or contact details is included.
+		</p>
+		<p>
+			This site runs on Microsoft Azure Static Web Apps. Like any website, the hosting servers may record technical information such
+			as your IP address and browser type, for security and operations.
+		</p>
+
+		<h2>3. Cookies and advertising</h2>
+		<p>
+			This site does not use cookies right now and does not show ads. Fonts and images are served from this site's own server, so
+			your visit information is not passed to other companies. The page header contains one Google AdSense account verification tag
+			(a meta tag); it only confirms who owns the site and does not collect visitor information or show ads.
+		</p>
+		<p>We may show Google AdSense ads on this site in the future. If we do, ads will be labeled as ads, and:</p>
+		<ul>
+			<li>
+				Third-party vendors, including Google, may use cookies to serve ads based on your prior visits to this site or other
+				websites.
+			</li>
+			<li>
+				Google's use of advertising cookies enables it and its partners to serve ads to you based on your visits to this site and/or
+				other sites on the Internet.
+			</li>
+			<li>
+				You may opt out of personalized advertising by visiting
+				<a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ads Settings</a>. You can also opt out of a
+				third-party vendor's use of cookies for personalized advertising by visiting
+				<a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">www.aboutads.info</a>.
+			</li>
+			<li>
+				You can read how Google uses data at
+				<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener"
+					>How Google uses information from sites or apps that use our services</a
+				>.
+			</li>
+		</ul>
+		<p>You can refuse or delete cookies in your browser settings. You can still read every article on this site with cookies turned off.</p>
+
+		<h2>4. External links</h2>
+		<p>Once you follow a link to another site, that site's privacy policy applies.</p>
+
+		<h2>5. Children's privacy</h2>
+		<p>This site is not directed at children under 13 and does not knowingly collect personal information from children.</p>
+
+		<h2>6. Contact</h2>
+		<p>
+			Send privacy questions to <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. If this policy changes, we will post the update on this page
+			with the new date.
+		</p>
+	</article>
+
+	<style>
+		.privacy {
+			max-width: 46em;
+			margin: 40px auto 60px;
+			padding: 0 20px;
+		}
+		.privacy .updated {
+			color: var(--ink-faint);
+			font-size: 14px;
+		}
+		.privacy ul {
+			margin: 0 0 20px;
+			padding-left: 1.2em;
+		}
+		.privacy li {
+			margin: 0 0 8px;
+		}
+	</style>
+</Base>
