@@ -12,12 +12,5 @@
   "mimeTypes": {
     ".json": "application/json",
     ".webmanifest": "application/manifest+json"
-  },
-  "routes": [
-    {
-      "route": "/en/privacy/",
-      "redirect": "/privacy/",
-      "statusCode": 301
-    }
-  ]
+  }
 }
