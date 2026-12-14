@@ -24,6 +24,9 @@ const notes = defineCollection({
 		// 연재물. 신문 칼럼을 옮겨 온 글에 붙습니다.
 		series: z.string().optional(),
 		episode: z.number().int().min(1).optional(),
+		// 검색 결과에만 쓰는 제목·설명. 화면의 제목(h1)·발췌는 그대로 둡니다(옛 원고 보호 점검).
+		seoTitle: z.string().optional(),
+		seoDescription: z.string().optional(),
 	}),
 });
 

@@ -34,7 +34,7 @@ const jsonLd = {
 	'@context': 'https://schema.org',
 	'@type': 'BlogPosting',
 	headline: note.data.title,
-	description: note.data.excerpt,
+	description: note.data.seoDescription ?? note.data.excerpt,
 	datePublished: note.data.date.toISOString().slice(0, 10),
 	inLanguage: lang,
 	url: pageUrl,
@@ -51,8 +51,8 @@ const jsonLd = {
 	path={slug}
 	hasAlt={hasAlt}
 	section="posts"
-	title={`${note.data.title} — ${s.brand}`}
-	description={note.data.excerpt}
+	title={`${note.data.seoTitle ?? note.data.title} — ${s.brand}`}
+	description={note.data.seoDescription ?? note.data.excerpt}
 	ogType="article"
 	photo={note.data.photo}
 	jsonLd={jsonLd}
