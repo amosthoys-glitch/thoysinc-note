@@ -5,6 +5,7 @@
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import keepTilde from './src/lib/keep-tilde.mjs';
 
 // 배포 대상마다 주소가 다릅니다.
 //   운영(Azure SWA)      : https://www.thoysinc.com/
@@ -19,6 +20,7 @@ export default defineConfig({
 	base,
 	trailingSlash: 'always',
 	integrations: [
+		keepTilde(),
 		mdx(),
 		sitemap({
 			// public/ 의 손으로 만든 페이지는 sitemap 이 자동으로 찾지 못해 직접 넣습니다.
