@@ -224,6 +224,9 @@ article h1 {
   line-height: 1.1; letter-spacing: -.036em; margin: 14px 0 16px; text-wrap: balance;
 }
 article .dek { margin: 0; color: var(--ink-soft); font-size: 17px; }
+/* 글쓴이·라이선스 한 줄(2026-12-18) */
+article .byline { margin: 0 0 10px; font-size: 14.5px; color: var(--ink-soft); }
+article .byline a { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
 .prose p { margin: 0 0 20px; }
 .prose > p:first-of-type { font-size: 19px; line-height: 1.68; color: var(--ink); }
 .prose h2 {

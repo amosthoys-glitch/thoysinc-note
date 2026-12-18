@@ -66,6 +66,12 @@ const jsonLd = {
 				{catLabel} &nbsp;·&nbsp; {formatDate(note.data.date)} &nbsp;·&nbsp; {note.data.read}
 			</div>
 			<h1>{note.data.title}</h1>
+			{/* 글쓴이·라이선스 한 줄(2026-12-18 참모실·AdSense 점검: 라이선스가 바닥글에만 있었어요). 번호는 사이트에 공개된 그대로. */}
+			<p class="byline">
+				{lang === 'ko'
+					? <>글 <a href={href(lang, 'insurance')} rel="author">Myongah Jung</a> · 애리조나(AZ) 보험 라이선스 17104273 · 생명보험·고정/인덱스 연금</>
+					: <>By <a href={href(lang, 'insurance')} rel="author">Myongah Jung</a> · Licensed Arizona insurance agent, License 17104273 · Life insurance, fixed and indexed annuities</>}
+			</p>
 			{seriesLabel && <p class="series">{seriesLabel}</p>}
 			<p class="dek">{note.data.excerpt}</p>
 		</header>
