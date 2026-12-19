@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="en" data-kind="restaurant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventory · Maru Kitchen (Sample)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<link rel="stylesheet" href="/store-report/demo/static/th-tokens.css">
+<link rel="stylesheet" href="/store-report/demo/static/kind-restaurant.css">
+<link rel="stylesheet" href="/store-report/demo/static/th-components.css">
+<link rel="stylesheet" href="/store-report/demo/static/kind-restaurant-app.css">
+<link rel="icon" href="/store-report/demo/static/icon-badge.svg" type="image/svg+xml">
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#FFFFFF">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="inventory_view">
+<div class="demo-bar" role="note"><b>Demo</b><span>Real screens filled with a made-up store's numbers. Click around.</span><a href="/store-report/?lang=en#demo">Book a free demo for my store</a><a class="demo-other" href="/store-report/demo/en/">Demo home</a></div>
+<div class="demo-toast" hidden>This part is not available in the demo. Book a free demo to see it with your own store's numbers.</div>
+<div class="sample-band" role="note">Sample data — not real sales</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/maru/en/index.html"><span class="th-store-badge" style="--badge:#0F766E;--size:28px" aria-hidden="true">M</span><span class="nm">Maru Kitchen (Sample)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/maru/en/index.html" class="">Overview</a>
+    
+    <a href="/store-report/demo/maru/en/pnl.html" class="">P&amp;L</a>
+    
+    <a href="/store-report/demo/maru/en/menu.html" class="">Menu</a>
+    
+    <a href="/store-report/demo/maru/en/inventory.html" class="on">Inventory</a>
+    
+    <a href="/store-report/demo/maru/en/labor.html" class="">Staffing</a>
+    
+    <a href="/store-report/demo/maru/en/payroll.html" class="">Payroll</a>
+    
+    <a href="/store-report/demo/maru/en/restaurant.html" class="">Servers &amp; tables</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">More ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/maru/en/seasonal.html" class="">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1" class="">Weather</a>
+      
+      <a href="/store-report/demo/maru/en/trends.html" class="">Trends</a>
+      
+      <a href="#" data-demo-off="1" class="">Reports</a>
+      
+      <a href="#" data-demo-off="1" class="">Email report</a>
+      
+      <a href="#" data-demo-off="1" class="">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="Print · save as PDF">🖨 Print</button>
+  
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/maru/ko/inventory.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Maru Kitchen (Sample)</strong>
+  
+  <span>Inventory</span><span class="printed">Printed 2026-12-19 04:32</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>Inventory</h1>
+    <div class="muted small">Receipts → ingredient prices → recipe costs → menu margins, automatically.</div></div>
+  <a class="btn ghost" href="#" data-demo-off="1">📋 Stock count</a>
+  <a class="btn ghost" href="#" data-demo-off="1">🧁 Recipes</a>
+</div>
+
+<div class="grid2">
+  <div class="panel">
+    <h2>Upload receipt <a class="howto" href="#" data-demo-off="1">❓ How to</a></h2>
+    <form class="upload" method="post" action="#" data-demo-off="1" enctype="multipart/form-data" data-upload
+      data-retry="/inventory/receipt/0">
+  <div class="upbtns">
+    <label class="upbtn upcam">
+      <input type="file" name="file" accept="image/*" capture="environment" hidden>
+      <span>📷 Take photo</span>
+    </label>
+    <label class="upbtn uppick">
+      <input type="file" name="files" accept="image/*,application/pdf" multiple hidden>
+      <span class="t-phone">🖼️ Pick several from photos</span><span class="t-pc">📁 Choose receipt files (several)</span>
+    </label>
+  </div>
+  <div class="note updrop">You can also drag files onto this box. Photos (JPG·PNG) and PDFs, several at once.</div>
+  <div class="note upnote">Auto-read receipts: off — the photo is saved and you enter items yourself. (Ask your administrator to turn it on.)</div>
+  
+  <div class="upplan" hidden><div class="upplan-t"></div>
+    <button type="button" class="upgo">Upload</button> <button type="button" class="ghost upcancel">Cancel</button></div>
+  <div class="upbusy" hidden>⏳ Reading the receipt… please keep this page open.</div>
+  <ol class="uplist" hidden></ol>
+  <div class="updone" hidden></div>
+  <div class="upmsg" hidden>
+    <span data-k="plan">Uploading {n} files.</span>
+    <span data-k="plan_ai">AI reads this month {used} → {after}</span>
+    <span data-k="count">{n}</span>
+    <span data-k="busy">⏳ Uploading {i}/{n}… please keep this page open.</span>
+    <span data-k="ok">✅ Read</span>
+    <span data-k="saved">✅ Uploaded (auto-read off)</span>
+    <span data-k="noread">⚠️ Couldn't read it automatically</span>
+    <span data-k="dup">ℹ️ Already uploaded (not read again)</span>
+    <span data-k="type">❌ Only photos (JPG·PNG) or PDFs</span>
+    <span data-k="big">❌ File too large (20 MB max)</span>
+    <span data-k="net">❌ Upload failed — check your internet connection</span>
+    <span data-k="err">❌ Upload failed</span>
+    <span data-k="open">Open</span>
+    <span data-k="retry_up">Upload again</span>
+    <span data-k="retry_read">Read again</span>
+    <span data-k="sum">{ok} uploaded · {bad} failed</span>
+    <span data-k="sum_dup">{dup} already uploaded</span>
+    <span data-k="review">Review receipts →</span>
+    <span data-k="staff_done">The owner will review them before they count.</span>
+  </div>
+</form>
+<script>
+document.querySelectorAll('form[data-upload]').forEach(form => {
+  const $ = s => form.querySelector(s);
+  const T = (k, o) => ((form.querySelector('.upmsg [data-k="' + k + '"]') || {}).textContent || '')
+    .replace(/\{(\w+)\}/g, (_, x) => (o && o[x] != null) ? o[x] : '');
+  const aiEl = $('.upai b');
+  let used = aiEl ? +aiEl.dataset.used : null;
+  const OK_TYPES = /^(image\/|application\/pdf$)/;
+  let chosen = [], busy = false;
+  const items = [];  // {file, li, r}
+
+  // 휴대폰 사진은 크고(HEIC 포함) 느리므로 브라우저에서 JPEG로 줄여서 보낸다.
+  async function shrink(file) {
+    if (!file.type.startsWith('image/')) return { blob: file, name: file.name || 'receipt.pdf' };
+    try {
+      const bmp = await createImageBitmap(file);
+      const scale = Math.min(1, 2000 / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * scale); c.height = Math.round(bmp.height * scale);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.85));
+      if (blob) return { blob, name: 'receipt.jpg' };
+    } catch (e) { /* 줄이기 실패 시 원본 그대로 */ }
+    return { blob: file, name: file.name || 'receipt.jpg' };
+  }
+  // 줄이기 전 원본 지문 — 같은 사진을 또 고르면 서버가 AI 를 부르기 전에 막아요
+  async function sha(file) {
+    try {
+      if (!window.crypto || !crypto.subtle) return '';
+      const d = await crypto.subtle.digest('SHA-256', await file.arrayBuffer());
+      return Array.from(new Uint8Array(d), b => b.toString(16).padStart(2, '0')).join('');
+    } catch (e) { return ''; }
+  }
+  async function post(url, fd) {
+    let res;
+    try { res = await fetch(url, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }); }
+    catch (e) { return { code: 'net' }; }
+    try { return await res.json(); } catch (e) { return { code: res.status === 413 ? 'big' : 'err' }; }
+  }
+  async function sendOne(file) {
+    const s = await shrink(file), fd = new FormData();
+    fd.append('file', s.blob, s.name);
+    const h = await sha(file);
+    if (h) fd.append('orig_sha', h);
+    return post(form.action, fd);
+  }
+  function btn(text, fn) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'ghost small'; b.textContent = text; b.onclick = fn;
+    return b;
+  }
+  function link(url) {
+    const a = document.createElement('a'); a.href = url; a.textContent = T('open'); return a;
+  }
+  function render(it) {
+    const r = it.r || {}, st = it.li.querySelector('.st'), act = it.li.querySelector('.act');
+    act.textContent = '';
+    if (!it.r) { st.textContent = '…'; return; }
+    if (r.ok) {
+      st.textContent = T(!r.api ? 'saved' : r.read ? 'ok' : 'noread');
+      if (r.url && r.api && !r.read) act.append(btn(T('retry_read'), () => reread(it)));
+      if (r.url) act.append(link(r.url));
+    } else if (r.code === 'dup') {
+      st.textContent = T('dup');
+      if (r.url) act.append(link(r.url));
+    } else {
+      st.textContent = T(['type', 'big', 'net'].includes(r.code) ? r.code : 'err');
+      if (!['type', 'big'].includes(r.code)) act.append(btn(T('retry_up'), () => resend(it)));
+    }
+  }
+  function summary() {
+    const ok = items.filter(x => x.r && x.r.ok).length;
+    const dup = items.filter(x => x.r && x.r.code === 'dup').length;
+    const bad = items.filter(x => x.r && !x.r.ok && x.r.code !== 'dup').length;
+    const d = $('.updone'); d.textContent = ''; d.hidden = false;
+    const p = document.createElement('div');
+    p.textContent = T('sum', { ok, bad }) + (dup ? ' · ' + T('sum_dup', { dup }) : '');
+    d.append(p);
+    const first = items.find(x => x.r && x.r.url && x.r.ok) || items.find(x => x.r && x.r.url);
+    if (first) { const a = document.createElement('a'); a.className = 'btn'; a.href = first.r.url; a.textContent = T('review'); d.append(a); }
+    else if (ok) { const s = document.createElement('div'); s.className = 'muted small'; s.textContent = T('staff_done'); d.append(s); }
+    if (aiEl && used != null) aiEl.textContent = T('count', { n: used });
+  }
+  function setBusy(on, text) {
+    busy = on;
+    form.querySelectorAll('.upbtn').forEach(b => b.style.opacity = on ? .5 : '');
+    form.querySelectorAll('.upbtn input').forEach(i => i.disabled = on);
+    const b = $('.upbusy'); b.hidden = !on; if (text) b.textContent = text;
+  }
+  function counted(r) { if (r && r.ai_reads != null && used != null) used = r.ai_reads; }  // 서버가 센 이번 달 장수
+  async function resend(it) {
+    if (busy) return;
+    setBusy(true, T('busy', { i: 1, n: 1 }));
+    it.r = null; render(it);
+    it.r = await sendOne(it.file); counted(it.r);
+    setBusy(false); render(it); summary();
+  }
+  async function reread(it) {
+    if (busy) return;
+    setBusy(true, T('busy', { i: 1, n: 1 }));
+    const fd = new FormData(); fd.append('action', 'retry');
+    const r = await post(form.dataset.retry.replace(/\/0$/, '/' + it.r.rid), fd);
+    if (r && r.ok) { counted(r); it.r.read = r.read; }
+    setBusy(false); render(it); summary();
+  }
+  async function run(files) {
+    if (busy || !files.length) return;
+    $('.upplan').hidden = true;
+    const list = $('.uplist'); list.hidden = false; $('.updone').hidden = true;
+    const batch = files.map(f => {
+      const li = document.createElement('li');
+      const nm = document.createElement('span'); nm.className = 'nm'; nm.textContent = f.name || 'receipt';
+      const st = document.createElement('span'); st.className = 'st';
+      const act = document.createElement('span'); act.className = 'act';
+      li.append(nm, ' ', st, ' ', act); list.append(li);
+      const it = { file: f, li, r: null }; items.push(it); render(it); return it;
+    });
+    for (let i = 0; i < batch.length; i++) {
+      setBusy(true, T('busy', { i: i + 1, n: batch.length }));
+      batch[i].r = await sendOne(batch[i].file); counted(batch[i].r);
+      render(batch[i]);
+    }
+    setBusy(false);
+    const only = batch.length === 1 && items.length === 1 ? batch[0].r : null;
+    if (only && only.ok && only.url) { location.href = only.url; return; }  // 한 장이면 예전처럼 바로 확인 화면
+    summary();
+  }
+  function choose(files) {
+    files = files.filter(f => OK_TYPES.test(f.type || '') || /\.(pdf|jpe?g|png|webp|gif|heic)$/i.test(f.name || ''));
+    if (!files.length) return;
+    if (files.length === 1) { run(files); return; }
+    chosen = files;
+    let t = T('plan', { n: files.length });
+    if (aiEl && used != null) {
+      t += ' ' + T('plan_ai', { used, after: used + files.length });
+    }
+    $('.upplan-t').textContent = t; $('.upplan').hidden = false;
+  }
+  form.querySelectorAll('.upbtn input').forEach(inp => inp.addEventListener('change', () => {
+    const f = Array.from(inp.files || []); inp.value = ''; choose(f);
+  }));
+  $('.upgo').onclick = () => { const f = chosen; chosen = []; run(f); };
+  $('.upcancel').onclick = () => { chosen = []; $('.upplan').hidden = true; };
+  ['dragenter', 'dragover'].forEach(ev => form.addEventListener(ev, e => { e.preventDefault(); if (!busy) form.classList.add('is-drag'); }));
+  ['dragleave', 'drop'].forEach(ev => form.addEventListener(ev, e => { e.preventDefault(); form.classList.remove('is-drag'); }));
+  form.addEventListener('drop', e => { if (!busy) choose(Array.from((e.dataTransfer && e.dataTransfer.files) || [])); });
+});
+</script>
+  </div>
+  <div class="panel">
+    <h2>Purchase price changes <span class="muted small">8%+ vs the 3-week to 3-month average</span></h2>
+    <p class="muted small">No big changes.</p>
+  </div>
+</div>
+
+<div class="panel scroll" id="stock">
+  <h2>Ingredients &amp; stock</h2>
+  <table class="oneline">
+    <tr><th>Ingredient</th><th class="num">Unit cost</th><th>Trend</th><th class="num">Est. stock</th><th class="num">Daily use</th><th class="num">Days left</th><th class="num">Stock value</th><th>Last count</th><th></th></tr>
+    
+    
+    <tr class="total"><td colspan="6">Total</td><td class="num">$0.00</td><td colspan="2"></td></tr>
+  </table>
+  <p class="note">Est. stock = last count + purchases since − recipe use (sales + recorded waste). Daily use is the 4-week average. 'Reorder' = below par.</p>
+  <details><summary class="small">Add / edit ingredient</summary>
+    <form method="post" action="#" data-demo-off="1" class="formgrid" style="margin-top:8px">
+      <label>Ingredient (choose only to edit) <select name="id"><option value="">+ New ingredient</option>
+        </select></label>
+      <label>Name <input name="name" required></label>
+      <label>Base unit <select name="unit"><option>kg</option><option>g</option><option>L</option><option>ml</option><option>ea</option><option>lb</option><option>oz</option></select></label>
+      <label>Category <input name="category" list="cats"><datalist id="cats"></datalist></label>
+      <label>Par level <input name="par" inputmode="decimal"></label>
+      <label class="check" style="flex-direction:row;align-self:end"><input type="checkbox" name="active" value="1" checked> Active</label>
+      <div style="align-self:end"><button>Save</button></div>
+    </form>
+  </details>
+</div>
+
+
+
+<div class="grid2">
+  <div class="panel scroll">
+    <h2>Purchases by month</h2>
+    
+    <table class="small">
+      <tr><th>Month</th><th class="num">Total</th></tr>
+      
+    </table>
+  </div>
+  <div class="panel scroll">
+    <h2>Recent receipts</h2>
+    <table class="small"></table>
+    <h3>By supplier (last 90 days)</h3>
+    <table class="small"></table>
+  </div>
+</div>
+
+</main>
+<footer class="copy">Powered by <img class="th-sym th-sym--light" src="/store-report/demo/static/brand/thoys-symbol-fill.svg" alt="" width="14" height="14" style="height:14px;width:14px;vertical-align:-2px;margin:0 3px 0 4px"><img class="th-sym th-sym--dark" src="/store-report/demo/static/brand/thoys-symbol-fill-white.svg" alt="" width="14" height="14" style="display:none;height:14px;width:14px;vertical-align:-2px;margin:0 3px 0 4px">Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+<nav class="th-tabbar narrow-only" aria-label="Bottom menu">
+  <a href="#" data-demo-off="1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="/store-report/demo/maru/en/pnl.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sales</a>
+  <a href="/store-report/demo/maru/en/menu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</a>
+  <a href="/store-report/demo/maru/en/restaurant.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Staff</a>
+  <a href="#" data-demo-off="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+</nav>
+
+
+
+
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Demo · Store Report</title>
+<link rel="icon" href="/store-report/demo/static/icon-badge.svg" type="image/svg+xml">
+<style>
+:root{color-scheme:light;--bg:#121820;--card:#fff;--ink:#191F28;--ink2:#4E5968;--acc:#1F5BD6}
+*{box-sizing:border-box} body{margin:0;background:var(--bg);color:#fff;font:16px/1.55 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+.demo-bar{background:#FFD66B;color:#2B2000;font-weight:600;font-size:14px;text-align:center;padding:8px 14px}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px;margin-right:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 40px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:14px}
+.top a{color:#C9D1DB;text-decoration:none} .top a[aria-current]{color:#fff;font-weight:700}
+h1{font-size:clamp(26px,4.4vw,40px);line-height:1.25;margin:22px 0 8px;letter-spacing:-.02em}
+.sub{color:#C9D1DB;margin:0 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.tabs button{font:inherit;font-weight:700;border:2px solid #C9D1DB;background:transparent;color:#fff;border-radius:999px;padding:8px 16px;cursor:pointer;min-height:44px}
+.tabs button[aria-pressed=true]{background:#fff;color:var(--ink);border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:6px;background:var(--card);color:var(--ink);border-radius:16px;padding:18px;text-decoration:none;min-height:150px}
+.card b{font-size:18px;line-height:1.35} .card span{color:var(--ink2);font-size:15px;flex:1} .card em{font-style:normal;color:var(--acc);font-weight:700}
+.card:hover{outline:3px solid #9EC2FF}
+.lang{color:#C9D1DB;font-size:14px;margin:16px 0 0}
+.cta{display:inline-block;margin:22px 0 0;background:var(--acc);color:#fff;text-decoration:none;font-weight:700;border-radius:12px;padding:14px 20px}
+.legal{color:#AEB8C4;font-size:12.5px;margin-top:28px}
+[hidden]{display:none!important}
+</style></head><body>
+<div class="demo-bar"><b>Demo</b>Real screens filled with a made-up store&#x27;s numbers. Click around.</div>
+<div class="wrap">
+<div class="top"><a href="/store-report/?lang=en">← About Store Report</a><span><a href="/store-report/demo/ko/">한국어</a> · <a href="/store-report/demo/en/" aria-current=page>EN</a></span></div>
+<h1>What we calculate from your Clover records</h1>
+<p class="sub">Real screens filled with a made-up store&#x27;s numbers. Tap a card to open that screen.</p>
+<div class="tabs" role="group"><button type="button" data-k="maru" aria-pressed="true">Restaurant: Maru Kitchen</button><button type="button" data-k="cafe" aria-pressed="false">Café: Haneul Bakery</button></div>
+<div class="grid" data-k="maru">
+<a class="card" href="/store-report/demo/maru/en/index.html"><b>Sales after delivery-app fees</b><span>What the store actually keeps after DoorDash and Uber Eats fees, as the big number on the first screen.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/maru/en/inventory.html"><b>Receipt photo → ingredient prices → menu cost</b><span>Snap a receipt and ingredient prices update; big price jumps get flagged.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/maru/en/pnl.html"><b>What&#x27;s left this month</b><span>P&amp;L with food, labor and fixed costs, plus what each sales channel really keeps.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/maru/en/menu.html"><b>Profit by menu item</b><span>What each dish keeps after cost, and how often paid add-ons are ordered.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/maru/en/payroll.html"><b>Tip sharing math</b><span>Splits tips the way you choose, as a payroll reference.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/maru/en/labor.html"><b>Staffing by hour</b><span>Sales and staff side by side, hour by hour.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/maru/en/restaurant.html"><b>Servers &amp; tables</b><span>Average check and tips per server, table turns.</span><em>Open →</em></a>
+</div>
+<div class="grid" data-k="cafe" hidden>
+<a class="card" href="/store-report/demo/cafe/en/inventory.html"><b>Receipt photo → ingredient prices → recipe cost</b><span>Snap a receipt; ingredient prices and recipe costs update.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/cafe/en/waste.html"><b>Production &amp; waste</b><span>Made vs. thrown away: waste cost and how much to make next.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/cafe/en/pnl.html"><b>What&#x27;s left this month</b><span>P&amp;L with food, waste, labor and fixed costs.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/cafe/en/menu.html"><b>Profit by menu item</b><span>What each item keeps after cost.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/cafe/en/payroll.html"><b>Tip sharing math</b><span>Splits tips the way you choose, as a payroll reference.</span><em>Open →</em></a>
+<a class="card" href="/store-report/demo/cafe/en/labor.html"><b>Staffing by hour</b><span>Sales and staff side by side, hour by hour.</span><em>Open →</em></a>
+</div>
+<p class="lang">Switch the screens between 한국어 and English anytime.</p>
+<a class="cta" href="/store-report/?lang=en#demo">Book a free demo with my store&#x27;s numbers</a>
+<p class="legal">Clover is a trademark of Fiserv, Inc. Store Report is not affiliated with or endorsed by Fiserv or Clover. The stores and numbers on these screens are samples.</p>
+</div>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+ document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});
+ document.querySelectorAll('.grid').forEach(function(g){g.hidden=g.dataset.k!==b.dataset.k});})});
+if(location.hash==='#cafe')document.querySelector('.tabs button[data-k=cafe]').click();
+</script>
+</body></html>

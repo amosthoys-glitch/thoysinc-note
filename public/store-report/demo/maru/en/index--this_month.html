@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en" data-kind="restaurant">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Maru Kitchen (Sample)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<link rel="stylesheet" href="/store-report/demo/static/th-tokens.css">
+<link rel="stylesheet" href="/store-report/demo/static/kind-restaurant.css">
+<link rel="stylesheet" href="/store-report/demo/static/th-components.css">
+<link rel="stylesheet" href="/store-report/demo/static/kind-restaurant-app.css">
+<link rel="icon" href="/store-report/demo/static/icon-badge.svg" type="image/svg+xml">
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#FFFFFF">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "this_month", "urls": {"this_week": "/store-report/demo/maru/en/index.html", "last7": "/store-report/demo/maru/en/index--last7.html", "last30": "/store-report/demo/maru/en/index--last30.html", "this_month": "/store-report/demo/maru/en/index--this_month.html", "last_month": "/store-report/demo/maru/en/index--last_month.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="overview">
+<div class="demo-bar" role="note"><b>Demo</b><span>Real screens filled with a made-up store's numbers. Click around.</span><a href="/store-report/?lang=en#demo">Book a free demo for my store</a><a class="demo-other" href="/store-report/demo/en/">Demo home</a></div>
+<div class="demo-toast" hidden>This part is not available in the demo. Book a free demo to see it with your own store's numbers.</div>
+<div class="sample-band" role="note">Sample data — not real sales</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/maru/en/index.html"><span class="th-store-badge" style="--badge:#0F766E;--size:28px" aria-hidden="true">M</span><span class="nm">Maru Kitchen (Sample)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/maru/en/index.html" class="on">Overview</a>
+    
+    <a href="/store-report/demo/maru/en/pnl.html" class="">P&amp;L</a>
+    
+    <a href="/store-report/demo/maru/en/menu.html" class="">Menu</a>
+    
+    <a href="/store-report/demo/maru/en/inventory.html" class="">Inventory</a>
+    
+    <a href="/store-report/demo/maru/en/labor.html" class="">Staffing</a>
+    
+    <a href="/store-report/demo/maru/en/payroll.html" class="">Payroll</a>
+    
+    <a href="/store-report/demo/maru/en/restaurant.html" class="">Servers &amp; tables</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">More ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/maru/en/seasonal.html" class="">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1" class="">Weather</a>
+      
+      <a href="/store-report/demo/maru/en/trends.html" class="">Trends</a>
+      
+      <a href="#" data-demo-off="1" class="">Reports</a>
+      
+      <a href="#" data-demo-off="1" class="">Email report</a>
+      
+      <a href="#" data-demo-off="1" class="">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="Print · save as PDF">🖨 Print</button>
+  
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/maru/ko/index--this_month.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Maru Kitchen (Sample)</strong>
+  
+  <span>Overview</span><span class="printed">Printed 2026-12-19 04:32</span></div>
+
+
+
+<style>
+  @media print {
+    .rh .th-fold:not(.is-open), .rh [data-hidden="1"], .rh .th-hidden, .rh .th-kebab, .rh .th-menu,
+    .rh .th-fold__act, .rh .th-fold__mem, .rh .rh-period { display: none !important; }
+    .rh .th-fold__body { display: block !important; }
+  }
+</style>
+<div class="rh" id="rh" data-slug="store">
+<div class="toolbar rh-top">
+  <div class="title"><h1>Overview</h1><div class="muted small">2026-12-01 ~ 2026-12-19 (Tue–Sat)</div></div>
+  <div class="rh-period">
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="today" >Today</option><option value="yesterday" >Yesterday</option><option value="last7" >Last 7 days</option><option value="this_week" >This week</option><option value="last30" >Last 30 days</option><option value="this_month" selected>This month</option><option value="last_month" >Last month</option><option value="last90" >Last 90 days</option><option value="custom" >Custom</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-12-01"> ~ <input type="date" name="end" value="2026-12-19">
+  </span>
+  
+  <select name="c" onchange="this.form.submit()">
+    <option value="none" >Compare: No comparison</option><option value="prev" selected>Compare: Previous period</option><option value="wow" >Compare: Last week</option><option value="yoy" >Compare: Same period last year</option>
+  </select>
+  
+  <button type="submit">View</button>
+</form>
+</div>
+</div>
+
+
+
+<style>
+.demo-calc{background:#fff;color:#191F28;border-radius:18px;padding:20px;margin:0 0 16px;border:3px solid #FFD66B;
+ font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.demo-calc h2{margin:0 0 4px;font-size:20px;color:#191F28}.demo-calc .dc-sub{margin:0 0 14px;color:#4E5968;font-size:14px}
+.dc-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.dc-row,.dc-in{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #E5E8EB;font-size:15px;color:#333D4B}
+.dc-row b{font-variant-numeric:tabular-nums;color:#191F28}
+.dc-in{border-bottom:0;font-weight:700;color:#191F28}
+.dc-box{display:inline-flex;align-items:center;gap:4px;border:2px solid #1F5BD6;border-radius:10px;padding:4px 8px;background:#F2F6FF;font-weight:700}
+.dc-box input{width:7.5em;border:0;background:transparent;font:inherit;font-size:17px;text-align:right;color:#191F28;outline:none}
+.dc-out{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;background:#E8F6EE;border-radius:14px;padding:18px}
+.dc-left-l{font-weight:700;color:#0B6B3A}.dc-left{font-size:clamp(32px,5vw,44px);line-height:1.1;color:#0B6B3A;font-variant-numeric:tabular-nums}
+.dc-margin{color:#0B6B3A;font-weight:600}
+.demo-calc.is-loss .dc-out{background:#FDECEC}.demo-calc.is-loss .dc-out *{color:#B42318}
+.dc-leak{margin:14px 0 0;font-size:14px;color:#333D4B}.dc-leak b{color:#191F28}
+.dc-tag{display:inline-block;background:#FFF1CC;color:#5C4400;border-radius:6px;padding:1px 8px;font-weight:700;margin-right:4px}
+.dc-note{margin:8px 0 0;font-size:12.5px;color:#4E5968}
+@media (max-width:640px){.dc-grid{grid-template-columns:1fr}.demo-calc{padding:16px}}
+</style><section class="demo-calc" aria-label="Add your fixed costs: what&#x27;s left this month">
+<h2>Add your fixed costs: what&#x27;s left this month</h2><p class="dc-sub">Based on November 2026. Change the fixed costs below.</p>
+<div class="dc-grid"><div class="dc-rows"><div class="dc-row"><span>Sales</span><b>$89,361</b></div><div class="dc-row"><span>Food, packaging &amp; waste</span><b>−$24,246</b></div><div class="dc-row"><span>Labor</span><b>−$26,554</b></div><div class="dc-row"><span>Delivery-app fees &amp; ads</span><b>−$1,563</b></div><div class="dc-row"><span>Card fees</span><b>−$2,506</b></div>
+<label class="dc-in"><span>Rent (monthly)</span><span class="dc-box">$<input type="number" inputmode="numeric" min="0" step="100" value="9500" data-demo-calc></span></label>
+<label class="dc-in"><span>Utilities, insurance &amp; other fixed (monthly)</span><span class="dc-box">$<input type="number" inputmode="numeric" min="0" step="100" value="4540" data-demo-calc></span></label>
+</div><div class="dc-out"><span class="dc-left-l"></span><b class="dc-left"></b><span class="dc-margin"></span></div></div>
+<p class="dc-leak"><span class="dc-tag">Money leaking</span> App fees <b>$1,563</b> · Card fees <b>$2,506</b> · Refunds <b>$259</b></p>
+<p class="dc-note">Your Clover records (sales, payments, hours) plus item costs, wages and fixed costs.</p>
+<script>(function(){var D={"rev": 8936140, "var": 5486868, "margin": "{x}% of sales", "left": "What's left", "loss": "Short by"};var root=document.currentScript.parentNode;
+function f(v){return '$'+Math.round(Math.abs(v)/100).toLocaleString('en-US')}
+function run(){var fx=0;root.querySelectorAll('[data-demo-calc]').forEach(function(i){var v=parseFloat(i.value);if(v>0)fx+=v*100});
+var left=D.rev-D.var-fx;root.querySelector('.dc-left').textContent=(left<0?'−':'')+f(left);
+root.querySelector('.dc-left-l').textContent=left<0?D.loss:D.left;root.classList.toggle('is-loss',left<0);
+root.querySelector('.dc-margin').textContent=D.rev?D.margin.replace('{x}',(left/D.rev*100).toFixed(1)):''}
+root.addEventListener('input',run);run();})();</script>
+</section>
+<div class="rh-core" data-zone="core">
+  
+  <section class="rh-card th-hero rh-hero" data-card="hero">
+    <p class="th-hero__label">Store net sales<span class="th-est" title="Calculated from delivery-app fee rates. Uploading a payout file switches to actual amounts.">Est.</span></p>
+    <p class="th-hero__value">$52,169.57</p>
+    
+    <div class="th-delta is-bad">▼
+      $2,011.72 down <span class="th-delta__base">-3.7% vs the previous period</span><span class="th-delta__base"> (through yesterday)</span>
+      </div>
+    
+    
+<p class="th-delta__base sr-collected" style="margin:8px 0 0">Amount collected $63,490.34 · incl. tax $4,305.55 · tips $6,060.70</p>
+    
+    
+    <div class="th-stack is-tall" style="margin-top:20px" role="img" aria-label="Store share and delivery-app fees within Clover net sales">
+      <i style="width:98.20%;background:var(--th-chart-1)"></i><i class="th-stack__fee" style="width:1.80%"></i></div>
+    <div class="th-stack__brace"><span class="is-key" style="flex:98.20">Store share 98.2%</span><span style="flex:16.00">Fees 1.8%</span></div>
+    <div class="th-flow">
+      <p class="th-flow__row"><span>Clover net sales</span><b>$53,126.80</b></p>
+      <p class="th-flow__row is-minus"><span>Delivery app commission <small style="color:var(--th-muted)">(DoorDash 25% · Uber Eats 30%)</small></span><b>− $957.23</b></p>
+      
+      <p class="th-flow__row is-total"><span>Store net sales</span><b>$52,169.57</b></p>
+    </div>
+    
+  
+  </section>
+
+  
+  <section class="rh-card th-section" data-card="where" data-name="어디서 팔렸나">
+    <div class="th-section-head"><h2>Where sales came from</h2><span class="th-section-head__r"><a href="/store-report/demo/maru/en/pnl--this_month.html#channels">Details ›</a><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></span></div>
+    
+    <p class="th-lead">Delivery apps are <b>7%</b> of sales. Previous period: 7%.
+      </p>
+    
+    <div class="th-stack" role="img" aria-label="Sales share by channel"><i style="width:69.83%;background:var(--th-ch-dine)" title="Dine-in 70%"></i><i style="width:23.41%;background:var(--th-ch-togo)" title="To-go &amp; pickup 23%"></i><i style="width:4.56%;background:var(--th-ch-dd)" title="DoorDash 5%"></i><i style="width:2.20%;background:var(--th-ch-ue)" title="Uber Eats 2%"></i></div>
+    
+    <div class="th-stack__brace"><span style="flex:93">In-store &amp; to-go 93%</span><span class="is-key" style="flex:18">Delivery apps 7%</span></div>
+    
+    <ul class="th-keys">
+      
+      <li class="th-key"><i class="th-key__dot" style="background:var(--th-ch-dine)"></i>
+        <span class="th-key__name">Dine-in<small>846 orders</small></span>
+        <span class="th-key__amt">$37,096.20</span><span class="th-key__pct">70%</span></li>
+      
+      <li class="th-key"><i class="th-key__dot" style="background:var(--th-ch-togo)"></i>
+        <span class="th-key__name">To-go &amp; pickup<small>486 orders</small></span>
+        <span class="th-key__amt">$12,435.85</span><span class="th-key__pct">23%</span></li>
+      
+      <li class="th-key"><i class="th-key__dot" style="background:var(--th-ch-dd)"></i>
+        <span class="th-key__name">DoorDash<small>101 orders · store share $1,817.96</small></span>
+        <span class="th-key__amt">$2,423.95</span><span class="th-key__pct">5%</span></li>
+      
+      <li class="th-key"><i class="th-key__dot" style="background:var(--th-ch-ue)"></i>
+        <span class="th-key__name">Uber Eats<small>49 orders · store share $819.56</small></span>
+        <span class="th-key__amt">$1,170.80</span><span class="th-key__pct">2%</span></li>
+      
+    </ul>
+  </section>
+
+  
+  
+  <section class="rh-card th-section" data-card="busy" data-name="제일 바쁜 시간">
+    <div class="th-section-head"><h2>Busiest times</h2><span class="th-section-head__r"><a href="/store-report/demo/maru/en/labor.html">Staffing ›</a><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></span></div>
+    
+
+
+
+    <p class="th-lead">Busiest at <b>6–7pm</b>, and on <b>Friday</b>.</p>
+    <div class="th-subhead"><h3>By hour</h3><span>Share of net sales · per hour</span></div>
+    <ol class="th-vbars" aria-label="Share of net sales by hour">
+      
+      <li class="th-vbar" tabindex="0" data-tip="11–12pm · $2,486 · 5%" aria-label="11–12pm · $2,486 · 5%">
+        <div class="th-vbar__col"><span class="th-vbar__v">5%</span><i style="height:27%"></i></div>
+        <span class="th-vbar__k">11a</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="12–1pm · $6,778 · 13%" aria-label="12–1pm · $6,778 · 13%">
+        <div class="th-vbar__col"><span class="th-vbar__v">13%</span><i style="height:73%"></i></div>
+        <span class="th-vbar__k">12p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="1–2pm · $8,730 · 16%" aria-label="1–2pm · $8,730 · 16%">
+        <div class="th-vbar__col"><span class="th-vbar__v">16%</span><i style="height:94%"></i></div>
+        <span class="th-vbar__k">1p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="2–3pm · $5,564 · 10%" aria-label="2–3pm · $5,564 · 10%">
+        <div class="th-vbar__col"><span class="th-vbar__v">10%</span><i style="height:60%"></i></div>
+        <span class="th-vbar__k">2p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="3–4pm · $2,206 · 4%" aria-label="3–4pm · $2,206 · 4%">
+        <div class="th-vbar__col"><span class="th-vbar__v">4%</span><i style="height:24%"></i></div>
+        <span class="th-vbar__k">3p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="4–5pm · $1,644 · 3%" aria-label="4–5pm · $1,644 · 3%">
+        <div class="th-vbar__col"><span class="th-vbar__v">3%</span><i style="height:18%"></i></div>
+        <span class="th-vbar__k">4p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="5–6pm · $4,877 · 9%" aria-label="5–6pm · $4,877 · 9%">
+        <div class="th-vbar__col"><span class="th-vbar__v">9%</span><i style="height:52%"></i></div>
+        <span class="th-vbar__k">5p</span></li>
+      
+      <li class="th-vbar is-peak" tabindex="0" data-tip="6–7pm · $9,309 · 18%" aria-label="6–7pm · $9,309 · 18%">
+        <div class="th-vbar__col"><span class="th-vbar__v">18%</span><i style="height:100%"></i></div>
+        <span class="th-vbar__k">6p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="7–8pm · $6,207 · 12%" aria-label="7–8pm · $6,207 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:67%"></i></div>
+        <span class="th-vbar__k">7p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="8–9pm · $3,556 · 7%" aria-label="8–9pm · $3,556 · 7%">
+        <div class="th-vbar__col"><span class="th-vbar__v">7%</span><i style="height:38%"></i></div>
+        <span class="th-vbar__k">8p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="9–10pm · $1,788 · 3%" aria-label="9–10pm · $1,788 · 3%">
+        <div class="th-vbar__col"><span class="th-vbar__v">3%</span><i style="height:19%"></i></div>
+        <span class="th-vbar__k">9p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="10–11pm · $16.50 · &lt;1%" aria-label="10–11pm · $16.50 · &lt;1%">
+        <div class="th-vbar__col"><span class="th-vbar__v">&lt;1%</span><i style="height:0%"></i></div>
+        <span class="th-vbar__k">10p</span></li>
+      
+    </ol>
+    <div class="th-subhead"><h3>By day</h3><span>Share of net sales</span></div>
+    <ol class="th-vbars is-days" aria-label="Share of net sales by day">
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Monday · $4,335 · 8%" aria-label="Monday · $4,335 · 8%">
+        <div class="th-vbar__col"><span class="th-vbar__v">8%</span><i style="height:40%"></i></div>
+        <span class="th-vbar__k">Mon</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Tuesday · $7,589 · 14%" aria-label="Tuesday · $7,589 · 14%">
+        <div class="th-vbar__col"><span class="th-vbar__v">14%</span><i style="height:70%"></i></div>
+        <span class="th-vbar__k">Tue</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Wednesday · $7,442 · 14%" aria-label="Wednesday · $7,442 · 14%">
+        <div class="th-vbar__col"><span class="th-vbar__v">14%</span><i style="height:68%"></i></div>
+        <span class="th-vbar__k">Wed</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Thursday · $9,291 · 17%" aria-label="Thursday · $9,291 · 17%">
+        <div class="th-vbar__col"><span class="th-vbar__v">17%</span><i style="height:85%"></i></div>
+        <span class="th-vbar__k">Thu</span></li>
+      
+      
+      <li class="th-vbar is-peak" tabindex="0" data-tip="Friday · $10,899 · 21%" aria-label="Friday · $10,899 · 21%">
+        <div class="th-vbar__col"><span class="th-vbar__v">21%</span><i style="height:100%"></i></div>
+        <span class="th-vbar__k">Fri</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Saturday · $7,310 · 14%" aria-label="Saturday · $7,310 · 14%">
+        <div class="th-vbar__col"><span class="th-vbar__v">14%</span><i style="height:67%"></i></div>
+        <span class="th-vbar__k">Sat·today</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Sunday · $6,295 · 12%" aria-label="Sunday · $6,295 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:58%"></i></div>
+        <span class="th-vbar__k">Sun</span></li>
+      
+    </ol>
+    <p class="th-vbars-note"><span>Tap a bar to see the amount</span></p>
+  </section>
+  
+
+  
+  
+  
+  <section class="rh-card th-section" data-card="menu" data-name="배달 인기 메뉴">
+    <div class="th-section-head"><h2>Top delivery items</h2><span class="th-section-head__r"><a href="/store-report/demo/maru/en/menu--this_month.html">All ›</a><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></span></div>
+    <p class="th-lead rh-legend"><span><i class="th-key__dot" style="display:inline-block;background:var(--th-ch-dd);margin-right:6px"></i>DoorDash</span><span><i class="th-key__dot" style="display:inline-block;background:var(--th-ch-ue);margin-right:6px"></i>Uber Eats</span></p>
+    <ol class="th-hbars">
+      
+      <li class="th-hbar"><span class="th-hbar__no">1</span><span class="th-hbar__name">Pork Mandu (6 pc)</span>
+        <span class="th-hbar__val">28</span>
+        <span class="th-hbar__track" title="DoorDash 18 · Uber Eats 10"><i style="width:64.29%;background:var(--th-ch-dd)"></i><i style="width:35.71%;background:var(--th-ch-ue)"></i></span></li>
+      
+      <li class="th-hbar"><span class="th-hbar__no">2</span><span class="th-hbar__name">Chicken Katsu Bento</span>
+        <span class="th-hbar__val">28</span>
+        <span class="th-hbar__track" title="DoorDash 16 · Uber Eats 12"><i style="width:57.14%;background:var(--th-ch-dd)"></i><i style="width:42.86%;background:var(--th-ch-ue)"></i></span></li>
+      
+      <li class="th-hbar"><span class="th-hbar__no">3</span><span class="th-hbar__name">Dolsot Bulgogi Bibimbap</span>
+        <span class="th-hbar__val">27</span>
+        <span class="th-hbar__track" title="DoorDash 20 · Uber Eats 7"><i style="width:71.43%;background:var(--th-ch-dd)"></i><i style="width:25.00%;background:var(--th-ch-ue)"></i></span></li>
+      
+      <li class="th-hbar"><span class="th-hbar__no">4</span><span class="th-hbar__name">Jjajangmyeon</span>
+        <span class="th-hbar__val">22</span>
+        <span class="th-hbar__track" title="DoorDash 20 · Uber Eats 2"><i style="width:71.43%;background:var(--th-ch-dd)"></i><i style="width:7.14%;background:var(--th-ch-ue)"></i></span></li>
+      
+      <li class="th-hbar"><span class="th-hbar__no">5</span><span class="th-hbar__name">Bulgogi Bento</span>
+        <span class="th-hbar__val">21</span>
+        <span class="th-hbar__track" title="DoorDash 18 · Uber Eats 3"><i style="width:64.29%;background:var(--th-ch-dd)"></i><i style="width:10.71%;background:var(--th-ch-ue)"></i></span></li>
+      
+    </ol>
+  </section>
+  
+</div>
+
+
+
+
+
+<div class="rh-card rh-folds">
+  <div class="th-folds-head"><h2>More</h2><p>Open these when you need them. Cards you open stay open next time on this device.</p></div>
+  <div class="th-folds" data-zone="folds">
+
+  
+  
+  
+  
+    
+  
+  
+<section class="th-fold" data-card="profit" data-name="이 기간 남는 돈">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-profit"><span class="th-fold__t"><b>What's left this period</b><small>$11,780.78 · margin 22%</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-profit" hidden>
+    
+    <div class="th-flow" style="margin-top:0">
+      <p class="th-flow__row is-total"><span>After costs</span><b>$11,780.78</b></p>
+      <p class="th-flow__row"><span>Margin</span><b>22.2%</b></p>
+      <p class="th-flow__row"><span>Food, waste &amp; labor %</span><b>55.8%</b></p>
+    </div>
+    
+  </div>
+</section>
+
+
+  
+  
+  
+<section class="th-fold" data-card="day" data-name="요일별 매출 비중">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-day"><span class="th-fold__t"><b>Sales share by weekday</b><small>Thu &amp; Fri are busiest (38% of the week)</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-day" hidden>
+    <div class="scroll"><table class="th-table is-tight"><thead><tr><th>Channel</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody>
+      <tr><td>Dine-in</td><td><span style="background:transparent">8%</span></td><td><span style="background:var(--th-tint-1)">16%</span></td><td><span style="background:transparent">14%</span></td><td><span style="background:var(--th-tint-2)">18%</span></td><td><span style="background:var(--th-tint-3)">21%</span></td><td><span style="background:transparent">12%</span></td><td><span style="background:transparent">13%</span></td></tr><tr><td>To-go &amp; pickup</td><td><span style="background:transparent">10%</span></td><td><span style="background:transparent">12%</span></td><td><span style="background:transparent">15%</span></td><td><span style="background:var(--th-tint-2)">19%</span></td><td><span style="background:var(--th-tint-2)">18%</span></td><td><span style="background:var(--th-tint-1)">17%</span></td><td><span style="background:transparent">10%</span></td></tr><tr><td>DoorDash</td><td><span style="background:transparent">4%</span></td><td><span style="background:transparent">6%</span></td><td><span style="background:var(--th-tint-3)">21%</span></td><td><span style="background:var(--th-tint-1)">15%</span></td><td><span style="background:var(--th-tint-3)">23%</span></td><td><span style="background:var(--th-tint-3)">23%</span></td><td><span style="background:transparent">8%</span></td></tr><tr><td>Uber Eats</td><td><span style="background:transparent">4%</span></td><td><span style="background:transparent">11%</span></td><td><span style="background:transparent">7%</span></td><td><span style="background:transparent">8%</span></td><td><span style="background:var(--th-tint-3)">34%</span></td><td><span style="background:var(--th-tint-2)">18%</span></td><td><span style="background:var(--th-tint-2)">17%</span></td></tr>
+    </tbody></table></div>
+    <p class="rh-note">Each channel's week = 100%. Darker cells sold more.</p>
+  </div>
+</section>
+
+
+  
+  
+  
+<section class="th-fold" data-card="slot" data-name="시간대별 매출 비중">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-slot"><span class="th-fold__t"><b>Sales share by time of day</b><small>Dinner (5–9pm): 45% of sales</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-slot" hidden>
+    <div class="scroll"><table class="th-table is-tight"><thead><tr><th>Channel</th><th>Morning (–11am)</th><th>Lunch (11am–2pm)</th><th>Afternoon (2–5pm)</th><th>Dinner (5–9pm)</th><th>Late (9pm–)</th></tr></thead><tbody>
+      <tr><td>Dine-in</td><td><span style="background:transparent">0%</span></td><td><span style="background:var(--th-tint-2)">31%</span></td><td><span style="background:transparent">19%</span></td><td><span style="background:var(--th-tint-2)">45%</span></td><td><span style="background:transparent">5%</span></td></tr><tr><td>To-go &amp; pickup</td><td><span style="background:transparent">0%</span></td><td><span style="background:var(--th-tint-2)">39%</span></td><td><span style="background:transparent">14%</span></td><td><span style="background:var(--th-tint-3)">47%</span></td><td><span style="background:transparent">0%</span></td></tr><tr><td>DoorDash</td><td><span style="background:transparent">0%</span></td><td><span style="background:var(--th-tint-2)">41%</span></td><td><span style="background:transparent">20%</span></td><td><span style="background:var(--th-tint-2)">40%</span></td><td><span style="background:transparent">0%</span></td></tr><tr><td>Uber Eats</td><td><span style="background:transparent">0%</span></td><td><span style="background:var(--th-tint-2)">44%</span></td><td><span style="background:transparent">19%</span></td><td><span style="background:var(--th-tint-2)">37%</span></td><td><span style="background:transparent">0%</span></td></tr>
+    </tbody></table></div>
+    <p class="rh-note">Store local time · by payment time.</p>
+  </div>
+</section>
+
+
+  
+  
+    
+  
+  
+<section class="th-fold" data-card="net" data-name="채널별 실제 남는 돈">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-net"><span class="th-fold__t"><b>What each channel actually keeps</b><small>Delivery-app store share $2,637.52 · fees $957.23</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-net" hidden>
+    <div class="scroll"><table class="th-table"><thead><tr><th>Channel</th><th>Sales</th><th>Fee</th><th>Store share</th></tr></thead><tbody>
+      <tr><td>Dine-in</td><td>$37,096.20</td>
+        <td>–</td>
+        <td>$37,096.20</td></tr><tr><td>To-go &amp; pickup</td><td>$12,435.85</td>
+        <td>–</td>
+        <td>$12,435.85</td></tr><tr><td>DoorDash</td><td>$2,423.95</td>
+        <td>− $605.99</td>
+        <td>$1,817.96 <span class="th-est">Est.</span></td></tr><tr><td>Uber Eats</td><td>$1,170.80</td>
+        <td>− $351.24</td>
+        <td>$819.56 <span class="th-est">Est.</span></td></tr>
+    </tbody></table></div>
+    <p class="rh-note"><a href="/store-report/demo/maru/en/pnl--this_month.html#channels">Details in P&amp;L &amp; channels →</a></p>
+  </div>
+</section>
+
+
+  
+  
+  
+<section class="th-fold" data-card="pnl" data-name="손익계산서">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-pnl"><span class="th-fold__t"><b>Profit &amp; loss</b><small>Operating profit $11,780.78</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-pnl" hidden>
+    <div class="th-flow" style="margin-top:0">
+      <p class="th-flow__row"><span>Total sales (Clover net sales)</span><b>$53,126.80</b></p>
+      <p class="th-flow__row is-minus"><span>Delivery app commission <span class="th-est">Est.</span></span><b>− $961.35</b></p>
+      <p class="th-flow__row is-minus"><span>Card fees <span class="th-est">Est.</span></span><b>− $1,485.46</b></p>
+      <p class="th-flow__row"><span>Ingredients</span><b>− $13,700.95</b></p>
+      <p class="th-flow__row"><span>Labor</span><b>− $15,949.05</b></p>
+      <p class="th-flow__row is-minus"><span>Fixed costs</span><b>− $8,605.16</b></p>
+      <p class="th-flow__row is-total"><span>Operating profit</span><b>$11,780.78</b></p>
+    </div>
+    <p class="rh-note"><a href="/store-report/demo/maru/en/pnl--this_month.html">P&amp;L details →</a></p>
+  </div>
+</section>
+
+
+  
+  
+  
+  
+  
+<section class="th-fold" data-card="month" data-name="월별 매출">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-month"><span class="th-fold__t"><b>Monthly sales</b><small>2026-12 so far $53,126.80 · 2026-11 $89,361.40</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-month" hidden>
+    <div class="scroll"><table class="th-table"><thead><tr><th>Month</th><th>Clover net sales</th></tr></thead><tbody>
+      <tr><td>2026-12 <span class="muted small">(so far)</span></td><td>$53,126.80</td></tr><tr><td>2026-11</td><td>$89,361.40</td></tr><tr><td>2026-10</td><td>$92,519.95</td></tr><tr><td>2026-09</td><td>$83,436.60</td></tr><tr><td>2026-08</td><td>$89,544.60</td></tr><tr><td>2026-07</td><td>$81,907.25</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+
+  
+  
+  
+  
+  
+  
+  
+<section class="th-fold" data-card="returning" data-name="다시 온 손님">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-returning"><span class="th-fold__t"><b>Returning customers</b><small>64.7% · 288 of 445 customers · recognized orders 33%</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-returning" hidden>
+    
+<div class="kpis">
+  
+  <div class="kpi" data-key="returning">
+    <div class="lbl" title="Of the customers who paid by card in the selected period, the share who had come before the period or came back on another day within it. Only orders Clover matched to a customer count, so regulars paying cash, by phone or with another card are missed or counted as new — the real share is higher. The number depends on the period length (periods that include the start of your Clover records come out lower), so compare periods of the same length.">Returning customers <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">64.7%</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+2.9 pts</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="flat">-0.5 pts</span></div>
+    
+    <div class="d extra"><span>Returning 288 / 445 customers (by card)</span></div><div class="d extra"><span>Only the 33% of orders with an identified customer</span></div>
+    <div class="d"><a href="#" data-demo-off="1">Returning customers in detail →</a></div>
+  </div>
+  
+</div>
+
+    <p class="rh-note">Of the customers who paid by card in the selected period, the share who had come before the period or came back on another day within it. Only orders Clover matched to a customer count, so regulars paying cash, by phone or with another card are missed or counted as new — the real share is higher. The number depends on the period length (periods that include the start of your Clover records come out lower), so compare periods of the same length.</p>
+  </div>
+</section>
+
+  
+
+  
+  
+  
+  
+<section class="th-fold" data-card="kpis" data-name="숫자 카드">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-kpis"><span class="th-fold__t"><b>Number cards</b><small>Net sales $53,126.80 · 1,482 orders</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-kpis" hidden>
+    
+<div class="kpis">
+  
+  <div class="kpi" data-key="net_sales">
+    <div class="lbl" title="Same as Clover Net sales: after discounts and refunds, excluding tax, tips and card surcharges">Net sales <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$53,126.80</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+6.9%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-3.7%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="gross_sales">
+    <div class="lbl" title="Same as Clover Gross sales: item and modifier prices before discounts">Gross sales <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$53,126.80</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+6.9%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-3.7%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="amount_collected">
+    <div class="lbl" title="Same as Clover&#x27;s Amount collected: payments (incl. tax) + tips − refunds">Amount collected <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$63,490.34</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+6.9%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-3.6%</span></div>
+    
+    <div class="d extra"><span>Card $52,644.48 · Cash $6,908.72 · Other/refunds $3,937.14</span></div><div class="d extra"><span>incl. tax $4,305.55 · tips $6,060.70</span></div>
+    
+  </div>
+  
+  <div class="kpi" data-key="avg_ticket">
+    <div class="lbl" title="What a customer spends per order on average (net sales ÷ orders)">Avg. per order <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$35.85</div>
+    
+    <div class="d"><span>Same period last year</span><span class="bad">-0.9%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-3.5%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="orders">
+    <div class="lbl" title="Number of paid orders">Orders <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">1,482</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+7.9%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="flat">-0.2%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="tips">
+    <div class="lbl">Tips</div>
+    <div class="val">$6,060.70</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+6.7%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-2.3%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="labor_pct">
+    <div class="lbl" title="Staff wages ÷ net sales (store + delivery). Wages = Clover clock-in hours × the hourly wage in Settings + payroll overhead (Settings, 12% by default). Tips and overtime premiums aren&#x27;t included. People without a wage and shifts with no clock-out are left out. Shifts of staff deleted in Clover count only when the &#x27;deleted staff average wage&#x27; is set in Settings, at that wage.">Labor cost % <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">30.0%</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">-2.2 pts</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">+0.9 pts</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="food_cost_pct">
+    <div class="lbl" title="Share of item sales spent on ingredients">Food cost % <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">25.8%</div>
+    
+    <div class="d"><span>Same period last year</span><span class="flat">-0.0 pts</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="flat">-0.1 pts</span></div>
+    
+    
+    
+  </div>
+  
+</div>
+
+    <p class="rh-note">cards vs the same period last year and the previous period<span> (through yesterday)</span></p>
+  </div>
+</section>
+
+  
+<section class="th-fold" data-card="chart" data-name="Sales chart">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-chart"><span class="th-fold__t"><b>Sales chart</b><small>Net sales by day</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-chart" hidden>
+    <svg class="chart" viewBox="0 0 720 240" preserveAspectRatio="none" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="56" x2="708" y1="214.0" y2="214.0"/><text class="ax" x="50" y="218.0" text-anchor="end">$0</text><line class="grid" x1="56" x2="708" y1="163.5" y2="163.5"/><text class="ax" x="50" y="167.5" text-anchor="end">$1.2k</text><line class="grid" x1="56" x2="708" y1="113.0" y2="113.0"/><text class="ax" x="50" y="117.0" text-anchor="end">$2.5k</text><line class="grid" x1="56" x2="708" y1="62.5" y2="62.5"/><text class="ax" x="50" y="66.5" text-anchor="end">$3.8k</text><line class="grid" x1="56" x2="708" y1="12.0" y2="12.0"/><text class="ax" x="50" y="16.0" text-anchor="end">$5.0k</text><text class="ax" x="56.0" y="230" text-anchor="middle">12-01</text><text class="ax" x="164.7" y="230" text-anchor="middle">12-04</text><text class="ax" x="273.3" y="230" text-anchor="middle">12-07</text><text class="ax" x="382.0" y="230" text-anchor="middle">12-10</text><text class="ax" x="490.7" y="230" text-anchor="middle">12-13</text><text class="ax" x="599.3" y="230" text-anchor="middle">12-16</text><text class="ax" x="708.0" y="230" text-anchor="middle">12-19</text><polyline class="ln s1" points="56.0,108.3 92.2,95.1 128.4,79.2 164.7,66.7 200.9,77.1 237.1,95.1 273.3,128.6 309.6,103.1 345.8,131.7 382.0,95.5 418.2,52.8 454.4,55.6 490.7,78.6 526.9,124.2 563.1,124.6 599.3,114.5 635.6,92.6 671.8,82.2 708.0,214.0"><title>This period</title></polyline><circle class="dot s1" cx="56.0" cy="108.3" r="2.5"><title>This period: $2.6k</title></circle><circle class="dot s1" cx="92.2" cy="95.1" r="2.5"><title>This period: $2.9k</title></circle><circle class="dot s1" cx="128.4" cy="79.2" r="2.5"><title>This period: $3.3k</title></circle><circle class="dot s1" cx="164.7" cy="66.7" r="2.5"><title>This period: $3.6k</title></circle><circle class="dot s1" cx="200.9" cy="77.1" r="2.5"><title>This period: $3.4k</title></circle><circle class="dot s1" cx="237.1" cy="95.1" r="2.5"><title>This period: $2.9k</title></circle><circle class="dot s1" cx="273.3" cy="128.6" r="2.5"><title>This period: $2.1k</title></circle><circle class="dot s1" cx="309.6" cy="103.1" r="2.5"><title>This period: $2.7k</title></circle><circle class="dot s1" cx="345.8" cy="131.7" r="2.5"><title>This period: $2.0k</title></circle><circle class="dot s1" cx="382.0" cy="95.5" r="2.5"><title>This period: $2.9k</title></circle><circle class="dot s1" cx="418.2" cy="52.8" r="2.5"><title>This period: $4.0k</title></circle><circle class="dot s1" cx="454.4" cy="55.6" r="2.5"><title>This period: $3.9k</title></circle><circle class="dot s1" cx="490.7" cy="78.6" r="2.5"><title>This period: $3.4k</title></circle><circle class="dot s1" cx="526.9" cy="124.2" r="2.5"><title>This period: $2.2k</title></circle><circle class="dot s1" cx="563.1" cy="124.6" r="2.5"><title>This period: $2.2k</title></circle><circle class="dot s1" cx="599.3" cy="114.5" r="2.5"><title>This period: $2.5k</title></circle><circle class="dot s1" cx="635.6" cy="92.6" r="2.5"><title>This period: $3.0k</title></circle><circle class="dot s1" cx="671.8" cy="82.2" r="2.5"><title>This period: $3.3k</title></circle><circle class="dot s1" cx="708.0" cy="214.0" r="2.5"><title>This period: $0</title></circle><polyline class="ln s2 dash" points="56.0,114.0 92.2,62.8 128.4,36.9 164.7,66.6 200.9,117.8 237.1,108.9 273.3,115.7 309.6,98.1 345.8,79.1 382.0,63.3 418.2,76.1 454.4,102.5 490.7,104.2 526.9,79.8 563.1,214.0 599.3,66.1 635.6,43.6 671.8,67.6 708.0,120.2"><title>Previous period</title></polyline><circle class="dot s2" cx="56.0" cy="114.0" r="2.5"><title>Previous period: $2.5k</title></circle><circle class="dot s2" cx="92.2" cy="62.8" r="2.5"><title>Previous period: $3.7k</title></circle><circle class="dot s2" cx="128.4" cy="36.9" r="2.5"><title>Previous period: $4.4k</title></circle><circle class="dot s2" cx="164.7" cy="66.6" r="2.5"><title>Previous period: $3.6k</title></circle><circle class="dot s2" cx="200.9" cy="117.8" r="2.5"><title>Previous period: $2.4k</title></circle><circle class="dot s2" cx="237.1" cy="108.9" r="2.5"><title>Previous period: $2.6k</title></circle><circle class="dot s2" cx="273.3" cy="115.7" r="2.5"><title>Previous period: $2.4k</title></circle><circle class="dot s2" cx="309.6" cy="98.1" r="2.5"><title>Previous period: $2.9k</title></circle><circle class="dot s2" cx="345.8" cy="79.1" r="2.5"><title>Previous period: $3.3k</title></circle><circle class="dot s2" cx="382.0" cy="63.3" r="2.5"><title>Previous period: $3.7k</title></circle><circle class="dot s2" cx="418.2" cy="76.1" r="2.5"><title>Previous period: $3.4k</title></circle><circle class="dot s2" cx="454.4" cy="102.5" r="2.5"><title>Previous period: $2.8k</title></circle><circle class="dot s2" cx="490.7" cy="104.2" r="2.5"><title>Previous period: $2.7k</title></circle><circle class="dot s2" cx="526.9" cy="79.8" r="2.5"><title>Previous period: $3.3k</title></circle><circle class="dot s2" cx="563.1" cy="214.0" r="2.5"><title>Previous period: $0</title></circle><circle class="dot s2" cx="599.3" cy="66.1" r="2.5"><title>Previous period: $3.7k</title></circle><circle class="dot s2" cx="635.6" cy="43.6" r="2.5"><title>Previous period: $4.2k</title></circle><circle class="dot s2" cx="671.8" cy="67.6" r="2.5"><title>Previous period: $3.6k</title></circle><circle class="dot s2" cx="708.0" cy="120.2" r="2.5"><title>Previous period: $2.3k</title></circle></svg>
+    <div class="legend"><span><i style="background:var(--accent)"></i>This period</span>
+      <span><i style="background:var(--cmp)"></i>Previous period (2026-11-12 ~ 2026-11-30)</span></div>
+  </div>
+</section>
+
+  
+<section class="th-fold" data-card="alerts" data-name="알림">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-alerts"><span class="th-fold__t"><b>Alerts</b><small>1 alerts</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-alerts" hidden>
+    <ul class="alerts"><li class="warn">Labor cost, last 7 days: 31.1% — above the 30% limit.</li></ul>
+    
+  </div>
+</section>
+
+  
+  
+<section class="th-fold" data-card="movers" data-name="많이 오른·떨어진 메뉴">
+  <div class="th-fold__bar"><button class="th-fold__head" type="button" aria-expanded="false" aria-controls="fold-movers"><span class="th-fold__t"><b>Biggest movers</b><small>Tonkotsu Ramen +$418.60</small><span class="th-fold__mem" hidden><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Remembered as open (this device)</span></span>
+    <span class="th-fold__act">Open ▾</span></button><button class="th-kebab" type="button" aria-label="Card menu" aria-haspopup="menu" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg></button></div>
+  <div class="th-fold__body" id="fold-movers" hidden>
+    
+    
+    
+    <h3 class="rh-sub">Biggest gainers <span class="muted small">Menu sales · vs Previous period</span><span class="muted small"> (through yesterday)</span></h3>
+    <div class="scroll"><table class="th-table"><thead><tr><th>Menu</th><th>Sales</th><th>Qty</th><th>Change</th></tr></thead><tbody>
+      <tr><td>Tonkotsu Ramen</td><td>$4,470.05</td><td>299</td>
+        <td class="good">+$418.60</td></tr>
+      <tr><td>Pork Mandu (6 pc)</td><td>$3,482.10</td><td>438</td>
+        <td class="good">+$278.25</td></tr>
+      <tr><td>Bulgogi Kimbap</td><td>$2,939.70</td><td>246</td>
+        <td class="good">+$35.85</td></tr>
+      
+    </tbody></table></div>
+    
+    <h3 class="rh-sub">Biggest decliners <span class="muted small">Menu sales · vs Previous period</span><span class="muted small"> (through yesterday)</span></h3>
+    <div class="scroll"><table class="th-table"><thead><tr><th>Menu</th><th>Sales</th><th>Qty</th><th>Change</th></tr></thead><tbody>
+      <tr><td>Bulgogi Bento</td><td>$4,491.75</td><td>265</td>
+        <td class="bad">-$711.90</td></tr>
+      <tr><td>Dolsot Spicy Pork Bibimbap</td><td>$4,174.50</td><td>253</td>
+        <td class="bad">-$544.50</td></tr>
+      <tr><td>Korean Fried Chicken Wings</td><td>$3,378.70</td><td>226</td>
+        <td class="bad">-$448.50</td></tr>
+      <tr><td>Chicken Katsu Bento</td><td>$4,785.00</td><td>300</td>
+        <td class="bad">-$398.75</td></tr>
+      <tr><td>Dolsot Bulgogi Bibimbap</td><td>$6,288.45</td><td>371</td>
+        <td class="bad">-$271.20</td></tr>
+      
+    </tbody></table></div>
+    
+    
+  </div>
+</section>
+
+  </div>
+</div>
+
+
+<div class="th-hidden" id="rh-hidden" hidden><button class="th-hidden__toggle" type="button" aria-expanded="false"><span data-hcount></span><span data-harrow>▾</span></button><ul hidden></ul></div>
+<div class="th-menu" id="rh-menu" role="menu" hidden>
+  <button type="button" role="menuitem" data-act="hide"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.9 17.9A10.4 10.4 0 0 1 12 20c-7 0-10-8-10-8a18.5 18.5 0 0 1 5-5.9M9.9 4.2A9.6 9.6 0 0 1 12 4c7 0 10 8 10 8a18.6 18.6 0 0 1-2.2 3.2M14.1 14.1a3 3 0 1 1-4.2-4.2M2 2l20 20"/></svg>Hide this card</button>
+  <button type="button" role="menuitem" data-act="top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>Move to top</button>
+  <small>Turn hidden cards back on from "Hidden cards" at the bottom</small>
+</div>
+
+<div id="rh-text" hidden>
+  <span data-k="OPEN">Open ▾</span><span data-k="CLOSE">Close ▴</span>
+  <span data-k="HCOUNT">Show {n} hidden cards</span><span data-k="HIDDEN_ON">Hidden on {m}/{d}</span>
+  <span data-k="SHOW">Show again</span>
+</div>
+</div>
+<script>
+(function () {
+  var root = document.getElementById('rh'); if (!root) return;
+  var slug = root.getAttribute('data-slug') || 'store';
+  var T = {}; root.querySelectorAll('#rh-text [data-k]').forEach(function (x) { T[x.getAttribute('data-k')] = x.textContent.trim(); });
+  function key(k) { return 'sr:' + slug + ':' + k; }
+  function load(k, d) { try { var v = JSON.parse(localStorage.getItem(key(k))); return v == null ? d : v; } catch (e) { return d; } }
+  function save(k, v) { try { localStorage.setItem(key(k), JSON.stringify(v)); } catch (e) {} }
+  var open = load('open', []), hidden = load('hidden', {}), order = load('order', []);
+  if (!Array.isArray(open)) open = []; if (typeof hidden !== 'object' || Array.isArray(hidden)) hidden = {}; if (!Array.isArray(order)) order = [];
+  var cards = function () { return Array.prototype.slice.call(root.querySelectorAll('[data-card]')); };
+  function setFold(sec, on) {
+    sec.classList.toggle('is-open', on);
+    var h = sec.querySelector('.th-fold__head'), b = sec.querySelector('.th-fold__body');
+    h.setAttribute('aria-expanded', on ? 'true' : 'false');
+    sec.querySelector('.th-fold__act').textContent = on ? T.CLOSE : T.OPEN;
+    sec.querySelector('.th-fold__mem').hidden = !on;
+    b.hidden = !on;
+  }
+  function apply() {
+    // 순서: '맨 위로' 누른 카드는 같은 구역 맨 위로(가장 최근이 맨 위). 큰 숫자 카드는 늘 맨 위
+    ['core', 'folds'].forEach(function (z) {
+      var zone = root.querySelector('[data-zone="' + z + '"]'); if (!zone) return;
+      order.slice().reverse().forEach(function (id) {
+        var el = zone.querySelector(':scope > [data-card="' + id + '"]');
+        if (!el) return;
+        var anchor = zone.querySelector(':scope > .rh-notice') || zone.querySelector(':scope > [data-card="hero"]');
+        if (z === 'core' && anchor) anchor.after(el); else zone.prepend(el);
+      });
+    });
+    cards().forEach(function (el) {
+      var id = el.getAttribute('data-card');
+      el.setAttribute('data-hidden', hidden[id] ? '1' : '0'); el.hidden = !!hidden[id];
+      if (el.classList.contains('th-fold')) setFold(el, open.indexOf(id) >= 0);
+    });
+    var ids = Object.keys(hidden).filter(function (id) { return root.querySelector('[data-card="' + id + '"]'); });
+    var box = document.getElementById('rh-hidden'), ul = box.querySelector('ul');
+    box.hidden = !ids.length;
+    box.querySelector('[data-hcount]').textContent = T.HCOUNT.replace('{n}', ids.length);
+    ul.innerHTML = '';
+    ids.forEach(function (id) {
+      var el = root.querySelector('[data-card="' + id + '"]'), d = new Date(hidden[id] || Date.now());
+      var li = document.createElement('li'), sp = document.createElement('span'), sm = document.createElement('small'), bt = document.createElement('button');
+      var nm = el.querySelector('.th-fold__t b, h2'); sp.textContent = (nm && nm.textContent.trim()) || el.getAttribute('data-name') || id;
+      sm.textContent = T.HIDDEN_ON.replace('{m}', d.getMonth() + 1).replace('{d}', d.getDate());
+      sp.appendChild(sm); bt.type = 'button'; bt.className = 'th-btn th-btn--secondary'; bt.textContent = T.SHOW;
+      bt.addEventListener('click', function () { delete hidden[id]; save('hidden', hidden); apply(); });
+      li.appendChild(sp); li.appendChild(bt); ul.appendChild(li);
+    });
+  }
+  root.querySelectorAll('.th-fold__head').forEach(function (h) {
+    h.addEventListener('click', function () {
+      var id = h.closest('[data-card]').getAttribute('data-card'), i = open.indexOf(id);
+      if (i >= 0) open.splice(i, 1); else open.push(id);
+      save('open', open); apply();
+    });
+  });
+  var menu = document.getElementById('rh-menu'), menuFor = null, menuBtn = null;
+  function closeMenu() { menu.hidden = true; if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false'); menuFor = menuBtn = null; }
+  root.querySelectorAll('[data-card] .th-kebab').forEach(function (k) {
+    k.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var card = k.closest('[data-card]');
+      if (menuFor === card) { closeMenu(); return; }
+      closeMenu(); menuFor = card; menuBtn = k; card.appendChild(menu); menu.hidden = false;
+      menu.style.top = (k.offsetTop + k.offsetHeight + 4) + 'px';
+      k.setAttribute('aria-expanded', 'true'); menu.querySelector('button').focus();
+    });
+  });
+  menu.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || !menuFor) return;
+    var id = menuFor.getAttribute('data-card');
+    if (b.getAttribute('data-act') === 'hide') { hidden[id] = new Date().toISOString(); save('hidden', hidden); }
+    else { order = order.filter(function (x) { return x !== id; }); order.unshift(id); save('order', order); }
+    var card = menuFor; closeMenu(); root.appendChild(menu); apply();
+    if (b.getAttribute('data-act') === 'top') card.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  });
+  document.addEventListener('click', function (e) { if (!menu.hidden && !menu.contains(e.target)) { closeMenu(); root.appendChild(menu); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { var k = menuBtn; closeMenu(); root.appendChild(menu); if (k) k.focus(); } });
+  var hb = document.querySelector('#rh-hidden .th-hidden__toggle');
+  hb.addEventListener('click', function () {
+    var ul = document.querySelector('#rh-hidden ul'), on = ul.hidden;
+    ul.hidden = !on; hb.setAttribute('aria-expanded', on ? 'true' : 'false');
+    hb.querySelector('[data-harrow]').textContent = on ? '▴' : '▾';
+  });
+  apply();
+  // 막대를 누르면 그 칸 금액(.is-tip, 한 번에 하나) — 휴대폰용. PC 는 hover·focus 로 이미 보여요
+  root.querySelectorAll('.th-vbar[data-tip]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var on = !b.classList.contains('is-tip');
+      root.querySelectorAll('.th-vbar.is-tip').forEach(function (x) { x.classList.remove('is-tip'); });
+      if (on) b.classList.add('is-tip');
+    });
+  });
+  document.addEventListener('click', function () { root.querySelectorAll('.th-vbar.is-tip').forEach(function (x) { x.classList.remove('is-tip'); }); });
+})();
+</script>
+
+</main>
+<footer class="copy">Powered by <img class="th-sym th-sym--light" src="/store-report/demo/static/brand/thoys-symbol-fill.svg" alt="" width="14" height="14" style="height:14px;width:14px;vertical-align:-2px;margin:0 3px 0 4px"><img class="th-sym th-sym--dark" src="/store-report/demo/static/brand/thoys-symbol-fill-white.svg" alt="" width="14" height="14" style="display:none;height:14px;width:14px;vertical-align:-2px;margin:0 3px 0 4px">Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+<nav class="th-tabbar narrow-only" aria-label="Bottom menu">
+  <a href="#" data-demo-off="1"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+  <a href="/store-report/demo/maru/en/pnl.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Sales</a>
+  <a href="/store-report/demo/maru/en/menu.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Menu</a>
+  <a href="/store-report/demo/maru/en/restaurant.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/></svg>Staff</a>
+  <a href="#" data-demo-off="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+</nav>
+
+
+
+
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+/* 원본: dev/thoys-design tokens/tokens.css (5ca4f1f, 디자인 시스템 v1 + 음식점 채널 색 + 바탕 대비 + 막대 색 bar/peak + 11/30 안 2 흰 바탕·2px 칸) — 고칠 때는 디자인 팀 원본을 고치고 다시 복사해요 */
+/* ==========================================================================
+   Thoys 디자인 시스템 v1 — 토큰 (2026-11-28, 시안 A "토스 스타일" 기준)
+   - 밝은 화면이 기본이에요. 어두운 화면은 고를 때만: <html data-theme="dark"> (기기 설정을 저절로 따르지 않아요)
+   - 11/30 사용자 "안 2로 해": 바탕은 흰색 하나, 칸은 흰색 + 2px 진한 테두리 #6B7480(4.7:1), 그림자 없음 (원칙 9)
+   - 이름은 모두 --th- 로 시작해요(앱의 기존 변수와 안 부딪히게).
+   - 같은 값이 tokens.json 에도 있어요. 값을 바꾸면 둘 다 고쳐요.
+   - 대비(WCAG): 글자색은 흰 바탕에서 4.5:1 이상, 그래프 막대·아이콘은 3:1 이상(--th-chart-soft만 예외, 아래 설명).
+   ========================================================================== */
+:root {
+  /* ---- 바탕 ---- */
+  --th-bg: #FFFFFF;            /* 화면 바탕 */
+  --th-surface: #FFFFFF;       /* 카드 */
+  --th-surface-sub: #F3F5F8;   /* 카드 안 작은 칸(미니 숫자·할 일·알약) — 흰 카드와 1.1:1 (11/28 한 단계 진하게) */
+  --th-band: #FFFFFF;          /* 화면 바탕(PC·카드 뒤)·구역 사이 — 11/30 안 2: 흰색. 칸은 테두리로 구분 (예전 #E8EBEF 회색 띠는 안 써요) */
+  --th-card-border: #6B7480;   /* 칸(카드·패널) 테두리 — 흰 바탕 4.7:1 */
+  --th-card-bw: 2px;           /* 칸 테두리 굵기 */
+  --th-table-head: #EBEFF4;    /* 표 머리줄 바탕 — 흰 카드와 구분. 머리 글자는 --th-ink-2 (6.2:1) */
+
+  /* ---- 글자 ---- */
+  --th-ink: #191F28;           /* 본문·큰 숫자 (16.6:1) */
+  --th-ink-2: #4E5968;         /* 보조 글자 (7.1:1) */
+  --th-muted: #5F6B78;         /* 설명·축 글자 — 흰 5.4:1, 표 머리 4.7:1. 글자에 쓸 수 있는 가장 옅은 회색 */
+  --th-faint: #8B95A1;         /* 아이콘·장식만. 글자에는 쓰지 않아요 (3.0:1) */
+
+  /* ---- 선 ---- */
+  --th-line: #DDE1E6;          /* 표 머리 아래·구분선 */
+  --th-line-soft: #E8EBEF;     /* 표 줄 사이 (흰 바탕 1.2:1) */
+  --th-line-strong: #B0B8C1;
+  --th-field: #6B7480;         /* 입력칸 테두리 (4.7:1 — 입력칸도 3:1 이상) */
+
+  /* ---- 강조(파랑) ---- */
+  --th-accent: #216DE6;        /* 버튼 바탕·링크·고른 탭·그래프 강조 막대 (흰 글자와 4.8:1) */
+  --th-accent-press: #1B5BC4;  /* 누를 때 */
+  --th-accent-soft: #E8F3FF;   /* 옅은 파랑 바탕(칩·선택된 칸) */
+  --th-accent-ink: #1B64DA;    /* 옅은 파랑 위 글자 (4.8:1) */
+
+  /* ---- 상태: 색만으로 말하지 않아요. 늘 ▲▼·아이콘·말과 같이 ---- */
+  --th-good: #087443;          /* 좋아요(매출 늘었어요, 등급 A) — 흰 5.9:1, 바탕 4.9:1, 옅은 초록 5.3:1 */
+  --th-good-bg: #E5F7EE;
+  --th-bad: #C0262F;           /* 나빠요(매출 줄었어요, 원가 올랐어요, 등급 C) 5.9:1 */
+  --th-bad-bg: #FDECEC;
+  --th-warn: #9A5B00;          /* 챙길 점 제목·등급 B 글자 (5.0:1 on warn-bg) */
+  --th-warn-bg: #FFF5E1;
+  --th-warn-mark: #F59E0B;     /* 챙길 점 아이콘·점 (장식) */
+  --th-flat: #5F6B78;          /* 비슷해요(±1% 안) */
+
+  /* ---- 그래프 ---- */
+  --th-chart-1: #216DE6;       /* 1번 계열·강조 막대 */
+  --th-chart-2: #0EA5A4;       /* 2번 (청록) */
+  --th-chart-3: #F59E0B;       /* 3번 (주황) */
+  --th-chart-4: #8B5CF6;       /* 4번 (보라) — 순서 고정, 5개 넘으면 "기타"로 묶어요 */
+  --th-chart-cmp: #B0B8C1;     /* 비교(지난주 등) 회색 */
+  --th-chart-soft: #86B9FB;    /* 강조 안 한 막대. 흰 바탕 2.0:1이라 값은 꼭 글자(최고값 표시·툴팁·표)로도 보여 줘요 */
+  --th-chart-grid: #F2F4F6;
+  /* 값 붙은 세로 막대(바쁜 시간·요일) — 모든 막대가 흰 카드에서 3:1 넘게 보여요 */
+  --th-chart-bar: #4C93F2;     /* 보통 막대 (흰 바탕 3.1:1) */
+  --th-chart-peak: #1A4FA8;    /* 제일 높은 막대 (흰 바탕 7.7:1, 보통 막대와 2.5:1) */
+  /* 판매 채널 색 — 순서 고정(매장 → 포장 → DoorDash → Uber Eats), 그 밖의 앱은 회색 '그 밖'. 앱 브랜드색은 쓰지 않아요 */
+  --th-ch-dine: var(--th-chart-1); --th-ch-togo: var(--th-chart-2); --th-ch-dd: var(--th-chart-3); --th-ch-ue: var(--th-chart-4); --th-ch-etc: var(--th-chart-cmp);
+  /* 옅은 파랑 3단계 — 펼친 비중 표에서 큰 값 칸을 옅게 칠해요(글자는 --th-ink 그대로) */
+  --th-tint-1: #E8F3FF; --th-tint-2: #C9E2FF; --th-tint-3: #86B9FB;
+  --th-chart-axis: #5F6B78;
+
+  /* ---- 글꼴 ---- */
+  --th-font-ko: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", system-ui, sans-serif;
+  --th-font-num: "Inter", var(--th-font-ko);   /* 숫자·영문. tabular-nums 와 같이 써요 */
+
+  /* ---- 글자 크기 단계 (휴대폰 기준, px) ---- */
+  --th-fs-hero: 42px;    /* 화면에 하나뿐인 큰 숫자 (오늘 매출) */
+  --th-fs-h1: 22px;      /* 화면 제목 */
+  --th-fs-h2: 19px;      /* 구역 제목 */
+  --th-fs-num: 17px;     /* 작은 카드 숫자 */
+  --th-fs-body: 16px;    /* 목록 이름·본문 */
+  --th-fs-body-sm: 15px; /* 챙길 점·증감 문구 */
+  --th-fs-caption: 13px; /* 설명·라벨 */
+  --th-fs-micro: 12px;   /* 칩·각주 (이보다 작게 쓰지 않아요) */
+  --th-fw-regular: 400; --th-fw-medium: 500; --th-fw-semibold: 600; --th-fw-bold: 700; --th-fw-heavy: 800;
+  --th-lh-tight: 1.15; --th-lh-normal: 1.5;
+  --th-ls-num: -0.02em;  /* 큰 숫자 자간 */
+
+  /* ---- 간격 (4 단위) ---- */
+  --th-space-1: 4px; --th-space-2: 8px; --th-space-3: 12px; --th-space-4: 16px;
+  --th-space-5: 20px; --th-space-6: 24px; --th-space-8: 32px; --th-space-10: 40px;
+  --th-page-x: 20px;     /* 화면 좌우 여백 */
+  --th-section-y: 24px;  /* 구역 위아래 여백 */
+  --th-band-h: 12px;     /* 구역 사이 간격 (11/30부터 흰색이라 띠가 아니라 빈 간격) */
+
+  /* ---- 모서리 ---- */
+  --th-radius-sm: 8px;   /* 칩·등급 배지 */
+  --th-radius-md: 14px;  /* 작은 칸·목록 순위 */
+  --th-radius-lg: 20px;  /* 카드·챙길 점 */
+  --th-radius-xl: 24px;  /* 큰 카드(PC) */
+  --th-radius-pill: 999px;
+
+  /* ---- 그림자 (토스 스타일은 거의 평평해요) ---- */
+  --th-shadow-0: none;
+  --th-shadow-1: 0 1px 2px rgba(17, 24, 39, .06);
+  --th-shadow-2: 0 1px 3px rgba(17, 24, 39, .08), 0 4px 12px rgba(17, 24, 39, .04);   /* PC 카드 */
+  --th-shadow-pop: 0 8px 24px rgba(17, 24, 39, .12); /* 메뉴·팝업 */
+
+  /* ---- 움직임 ---- */
+  --th-ease: cubic-bezier(.2, .8, .2, 1);
+  --th-dur: 160ms;
+
+  color-scheme: light;
+}
+
+/* 어두운 화면 — 사용자가 고를 때만 켜요 */
+:root[data-theme="dark"] {
+  --th-bg: #17171C;
+  --th-surface: #202027;
+  --th-surface-sub: #2A2A33;
+  --th-band: #17171C;          /* = 바탕 */
+  --th-card-border: #7C8594;   /* 바탕 4.8:1, 칸 4.35:1 */
+  --th-table-head: #2C2C36;
+  --th-ink: #E5E8EB;
+  --th-ink-2: #B8BEC6;
+  --th-muted: #9EA4AD;
+  --th-faint: #6B7280;
+  --th-line: #33333D;
+  --th-line-soft: #2A2A33;
+  --th-line-strong: #5A5F69;
+  --th-field: #7C8594;
+  --th-accent: #216DE6;        /* 버튼 바탕은 그대로 (흰 글자 4.8:1) */
+  --th-accent-press: #3B82F0;
+  --th-accent-soft: #1C2B45;
+  --th-accent-ink: #6BA9FF;    /* 어두운 바탕 위 파란 글자 (6.7:1) */
+  --th-good: #3FC380;  --th-good-bg: #15301F;
+  --th-bad: #FF6B6B;   --th-bad-bg: #3A1D1F;
+  --th-warn: #FFB547;  --th-warn-bg: #2E2615;  --th-warn-mark: #FFB547;
+  --th-flat: #9EA4AD;
+  --th-chart-1: #3B8BF5; --th-chart-2: #0D9488; --th-chart-3: #D97706; --th-chart-4: #8B5CF6;
+  --th-chart-cmp: #5A5F69;
+  --th-chart-soft: #2F5E9E;
+  --th-chart-grid: #2A2A33;
+  --th-chart-bar: #3B8BF5; --th-chart-peak: #8CBBFB;
+  --th-tint-1: #1C2B45; --th-tint-2: #24467A; --th-tint-3: #2F5E9E;
+  --th-chart-axis: #9EA4AD;
+  --th-shadow-1: none; --th-shadow-2: none; --th-shadow-pop: 0 8px 24px rgba(0, 0, 0, .5);
+  color-scheme: dark;
+}

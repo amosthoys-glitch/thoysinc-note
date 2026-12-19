@@ -1,0 +1,18 @@
+/* 원본: dev/thoys-design tokens/adapters/store-report-cafe.css (523afb3) — 고칠 때는 디자인 팀 원본을 고치고 다시 복사해요 */
+/* 매장 리포트 — 카페 화면(옛 디자인, 초록 --accent #1f6f5c)용 어댑터.
+   ① 23번 값 붙은 세로 막대(제일 바쁜 시간)의 막대 색을 카페 초록으로,
+   ② 좋아요/나빠요 색(th-delta 등)을 카페 화면의 --good/--bad 와 같게 맞춰요(2026-11-29, 순매출 큰 숫자 카드).
+      ▲는 '좋아졌다'는 상태 색이라 브랜드 초록 --accent(#1f6f5c)를 쓰지 않아요.
+   th-tokens.css · th-components.css 다음에 불러요. 음식점(data-kind="restaurant")은 파랑 그대로예요. */
+:root:not([data-kind="restaurant"]) {
+  --th-chart-bar: #3E9E82;   /* 보통 막대 — 흰 카드 3.3:1 */
+  --th-chart-peak: #17574A;  /* 제일 높은 막대 — 흰 카드 8.4:1, 보통 막대와 2.6:1 */
+  --th-good: #14804A;        /* = 카페 --good, 흰 카드 5.0:1 */
+  --th-bad: #C03A2B;         /* = 카페 --bad, 5.4:1 */
+}
+:root[data-theme="dark"]:not([data-kind="restaurant"]) {
+  --th-chart-bar: #2F8A70;   /* 카드 #1d2320 위 3.8:1 */
+  --th-chart-peak: #8FD9BE;  /* 9.8:1, 보통 막대와 2.6:1 */
+  --th-good: #5FCF8E;        /* = 카페 어두운 --good, 8.2:1 */
+  --th-bad: #F08A80;         /* = 카페 어두운 --bad, 6.6:1 */
+}

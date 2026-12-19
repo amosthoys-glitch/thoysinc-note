@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="en" data-kind="cafe">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Production · Haneul Bakery &amp; Cafe (Sample)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "last30", "urls": {"this_week": "/store-report/demo/cafe/en/waste--this_week.html", "last7": "/store-report/demo/cafe/en/waste--last7.html", "last30": "/store-report/demo/cafe/en/waste.html", "this_month": "/store-report/demo/cafe/en/waste--this_month.html", "last_month": "/store-report/demo/cafe/en/waste--last_month.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="waste_view">
+<div class="demo-bar" role="note"><b>Demo</b><span>Real screens filled with a made-up store's numbers. Click around.</span><a href="/store-report/?lang=en#demo">Book a free demo for my store</a><a class="demo-other" href="/store-report/demo/en/">Demo home</a></div>
+<div class="demo-toast" hidden>This part is not available in the demo. Book a free demo to see it with your own store's numbers.</div>
+<div class="sample-band" role="note">Sample data — not real sales</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/cafe/en/index.html"><img src="/store-report/demo/static/icon-192.png" alt=""><span class="nm">Haneul Bakery &amp; Cafe (Sample)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/cafe/en/index.html" class="">Overview</a>
+    
+    <a href="/store-report/demo/cafe/en/pnl.html" class="">P&amp;L</a>
+    
+    <a href="/store-report/demo/cafe/en/menu.html" class="">Menu</a>
+    
+    <a href="/store-report/demo/cafe/en/waste.html" class="on">Production</a>
+    
+    <a href="/store-report/demo/cafe/en/inventory.html" class="">Inventory</a>
+    
+    <a href="/store-report/demo/cafe/en/labor.html" class="">Staffing</a>
+    
+    <a href="/store-report/demo/cafe/en/payroll.html" class="">Payroll</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">More ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html" class="">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1" class="">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html" class="">Trends</a>
+      
+      <a href="#" data-demo-off="1" class="">Reports</a>
+      
+      <a href="#" data-demo-off="1" class="">Email report</a>
+      
+      <a href="#" data-demo-off="1" class="">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="Print · save as PDF">🖨 Print</button>
+  
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/waste.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Haneul Bakery &amp; Cafe (Sample)</strong>
+  
+  <span>Production</span><span class="printed">Printed 2026-12-19 04:34</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>Production, waste &amp; loss rate</h1>
+    <div class="muted small">2026-11-19 ~ 2026-12-18 · 29 days recorded · production − Clover sales − waste</div></div>
+  
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="yesterday" >Yesterday</option><option value="last7" >Last 7 days</option><option value="last_week" >Last week</option><option value="last30" selected>Last 30 days</option><option value="this_month" >This month</option><option value="last_month" >Last month</option><option value="last90" >Last 90 days</option><option value="custom" >Custom</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-11-19"> ~ <input type="date" name="end" value="2026-12-18">
+  </span>
+  
+  <button type="submit">View</button>
+</form>
+
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">Waste loss (at cost)</div><div class="val">$875</div>
+    <div class="d"><span>% of sales</span><span>1.5%</span></div></div>
+  <div class="kpi"><div class="lbl">Share of production cost thrown away</div><div class="val">9.2%</div>
+    <div class="d"><span>Items made daily</span><span></span></div></div>
+  
+  <div class="kpi"><div class="lbl">If you'd made the suggested amount</div><div class="val good">$333<span class="small muted">/wk</span></div>
+    <div class="d"><span>Less waste + recovered sold-out sales</span><span></span></div></div>
+</div>
+
+<div class="grid2">
+  <div class="panel scroll">
+    <h2>Made, sold &amp; wasted by item</h2>
+    <table class="oneline">
+      <tr><th>Item</th><th class="num">Made</th><th class="num">Sold</th><th class="num">Waste</th><th class="num">Loss rate</th><th class="num">Waste cost</th><th class="num">Sold-out days</th></tr>
+      
+      <tr><td>Macaron</td><td class="num">1,422</td><td class="num">1,035</td><td class="num">388</td>
+        <td class="num bad">27%</td><td class="num">$213</td>
+        <td class="num ">1/29 days</td></tr>
+      
+      <tr><td>Butter Croissant</td><td class="num">868</td><td class="num">670</td><td class="num">197</td>
+        <td class="num bad">23%</td><td class="num">$144</td>
+        <td class="num ">4/29 days</td></tr>
+      
+      <tr><td>Cream Puff</td><td class="num">744</td><td class="num">597</td><td class="num">147</td>
+        <td class="num ">20%</td><td class="num">$126</td>
+        <td class="num ">6/29 days</td></tr>
+      
+      <tr><td>Basque Cheesecake</td><td class="num">649</td><td class="num">589</td><td class="num">59</td>
+        <td class="num ">9%</td><td class="num">$123</td>
+        <td class="num bad">15/29 days</td></tr>
+      
+      <tr><td>Strawberry Shortcake</td><td class="num">744</td><td class="num">693</td><td class="num">53</td>
+        <td class="num ">7%</td><td class="num">$114</td>
+        <td class="num bad">18/29 days</td></tr>
+      
+      <tr><td>Tiramisu</td><td class="num">533</td><td class="num">515</td><td class="num">20</td>
+        <td class="num ">4%</td><td class="num">$49.00</td>
+        <td class="num bad">24/29 days</td></tr>
+      
+      <tr><td>Matcha Crepe Cake</td><td class="num">372</td><td class="num">352</td><td class="num">19</td>
+        <td class="num ">5%</td><td class="num">$39.90</td>
+        <td class="num bad">20/29 days</td></tr>
+      
+      <tr><td>Chestnut Mont Blanc</td><td class="num">467</td><td class="num">455</td><td class="num">12</td>
+        <td class="num ">3%</td><td class="num">$36.24</td>
+        <td class="num bad">24/29 days</td></tr>
+      
+      <tr><td>Fruit Tart</td><td class="num">438</td><td class="num">425</td><td class="num">13</td>
+        <td class="num ">3%</td><td class="num">$29.12</td>
+        <td class="num bad">24/29 days</td></tr>
+      
+    </table>
+    <p class="note">Sold-out day = everything made was sold. Frequent sell-outs mean real demand is higher than sales.</p>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>Average daily waste cost by weekday</h2>
+      <svg class="chart" viewBox="0 0 720 220" preserveAspectRatio="none" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="56" x2="712" y1="194.0" y2="194.0"/><text class="ax" x="50" y="198.0" text-anchor="end">$0</text><line class="grid" x1="56" x2="712" y1="148.5" y2="148.5"/><text class="ax" x="50" y="152.5" text-anchor="end">$15</text><line class="grid" x1="56" x2="712" y1="103.0" y2="103.0"/><text class="ax" x="50" y="107.0" text-anchor="end">$30</text><line class="grid" x1="56" x2="712" y1="57.5" y2="57.5"/><text class="ax" x="50" y="61.5" text-anchor="end">$45</text><line class="grid" x1="56" x2="712" y1="12.0" y2="12.0"/><text class="ax" x="50" y="16.0" text-anchor="end">$60</text><text class="ax" x="102.9" y="210" text-anchor="middle">Mon</text><text class="ax" x="196.6" y="210" text-anchor="middle">Tue</text><text class="ax" x="290.3" y="210" text-anchor="middle">Wed</text><text class="ax" x="384.0" y="210" text-anchor="middle">Thu</text><text class="ax" x="477.7" y="210" text-anchor="middle">Fri</text><text class="ax" x="571.4" y="210" text-anchor="middle">Sat</text><text class="ax" x="665.1" y="210" text-anchor="middle">Sun</text><rect class="bar s4" x="73.8" y="37.5" width="58.1" height="156.5" rx="2"><title>Mon: $52</title></rect><rect class="bar s4" x="167.5" y="51.2" width="58.1" height="142.8" rx="2"><title>Tue: $47</title></rect><rect class="bar s4" x="261.2" y="70.4" width="58.1" height="123.6" rx="2"><title>Wed: $41</title></rect><rect class="bar s4" x="354.9" y="94.2" width="58.1" height="99.8" rx="2"><title>Thu: $33</title></rect><rect class="bar s4" x="448.7" y="173.9" width="58.1" height="20.1" rx="2"><title>Fri: $7</title></rect><rect class="bar s4" x="542.4" y="158.2" width="58.1" height="35.8" rx="2"><title>Sat: $12</title></rect><rect class="bar s4" x="636.1" y="114.0" width="58.1" height="80.0" rx="2"><title>Sun: $26</title></rect></svg>
+      <table class="small">
+        <tr><th>Weekday</th><th class="num">Made</th><th class="num">Sold</th><th class="num">Waste</th><th class="num">Loss rate</th></tr>
+        <tr><td>Mon</td><td class="num">201</td><td class="num">153</td>
+          <td class="num">47.8</td><td class="num">24%</td></tr><tr><td>Tue</td><td class="num">201</td><td class="num">151</td>
+          <td class="num">50.2</td><td class="num">25%</td></tr><tr><td>Wed</td><td class="num">201</td><td class="num">164</td>
+          <td class="num">36.5</td><td class="num">18%</td></tr><tr><td>Thu</td><td class="num">201</td><td class="num">168</td>
+          <td class="num">33.8</td><td class="num">17%</td></tr><tr><td>Fri</td><td class="num">201</td><td class="num">192</td>
+          <td class="num">9</td><td class="num">4%</td></tr><tr><td>Sat</td><td class="num">252</td><td class="num">240</td>
+          <td class="num">13.2</td><td class="num">5%</td></tr><tr><td>Sun</td><td class="num">252</td><td class="num">217</td>
+          <td class="num">34.2</td><td class="num">14%</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>Waste reasons</h2>
+      <table class="small">
+        <tr><td>Left after close</td><td class="num">890</td><td class="num">$846</td></tr><tr><td>Made wrong</td><td class="num">13</td><td class="num">$17.48</td></tr><tr><td>Damaged/dropped</td><td class="num">5</td><td class="num">$11.80</td></tr>
+      </table>
+      
+    </div>
+  </div>
+</div>
+
+<div class="panel scroll">
+  <h2>Suggested production by weekday <span class="muted small">Based on the same weekday over 8 weeks · enough to avoid selling out 6 times in 7</span></h2>
+  <table>
+    <tr><th>Item</th><th class="num">Mon</th><th class="num">Tue</th><th class="num">Wed</th><th class="num">Thu</th><th class="num">Fri</th><th class="num">Sat</th><th class="num">Sun</th><th class="num">Savings / week</th></tr>
+    
+    <tr><td>Tiramisu</td>
+      <td class="num"><strong>16</strong>
+        <div class="small muted">now 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">now 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">now 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">now 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">now 17</div></td><td class="num"><strong>26</strong>
+        <div class="small muted">now 22</div></td><td class="num"><strong>26</strong>
+        <div class="small muted">now 22</div></td>
+      <td class="num good">$69.44</td></tr>
+    
+    <tr><td>Strawberry Shortcake</td>
+      <td class="num"><strong>28</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>35</strong>
+        <div class="small muted">now 30</div></td><td class="num"><strong>35</strong>
+        <div class="small muted">now 30</div></td>
+      <td class="num good">$51.87</td></tr>
+    
+    <tr><td>Basque Cheesecake</td>
+      <td class="num"><strong>19</strong>
+        <div class="small muted">now 20.9</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">now 20.9</div></td><td class="num"><strong>25</strong>
+        <div class="small muted">now 20.9</div></td><td class="num"><strong>25</strong>
+        <div class="small muted">now 20.9</div></td><td class="num"><strong>25</strong>
+        <div class="small muted">now 20.9</div></td><td class="num"><strong>30</strong>
+        <div class="small muted">now 26</div></td><td class="num"><strong>30</strong>
+        <div class="small muted">now 26</div></td>
+      <td class="num good">$50.16</td></tr>
+    
+    <tr><td>Matcha Crepe Cake</td>
+      <td class="num"><strong>14</strong>
+        <div class="small muted">now 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">now 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">now 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">now 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">now 12</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">now 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">now 15</div></td>
+      <td class="num good">$45.34</td></tr>
+    
+    <tr><td>Fruit Tart</td>
+      <td class="num"><strong>17</strong>
+        <div class="small muted">now 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">now 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">now 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">now 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">now 14</div></td><td class="num"><strong>21</strong>
+        <div class="small muted">now 18</div></td><td class="num"><strong>21</strong>
+        <div class="small muted">now 18</div></td>
+      <td class="num good">$29.64</td></tr>
+    
+    <tr><td>Chestnut Mont Blanc</td>
+      <td class="num"><strong>18</strong>
+        <div class="small muted">now 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">now 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">now 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">now 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">now 15</div></td><td class="num"><strong>22</strong>
+        <div class="small muted">now 19</div></td><td class="num"><strong>22</strong>
+        <div class="small muted">now 19</div></td>
+      <td class="num good">$26.90</td></tr>
+    
+    <tr><td>Macaron</td>
+      <td class="num"><strong>32</strong>
+        <div class="small muted">now 45.5</div></td><td class="num"><strong>31</strong>
+        <div class="small muted">now 45.5</div></td><td class="num"><strong>36</strong>
+        <div class="small muted">now 45.5</div></td><td class="num"><strong>36</strong>
+        <div class="small muted">now 45.6</div></td><td class="num"><strong>52</strong>
+        <div class="small muted">now 45.6</div></td><td class="num"><strong>56</strong>
+        <div class="small muted">now 57</div></td><td class="num"><strong>51</strong>
+        <div class="small muted">now 57</div></td>
+      <td class="num good">$25.39</td></tr>
+    
+    <tr><td>Butter Croissant</td>
+      <td class="num"><strong>20</strong>
+        <div class="small muted">now 28</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">now 28</div></td><td class="num"><strong>26</strong>
+        <div class="small muted">now 28</div></td><td class="num"><strong>33</strong>
+        <div class="small muted">now 28</div></td><td class="num"><strong>33</strong>
+        <div class="small muted">now 28</div></td><td class="num"><strong>41</strong>
+        <div class="small muted">now 35</div></td><td class="num"><strong>34</strong>
+        <div class="small muted">now 35</div></td>
+      <td class="num good">$17.36</td></tr>
+    
+    <tr><td>Cream Puff</td>
+      <td class="num"><strong>20</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>22</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">now 24</div></td><td class="num"><strong>35</strong>
+        <div class="small muted">now 30</div></td><td class="num"><strong>29</strong>
+        <div class="small muted">now 30</div></td>
+      <td class="num good">$16.87</td></tr>
+    
+  </table>
+  <p class="note">On sold-out days demand is taken as 15% above sales. Savings = lower waste cost + margin on missed sales, as if applied over the last 8 weeks.</p>
+</div>
+
+
+<div class="panel">
+  <h2>Suggested production tomorrow <span class="muted small">Weekday amount × weather forecast adjustment (within ±30%)</span></h2>
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Basque Cheesecake</div><div class="val">28</div>
+      <div class="d"><span>weekday base 30</span><span class="bad">weather -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Butter Croissant</div><div class="val">33</div>
+      <div class="d"><span>weekday base 34</span><span class="bad">weather -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Chestnut Mont Blanc</div><div class="val">21</div>
+      <div class="d"><span>weekday base 22</span><span class="bad">weather -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Cream Puff</div><div class="val">28</div>
+      <div class="d"><span>weekday base 29</span><span class="bad">weather -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Fruit Tart</div><div class="val">21</div>
+      <div class="d"><span>weekday base 21</span><span class="bad">weather -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Macaron</div><div class="val">50</div>
+      <div class="d"><span>weekday base 51</span><span class="bad">weather -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Matcha Crepe Cake</div><div class="val">17</div>
+      <div class="d"><span>weekday base 18</span><span class="bad">weather -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Strawberry Shortcake</div><div class="val">33</div>
+      <div class="d"><span>weekday base 35</span><span class="bad">weather -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Tiramisu</div><div class="val">24</div>
+      <div class="d"><span>weekday base 26</span><span class="bad">weather -6%</span></div></div>
+  </div>
+</div>
+
+
+<form method="post" action="#" data-demo-off="1" class="panel" id="entry">
+  <input type="hidden" name="back" value="waste_view">
+  <div class="toolbar">
+    <div class="title"><h2 style="margin:0">Closing entry</h2><div class="muted small">Enter how many you made and threw away today. Sales come from Clover automatically.</div></div>
+    <input type="date" name="date" value="2026-12-19" onchange="location.href='?date=' + this.value + '#entry'">
+  </div>
+  <div class="scroll"><table class="entry">
+    <tr><th>Item</th><th class="num">Made</th><th class="num" title="From Clover">Sold</th><th class="num">Waste</th><th>Reason</th></tr>
+    
+    
+    <tr><td>Basque Cheesecake</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_VJAPNU8YSWYB6"
+          value="" placeholder="30"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_VJAPNU8YSWYB6"
+          value="" placeholder=""></td>
+      <td><select name="reason_VJAPNU8YSWYB6">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Chestnut Mont Blanc</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_AFDNA5WFJMNE4"
+          value="" placeholder="22"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_AFDNA5WFJMNE4"
+          value="" placeholder=""></td>
+      <td><select name="reason_AFDNA5WFJMNE4">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Matcha Crepe Cake</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_252OODWCCHFMB"
+          value="" placeholder="18"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_252OODWCCHFMB"
+          value="" placeholder=""></td>
+      <td><select name="reason_252OODWCCHFMB">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Strawberry Shortcake</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_AQGEC1EIO5CQT"
+          value="" placeholder="35"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_AQGEC1EIO5CQT"
+          value="" placeholder=""></td>
+      <td><select name="reason_AQGEC1EIO5CQT">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Tiramisu</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_535KOM58FGIIR"
+          value="" placeholder="26"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_535KOM58FGIIR"
+          value="" placeholder=""></td>
+      <td><select name="reason_535KOM58FGIIR">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Butter Croissant</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_TAT95ZJNG1T2L"
+          value="" placeholder="41"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_TAT95ZJNG1T2L"
+          value="" placeholder=""></td>
+      <td><select name="reason_TAT95ZJNG1T2L">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Cream Puff</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_I394330ISMBBK"
+          value="" placeholder="35"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_I394330ISMBBK"
+          value="" placeholder=""></td>
+      <td><select name="reason_I394330ISMBBK">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Fruit Tart</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_64RX2DX621RG2"
+          value="" placeholder="21"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_64RX2DX621RG2"
+          value="" placeholder=""></td>
+      <td><select name="reason_64RX2DX621RG2">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+    
+    <tr><td>Macaron</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_JY8Q798NHIHHW"
+          value="" placeholder="56"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_JY8Q798NHIHHW"
+          value="" placeholder=""></td>
+      <td><select name="reason_JY8Q798NHIHHW">
+        <option >Expired</option>
+        <option selected>Left after close</option>
+        <option >Made wrong</option>
+        <option >Storage issue</option>
+        <option >Damaged/dropped</option>
+        <option >Other</option></select></td></tr>
+    
+  </table></div>
+  <p class="note">Grey numbers: 'Made' is the suggested amount; 'Waste' is made − sold. Enter them as-is if right.</p>
+  <h3>Raw ingredient waste (cream, fruit…)</h3>
+  
+  <div class="formgrid" style="margin-top:6px">
+    <label>Ingredient <input name="raw_name" placeholder="e.g. cream 1L"></label>
+    <label>Qty <input name="raw_qty" type="number" inputmode="decimal" min="0" step="0.5"></label>
+    <label>Unit cost ($) <input name="raw_cost" inputmode="decimal" placeholder="6.50"></label>
+    <label>Reason <select name="raw_reason"><option>Expired</option><option>Left after close</option><option>Made wrong</option><option>Storage issue</option><option>Damaged/dropped</option><option>Other</option></select></label>
+  </div>
+  <p><button type="submit">Save</button></p>
+</form>
+
+</main>
+<footer class="copy">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+
+
+
+<nav class="ctabbar" aria-label="Bottom menu">
+  <a href="/store-report/demo/cafe/en/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Overview</span></a>
+  <a href="/store-report/demo/cafe/en/pnl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>P&amp;L</span></a>
+  <a href="/store-report/demo/cafe/en/menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4a7 7 0 0 1-14 0zM9 20h6M12 15v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></a>
+  <details class="ctab-more">
+    <summary aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>More</span></summary>
+    <div class="ctab-sheet">
+      
+      <a href="/store-report/demo/cafe/en/waste.html" aria-current="page">Production</a>
+      
+      <a href="/store-report/demo/cafe/en/inventory.html">Inventory</a>
+      
+      <a href="/store-report/demo/cafe/en/labor.html">Staffing</a>
+      
+      <a href="/store-report/demo/cafe/en/payroll.html">Payroll</a>
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html">Trends</a>
+      
+      <a href="#" data-demo-off="1">Reports</a>
+      
+      <a href="#" data-demo-off="1">Email report</a>
+      
+      <a href="#" data-demo-off="1">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+      <div class="ctab-lang">
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/waste.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span></div>
+    </div>
+  </details>
+</nav>
+<script>
+(function () {  // 더 보기: 밖을 누르거나 Esc 면 닫기
+  var d = document.querySelector('details.ctab-more'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  if (typeof window.toggleTheme !== 'function') window.toggleTheme = function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+})();
+</script>
+
+
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-bands.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-d1.css">
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

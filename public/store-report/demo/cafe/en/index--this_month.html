@@ -1,0 +1,653 @@
+<!doctype html>
+<html lang="en" data-kind="cafe">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Haneul Bakery &amp; Cafe (Sample)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "this_month", "urls": {"this_week": "/store-report/demo/cafe/en/index--this_week.html", "last7": "/store-report/demo/cafe/en/index.html", "last30": "/store-report/demo/cafe/en/index--last30.html", "this_month": "/store-report/demo/cafe/en/index--this_month.html", "last_month": "/store-report/demo/cafe/en/index--last_month.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="overview">
+<div class="demo-bar" role="note"><b>Demo</b><span>Real screens filled with a made-up store's numbers. Click around.</span><a href="/store-report/?lang=en#demo">Book a free demo for my store</a><a class="demo-other" href="/store-report/demo/en/">Demo home</a></div>
+<div class="demo-toast" hidden>This part is not available in the demo. Book a free demo to see it with your own store's numbers.</div>
+<div class="sample-band" role="note">Sample data — not real sales</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/cafe/en/index.html"><img src="/store-report/demo/static/icon-192.png" alt=""><span class="nm">Haneul Bakery &amp; Cafe (Sample)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/cafe/en/index.html" class="on">Overview</a>
+    
+    <a href="/store-report/demo/cafe/en/pnl.html" class="">P&amp;L</a>
+    
+    <a href="/store-report/demo/cafe/en/menu.html" class="">Menu</a>
+    
+    <a href="/store-report/demo/cafe/en/waste.html" class="">Production</a>
+    
+    <a href="/store-report/demo/cafe/en/inventory.html" class="">Inventory</a>
+    
+    <a href="/store-report/demo/cafe/en/labor.html" class="">Staffing</a>
+    
+    <a href="/store-report/demo/cafe/en/payroll.html" class="">Payroll</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">More ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html" class="">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1" class="">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html" class="">Trends</a>
+      
+      <a href="#" data-demo-off="1" class="">Reports</a>
+      
+      <a href="#" data-demo-off="1" class="">Email report</a>
+      
+      <a href="#" data-demo-off="1" class="">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="Print · save as PDF">🖨 Print</button>
+  
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/index--this_month.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Haneul Bakery &amp; Cafe (Sample)</strong>
+  
+  <span>Overview</span><span class="printed">Printed 2026-12-19 04:33</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>Overview</h1><div class="muted small">2026-12-01 ~ 2026-12-19 (Tue–Sat) · cards vs the same period last year and the previous period<span> (through yesterday)</span> · chart and item tables vs Same period last year</div></div>
+  
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="today" >Today</option><option value="yesterday" >Yesterday</option><option value="last7" >Last 7 days</option><option value="this_week" >This week</option><option value="last_week" >Last week</option><option value="last30" >Last 30 days</option><option value="this_month" selected>This month</option><option value="last_month" >Last month</option><option value="last90" >Last 90 days</option><option value="ytd" >Year to date</option><option value="custom" >Custom</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-12-01"> ~ <input type="date" name="end" value="2026-12-19">
+  </span>
+  
+  <select name="c" onchange="this.form.submit()">
+    <option value="none" >Compare: No comparison</option><option value="prev" >Compare: Previous period</option><option value="wow" >Compare: Last week</option><option value="yoy" selected>Compare: Same period last year</option><option value="avg4" >Compare: 4-week avg</option>
+  </select>
+  
+  <button type="submit">View</button>
+</form>
+
+</div>
+
+
+
+
+<style>
+.demo-calc{background:#fff;color:#191F28;border-radius:18px;padding:20px;margin:0 0 16px;border:3px solid #FFD66B;
+ font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.demo-calc h2{margin:0 0 4px;font-size:20px;color:#191F28}.demo-calc .dc-sub{margin:0 0 14px;color:#4E5968;font-size:14px}
+.dc-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.dc-row,.dc-in{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #E5E8EB;font-size:15px;color:#333D4B}
+.dc-row b{font-variant-numeric:tabular-nums;color:#191F28}
+.dc-in{border-bottom:0;font-weight:700;color:#191F28}
+.dc-box{display:inline-flex;align-items:center;gap:4px;border:2px solid #1F5BD6;border-radius:10px;padding:4px 8px;background:#F2F6FF;font-weight:700}
+.dc-box input{width:7.5em;border:0;background:transparent;font:inherit;font-size:17px;text-align:right;color:#191F28;outline:none}
+.dc-out{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;background:#E8F6EE;border-radius:14px;padding:18px}
+.dc-left-l{font-weight:700;color:#0B6B3A}.dc-left{font-size:clamp(32px,5vw,44px);line-height:1.1;color:#0B6B3A;font-variant-numeric:tabular-nums}
+.dc-margin{color:#0B6B3A;font-weight:600}
+.demo-calc.is-loss .dc-out{background:#FDECEC}.demo-calc.is-loss .dc-out *{color:#B42318}
+.dc-leak{margin:14px 0 0;font-size:14px;color:#333D4B}.dc-leak b{color:#191F28}
+.dc-tag{display:inline-block;background:#FFF1CC;color:#5C4400;border-radius:6px;padding:1px 8px;font-weight:700;margin-right:4px}
+.dc-note{margin:8px 0 0;font-size:12.5px;color:#4E5968}
+@media (max-width:640px){.dc-grid{grid-template-columns:1fr}.demo-calc{padding:16px}}
+</style><section class="demo-calc" aria-label="Add your fixed costs: what&#x27;s left this month">
+<h2>Add your fixed costs: what&#x27;s left this month</h2><p class="dc-sub">Based on November 2026. Change the fixed costs below.</p>
+<div class="dc-grid"><div class="dc-rows"><div class="dc-row"><span>Sales</span><b>$84,620</b></div><div class="dc-row"><span>Food, packaging &amp; waste</span><b>−$24,249</b></div><div class="dc-row"><span>Labor</span><b>−$31,821</b></div><div class="dc-row"><span>Delivery-app fees &amp; ads</span><b>−$6,832</b></div><div class="dc-row"><span>Card fees</span><b>−$2,168</b></div>
+<label class="dc-in"><span>Rent (monthly)</span><span class="dc-box">$<input type="number" inputmode="numeric" min="0" step="100" value="9000" data-demo-calc></span></label>
+<label class="dc-in"><span>Utilities, insurance &amp; other fixed (monthly)</span><span class="dc-box">$<input type="number" inputmode="numeric" min="0" step="100" value="4890" data-demo-calc></span></label>
+</div><div class="dc-out"><span class="dc-left-l"></span><b class="dc-left"></b><span class="dc-margin"></span></div></div>
+<p class="dc-leak"><span class="dc-tag">Money leaking</span> App fees <b>$6,082</b> · Card fees <b>$2,168</b> · Refunds <b>$183</b> · Waste <b>$1,224</b></p>
+<p class="dc-note">Your Clover records (sales, payments, hours) plus item costs, wages and fixed costs.</p>
+<script>(function(){var D={"rev": 8461986, "var": 6506969, "margin": "{x}% of sales", "left": "What's left", "loss": "Short by"};var root=document.currentScript.parentNode;
+function f(v){return '$'+Math.round(Math.abs(v)/100).toLocaleString('en-US')}
+function run(){var fx=0;root.querySelectorAll('[data-demo-calc]').forEach(function(i){var v=parseFloat(i.value);if(v>0)fx+=v*100});
+var left=D.rev-D.var-fx;root.querySelector('.dc-left').textContent=(left<0?'−':'')+f(left);
+root.querySelector('.dc-left-l').textContent=left<0?D.loss:D.left;root.classList.toggle('is-loss',left<0);
+root.querySelector('.dc-margin').textContent=D.rev?D.margin.replace('{x}',(left/D.rev*100).toFixed(1)):''}
+root.addEventListener('input',run);run();})();</script>
+</section>
+<ul class="cb-legend" aria-label="Card colors">
+  <li data-k="sales"><i aria-hidden="true"></i><b>Sales</b><span class="cb-what">net &amp; gross sales, busy hours, charts, menu</span></li>
+  <li data-k="money"><i aria-hidden="true"></i><b>Money collected</b><span class="cb-what">amount collected, tips</span></li>
+  <li data-k="guest"><i aria-hidden="true"></i><b>Customers</b><span class="cb-what">orders, avg. per order, returning customers</span></li>
+  <li data-k="cost"><i aria-hidden="true"></i><b>Costs</b><span class="cb-what">labor, food cost, waste, profit</span></li>
+  <li data-k="note"><i aria-hidden="true"></i><b>To check</b><span class="cb-what">alerts, production plan</span></li>
+</ul>
+
+<div class="d1-top">
+  <div class="d1-main">
+
+
+
+<link rel="stylesheet" href="/store-report/demo/static/th-tokens.css">
+<link rel="stylesheet" href="/store-report/demo/static/th-components.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe.css">
+<style>.sr-hero .th-hero__label { margin: 0; } .sr-hero .th-hero__value { margin: 4px 0 0; } .sr-hero p.th-delta__base { margin: 6px 0 0; } .sr-hero .th-delta { margin-top: 8px; }</style>
+<section class="panel th-hero sr-hero" id="hero" data-k="sales">
+  <p class="th-hero__label" title="Same as Clover Net sales: after discounts and refunds, excluding tax, tips and card surcharges">Net sales <span class="qm" aria-hidden="true">ⓘ</span></p>
+  <p class="th-hero__value">$35,686.45</p>
+  
+  <div class="th-delta is-good">▲
+    $295.10 up <span class="th-delta__base">+0.8% vs the same period last year</span><span class="th-delta__base"> (through yesterday)</span>
+    </div>
+  
+  <p class="th-delta__base">-5.6% vs the previous period</p>
+  
+  
+<p class="th-delta__base sr-collected" style="margin:8px 0 0">Amount collected $42,983.43 · incl. tax $3,178.55 · tips $4,129.52</p>
+  
+</section>
+
+
+    <div class="panel" data-k="cost">
+      <h2>Estimated profit <span class="muted small">(this period)</span></h2>
+      
+      <div class="bigval good">$2,264.93</div>
+      <div class="muted small">Margin 4.5% · <span title="Share of sales spent on ingredients, waste and labor (prime cost)">Food, waste &amp; labor %</span> 64.1%</div>
+      
+      
+      <div class="small" style="margin-top:8px"><a href="/store-report/demo/cafe/en/pnl--this_month.html">P&amp;L details →</a></div>
+    </div>
+  </div>
+  <div class="d1-side">
+    
+    <div class="panel" data-k="note">
+      <h2>Alerts</h2>
+      <ul class="alerts"><li class="warn">Labor cost, last 7 days: 37.4% — above the 32% limit.</li><li class="warn">'Matcha Latte' sold 155 in the last 2 weeks, 43% below the prior average (272). Check ingredients, stock-outs or quality.</li><li class="warn">Ingredient price up: Strawberries $14.82/kg (+20%, Green Market Produce). Recipe costs updated.</li><li class="warn">Ingredient price up: Heavy Cream $9.33/L (+12%, Hudson Valley Dairy Co.). Recipe costs updated.</li><li class="info">1 purchase receipt(s) waiting for review.</li></ul>
+      
+    </div>
+    
+  </div>
+</div>
+
+<div class="kpis">
+  
+  <div class="kpi" data-key="gross_sales">
+    <div class="lbl" title="Same as Clover Gross sales: item and modifier prices before discounts">Gross sales <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$35,686.45</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+0.8%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-5.6%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="amount_collected">
+    <div class="lbl" title="Same as Clover&#x27;s Amount collected: payments (incl. tax) + tips − refunds">Amount collected <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$42,983.43</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+1.0%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-5.4%</span></div>
+    
+    <div class="d extra"><span>Card $38,567.55 · Cash $4,552.02 · Other/refunds -$136.14</span></div><div class="d extra"><span>incl. tax $3,178.55 · tips $4,129.52</span></div>
+    
+  </div>
+  
+  <div class="kpi" data-key="avg_ticket">
+    <div class="lbl" title="What a customer spends per order on average (net sales ÷ orders)">Avg. per order <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$12.15</div>
+    
+    <div class="d"><span>Same period last year</span><span class="bad">-0.8%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-2.9%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="orders">
+    <div class="lbl" title="Number of paid orders">Orders <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">2,936</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+1.7%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-2.7%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="tips">
+    <div class="lbl">Tips</div>
+    <div class="val">$4,129.52</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">+2.2%</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-3.6%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="labor_pct">
+    <div class="lbl" title="Staff wages ÷ net sales (store + delivery). Wages = Clover clock-in hours × the hourly wage in Settings + payroll overhead (Settings, 12% by default). Tips and overtime premiums aren&#x27;t included. People without a wage and shifts with no clock-out are left out. Shifts of staff deleted in Clover count only when the &#x27;deleted staff average wage&#x27; is set in Settings, at that wage.">Labor cost % <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">38.4%</div>
+    
+    <div class="d"><span>Same period last year</span><span class="good">-1.6 pts</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">+1.6 pts</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="food_cost_pct">
+    <div class="lbl" title="Share of item sales spent on ingredients">Food cost % <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">24.3%</div>
+    
+    <div class="d"><span>Same period last year</span><span class="bad">+0.8 pts</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">+0.5 pts</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="returning">
+    <div class="lbl" title="Of the customers who paid by card in the selected period, the share who had come before the period or came back on another day within it. Only orders Clover matched to a customer count, so regulars paying cash, by phone or with another card are missed or counted as new — the real share is higher. The number depends on the period length (periods that include the start of your Clover records come out lower), so compare periods of the same length.">Returning customers <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">66.9%</div>
+    
+    <div class="d"><span>Same period last year</span><span class="bad">-4.5 pts</span></div>
+    
+    <div class="d"><span>Previous period</span><span class="bad">-2.8 pts</span></div>
+    
+    <div class="d extra"><span>Returning 688 / 1,028 customers (by card)</span></div><div class="d extra"><span>Only the 40% of orders with an identified customer</span></div>
+    <div class="d"><a href="#" data-demo-off="1">Returning customers in detail →</a></div>
+  </div>
+  
+</div>
+
+
+
+
+<link rel="stylesheet" href="/store-report/demo/static/th-tokens.css">
+<link rel="stylesheet" href="/store-report/demo/static/th-components.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe.css">
+<section class="panel busy-cafe" id="busy" data-k="sales">
+  <div class="th-section-head"><h2>Busiest times</h2><a href="/store-report/demo/cafe/en/labor.html">Staffing ›</a></div>
+  
+
+
+
+    <p class="th-lead">Busiest at <b>2–3pm</b>, and on <b>Friday</b>.</p>
+    <div class="th-subhead"><h3>By hour</h3><span>Share of net sales · per hour</span></div>
+    <ol class="th-vbars" aria-label="Share of net sales by hour">
+      
+      <li class="th-vbar" tabindex="0" data-tip="10–11am · $923 · 3%" aria-label="10–11am · $923 · 3%">
+        <div class="th-vbar__col"><span class="th-vbar__v">3%</span><i style="height:18%"></i></div>
+        <span class="th-vbar__k">10a</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="11–12pm · $1,465 · 4%" aria-label="11–12pm · $1,465 · 4%">
+        <div class="th-vbar__col"><span class="th-vbar__v">4%</span><i style="height:29%"></i></div>
+        <span class="th-vbar__k">11a</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="12–1pm · $2,331 · 7%" aria-label="12–1pm · $2,331 · 7%">
+        <div class="th-vbar__col"><span class="th-vbar__v">7%</span><i style="height:47%"></i></div>
+        <span class="th-vbar__k">12p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="1–2pm · $4,338 · 12%" aria-label="1–2pm · $4,338 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:87%"></i></div>
+        <span class="th-vbar__k">1p</span></li>
+      
+      <li class="th-vbar is-peak" tabindex="0" data-tip="2–3pm · $5,000 · 14%" aria-label="2–3pm · $5,000 · 14%">
+        <div class="th-vbar__col"><span class="th-vbar__v">14%</span><i style="height:100%"></i></div>
+        <span class="th-vbar__k">2p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="3–4pm · $4,197 · 12%" aria-label="3–4pm · $4,197 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:84%"></i></div>
+        <span class="th-vbar__k">3p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="4–5pm · $2,540 · 7%" aria-label="4–5pm · $2,540 · 7%">
+        <div class="th-vbar__col"><span class="th-vbar__v">7%</span><i style="height:51%"></i></div>
+        <span class="th-vbar__k">4p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="5–6pm · $1,846 · 5%" aria-label="5–6pm · $1,846 · 5%">
+        <div class="th-vbar__col"><span class="th-vbar__v">5%</span><i style="height:37%"></i></div>
+        <span class="th-vbar__k">5p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="6–7pm · $2,275 · 6%" aria-label="6–7pm · $2,275 · 6%">
+        <div class="th-vbar__col"><span class="th-vbar__v">6%</span><i style="height:46%"></i></div>
+        <span class="th-vbar__k">6p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="7–8pm · $4,576 · 13%" aria-label="7–8pm · $4,576 · 13%">
+        <div class="th-vbar__col"><span class="th-vbar__v">13%</span><i style="height:92%"></i></div>
+        <span class="th-vbar__k">7p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="8–9pm · $4,131 · 12%" aria-label="8–9pm · $4,131 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:83%"></i></div>
+        <span class="th-vbar__k">8p</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="9–10pm · $2,190 · 6%" aria-label="9–10pm · $2,190 · 6%">
+        <div class="th-vbar__col"><span class="th-vbar__v">6%</span><i style="height:44%"></i></div>
+        <span class="th-vbar__k">9p</span></li>
+      
+    </ol>
+    <div class="th-subhead"><h3>By day</h3><span>Share of net sales</span></div>
+    <ol class="th-vbars is-days" aria-label="Share of net sales by day">
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Monday · $3,077 · 9%" aria-label="Monday · $3,077 · 9%">
+        <div class="th-vbar__col"><span class="th-vbar__v">9%</span><i style="height:45%"></i></div>
+        <span class="th-vbar__k">Mon</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Tuesday · $4,939 · 14%" aria-label="Tuesday · $4,939 · 14%">
+        <div class="th-vbar__col"><span class="th-vbar__v">14%</span><i style="height:73%"></i></div>
+        <span class="th-vbar__k">Tue</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Wednesday · $4,641 · 13%" aria-label="Wednesday · $4,641 · 13%">
+        <div class="th-vbar__col"><span class="th-vbar__v">13%</span><i style="height:68%"></i></div>
+        <span class="th-vbar__k">Wed</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Thursday · $5,604 · 16%" aria-label="Thursday · $5,604 · 16%">
+        <div class="th-vbar__col"><span class="th-vbar__v">16%</span><i style="height:82%"></i></div>
+        <span class="th-vbar__k">Thu</span></li>
+      
+      
+      <li class="th-vbar is-peak" tabindex="0" data-tip="Friday · $6,811 · 19%" aria-label="Friday · $6,811 · 19%">
+        <div class="th-vbar__col"><span class="th-vbar__v">19%</span><i style="height:100%"></i></div>
+        <span class="th-vbar__k">Fri</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Saturday · $6,081 · 17%" aria-label="Saturday · $6,081 · 17%">
+        <div class="th-vbar__col"><span class="th-vbar__v">17%</span><i style="height:89%"></i></div>
+        <span class="th-vbar__k">Sat·today</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="Sunday · $4,657 · 13%" aria-label="Sunday · $4,657 · 13%">
+        <div class="th-vbar__col"><span class="th-vbar__v">13%</span><i style="height:68%"></i></div>
+        <span class="th-vbar__k">Sun</span></li>
+      
+    </ol>
+    <p class="th-vbars-note"><span>Tap a bar to see the amount</span></p>
+</section>
+<script>
+(function () {  // 막대를 누르면 그 칸 금액(한 번에 하나) — 휴대폰용
+  var root = document.getElementById('busy'); if (!root) return;
+  root.querySelectorAll('.th-vbar[data-tip]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var on = !b.classList.contains('is-tip');
+      root.querySelectorAll('.th-vbar.is-tip').forEach(function (x) { x.classList.remove('is-tip'); });
+      if (on) b.classList.add('is-tip');
+    });
+  });
+  document.addEventListener('click', function () { root.querySelectorAll('.th-vbar.is-tip').forEach(function (x) { x.classList.remove('is-tip'); }); });
+})();
+</script>
+
+
+
+<div class="panel" data-k="sales" id="netchart">
+  <h2>Net sales by day</h2>
+    <svg class="chart" viewBox="0 0 720 240" preserveAspectRatio="none" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="56" x2="708" y1="214.0" y2="214.0"/><text class="ax" x="50" y="218.0" text-anchor="end">$0</text><line class="grid" x1="56" x2="708" y1="163.5" y2="163.5"/><text class="ax" x="50" y="167.5" text-anchor="end">$1.0k</text><line class="grid" x1="56" x2="708" y1="113.0" y2="113.0"/><text class="ax" x="50" y="117.0" text-anchor="end">$2.0k</text><line class="grid" x1="56" x2="708" y1="62.5" y2="62.5"/><text class="ax" x="50" y="66.5" text-anchor="end">$3.0k</text><line class="grid" x1="56" x2="708" y1="12.0" y2="12.0"/><text class="ax" x="50" y="16.0" text-anchor="end">$4.0k</text><text class="ax" x="56.0" y="230" text-anchor="middle">12-01</text><text class="ax" x="164.7" y="230" text-anchor="middle">12-04</text><text class="ax" x="273.3" y="230" text-anchor="middle">12-07</text><text class="ax" x="382.0" y="230" text-anchor="middle">12-10</text><text class="ax" x="490.7" y="230" text-anchor="middle">12-13</text><text class="ax" x="599.3" y="230" text-anchor="middle">12-16</text><text class="ax" x="708.0" y="230" text-anchor="middle">12-19</text><polyline class="ln s1" points="56.0,128.3 92.2,133.3 128.4,135.9 164.7,98.7 200.9,76.4 237.1,97.3 273.3,141.8 309.6,125.7 345.8,141.5 382.0,107.9 418.2,89.7 454.4,45.0 490.7,97.4 526.9,131.5 563.1,139.3 599.3,133.3 635.6,115.4 671.8,111.3 708.0,214.0"><title>This period</title></polyline><circle class="dot s1" cx="56.0" cy="128.3" r="2.5"><title>This period: $1.7k</title></circle><circle class="dot s1" cx="92.2" cy="133.3" r="2.5"><title>This period: $1.6k</title></circle><circle class="dot s1" cx="128.4" cy="135.9" r="2.5"><title>This period: $1.5k</title></circle><circle class="dot s1" cx="164.7" cy="98.7" r="2.5"><title>This period: $2.3k</title></circle><circle class="dot s1" cx="200.9" cy="76.4" r="2.5"><title>This period: $2.7k</title></circle><circle class="dot s1" cx="237.1" cy="97.3" r="2.5"><title>This period: $2.3k</title></circle><circle class="dot s1" cx="273.3" cy="141.8" r="2.5"><title>This period: $1.4k</title></circle><circle class="dot s1" cx="309.6" cy="125.7" r="2.5"><title>This period: $1.7k</title></circle><circle class="dot s1" cx="345.8" cy="141.5" r="2.5"><title>This period: $1.4k</title></circle><circle class="dot s1" cx="382.0" cy="107.9" r="2.5"><title>This period: $2.1k</title></circle><circle class="dot s1" cx="418.2" cy="89.7" r="2.5"><title>This period: $2.5k</title></circle><circle class="dot s1" cx="454.4" cy="45.0" r="2.5"><title>This period: $3.3k</title></circle><circle class="dot s1" cx="490.7" cy="97.4" r="2.5"><title>This period: $2.3k</title></circle><circle class="dot s1" cx="526.9" cy="131.5" r="2.5"><title>This period: $1.6k</title></circle><circle class="dot s1" cx="563.1" cy="139.3" r="2.5"><title>This period: $1.5k</title></circle><circle class="dot s1" cx="599.3" cy="133.3" r="2.5"><title>This period: $1.6k</title></circle><circle class="dot s1" cx="635.6" cy="115.4" r="2.5"><title>This period: $2.0k</title></circle><circle class="dot s1" cx="671.8" cy="111.3" r="2.5"><title>This period: $2.0k</title></circle><circle class="dot s1" cx="708.0" cy="214.0" r="2.5"><title>This period: $0</title></circle><polyline class="ln s2 dash" points="56.0,131.9 92.2,116.5 128.4,128.9 164.7,92.8 200.9,57.4 237.1,82.4 273.3,152.1 309.6,128.7 345.8,147.9 382.0,118.8 418.2,130.1 454.4,43.1 490.7,92.2 526.9,152.5 563.1,148.4 599.3,120.9 635.6,136.7 671.8,83.4 708.0,39.8"><title>Same period last year</title></polyline><circle class="dot s2" cx="56.0" cy="131.9" r="2.5"><title>Same period last year: $1.6k</title></circle><circle class="dot s2" cx="92.2" cy="116.5" r="2.5"><title>Same period last year: $1.9k</title></circle><circle class="dot s2" cx="128.4" cy="128.9" r="2.5"><title>Same period last year: $1.7k</title></circle><circle class="dot s2" cx="164.7" cy="92.8" r="2.5"><title>Same period last year: $2.4k</title></circle><circle class="dot s2" cx="200.9" cy="57.4" r="2.5"><title>Same period last year: $3.1k</title></circle><circle class="dot s2" cx="237.1" cy="82.4" r="2.5"><title>Same period last year: $2.6k</title></circle><circle class="dot s2" cx="273.3" cy="152.1" r="2.5"><title>Same period last year: $1.2k</title></circle><circle class="dot s2" cx="309.6" cy="128.7" r="2.5"><title>Same period last year: $1.7k</title></circle><circle class="dot s2" cx="345.8" cy="147.9" r="2.5"><title>Same period last year: $1.3k</title></circle><circle class="dot s2" cx="382.0" cy="118.8" r="2.5"><title>Same period last year: $1.9k</title></circle><circle class="dot s2" cx="418.2" cy="130.1" r="2.5"><title>Same period last year: $1.7k</title></circle><circle class="dot s2" cx="454.4" cy="43.1" r="2.5"><title>Same period last year: $3.4k</title></circle><circle class="dot s2" cx="490.7" cy="92.2" r="2.5"><title>Same period last year: $2.4k</title></circle><circle class="dot s2" cx="526.9" cy="152.5" r="2.5"><title>Same period last year: $1.2k</title></circle><circle class="dot s2" cx="563.1" cy="148.4" r="2.5"><title>Same period last year: $1.3k</title></circle><circle class="dot s2" cx="599.3" cy="120.9" r="2.5"><title>Same period last year: $1.8k</title></circle><circle class="dot s2" cx="635.6" cy="136.7" r="2.5"><title>Same period last year: $1.5k</title></circle><circle class="dot s2" cx="671.8" cy="83.4" r="2.5"><title>Same period last year: $2.6k</title></circle><circle class="dot s2" cx="708.0" cy="39.8" r="2.5"><title>Same period last year: $3.4k</title></circle></svg>
+    <div class="legend">
+      <span><i style="background:var(--accent)"></i>This period</span>
+      <span><i style="background:var(--cmp)"></i>Same period last year (2025-12-02 ~ 2025-12-20)</span>
+      
+    </div>
+</div>
+
+
+
+
+
+
+<div class="grid2">
+  
+  <div class="panel" data-k="sales">
+    <h2>Biggest gainers <span class="muted small">Menu sales · vs Same period last year</span></h2>
+    <table>
+      <tr><th>Menu</th><th class="num">Sales</th><th class="num">Qty</th><th class="num">Change</th></tr>
+      
+      <tr><td>Chestnut Mont Blanc</td><td class="num">$2,532.85</td><td class="num">283</td>
+        <td class="num good">+$2,532.85</td></tr>
+      
+      <tr><td>Strawberry Latte</td><td class="num">$4,125.00</td><td class="num">660</td>
+        <td class="num good">+$1,131.25</td></tr>
+      
+      <tr><td>Americano</td><td class="num">$2,879.55</td><td class="num">729</td>
+        <td class="num good">+$703.10</td></tr>
+      
+      <tr><td>Hot Chocolate</td><td class="num">$2,574.00</td><td class="num">468</td>
+        <td class="num good">+$632.50</td></tr>
+      
+      <tr><td>Cafe Latte</td><td class="num">$3,554.25</td><td class="num">677</td>
+        <td class="num good">+$409.50</td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel" data-k="sales">
+    <h2>Biggest decliners <span class="muted small">Menu sales · vs Same period last year</span></h2>
+    <table>
+      <tr><th>Menu</th><th class="num">Sales</th><th class="num">Qty</th><th class="num">Change</th></tr>
+      
+      <tr><td>Matcha Latte</td><td class="num">$1,303.05</td><td class="num">219</td>
+        <td class="num bad">-$928.20</td></tr>
+      
+      <tr><td>Matcha Crepe Cake</td><td class="num">$1,819.00</td><td class="num">214</td>
+        <td class="num bad">-$510.00</td></tr>
+      
+      <tr><td>Fruit Tart</td><td class="num">$1,786.15</td><td class="num">257</td>
+        <td class="num bad">-$430.90</td></tr>
+      
+      <tr><td>Strawberry Shortcake</td><td class="num">$3,217.50</td><td class="num">429</td>
+        <td class="num bad">-$412.50</td></tr>
+      
+      <tr><td>Tiramisu</td><td class="num">$2,512.20</td><td class="num">316</td>
+        <td class="num bad">-$341.85</td></tr>
+      
+    </table>
+  </div>
+  
+</div>
+
+
+<details class="panel gloss">
+  <summary>What these numbers mean</summary>
+  <dl>
+    
+    <dt>Net sales</dt><dd>Same as Clover Net sales: after discounts and refunds, excluding tax, tips and card surcharges</dd>
+    
+    <dt>Gross sales</dt><dd>Same as Clover Gross sales: item and modifier prices before discounts</dd>
+    
+    <dt>Amount collected</dt><dd>Same as Clover's Amount collected: payments (incl. tax) + tips − refunds</dd>
+    
+    <dt>Avg. per order</dt><dd>What a customer spends per order on average (net sales ÷ orders)</dd>
+    
+    <dt>Labor cost %</dt><dd>Staff wages ÷ net sales (store + delivery). Wages = Clover clock-in hours × the hourly wage in Settings + payroll overhead (Settings, 12% by default). Tips and overtime premiums aren't included. People without a wage and shifts with no clock-out are left out. Shifts of staff deleted in Clover count only when the 'deleted staff average wage' is set in Settings, at that wage.</dd>
+    
+    <dt>Food cost %</dt><dd>Share of item sales spent on ingredients</dd>
+    
+    <dt>Food, waste &amp; labor %</dt><dd>Share of sales spent on ingredients, waste and labor (prime cost). Cafés and dessert shops usually aim for 55–65% or less.</dd>
+    <dt>Margin</dt><dd>Share of sales left as profit after ingredients, labor, fixed costs and fees</dd>
+    <dt>Compare</dt><dd>Compared with the same days last week, the 4-week average and the same period last year. Green = better, red = worse.</dd>
+  </dl>
+</details>
+
+</main>
+<footer class="copy">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+
+
+
+<nav class="ctabbar" aria-label="Bottom menu">
+  <a href="/store-report/demo/cafe/en/index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Overview</span></a>
+  <a href="/store-report/demo/cafe/en/pnl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>P&amp;L</span></a>
+  <a href="/store-report/demo/cafe/en/menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4a7 7 0 0 1-14 0zM9 20h6M12 15v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></a>
+  <details class="ctab-more">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>More</span></summary>
+    <div class="ctab-sheet">
+      
+      <a href="/store-report/demo/cafe/en/waste.html">Production</a>
+      
+      <a href="/store-report/demo/cafe/en/inventory.html">Inventory</a>
+      
+      <a href="/store-report/demo/cafe/en/labor.html">Staffing</a>
+      
+      <a href="/store-report/demo/cafe/en/payroll.html">Payroll</a>
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html">Trends</a>
+      
+      <a href="#" data-demo-off="1">Reports</a>
+      
+      <a href="#" data-demo-off="1">Email report</a>
+      
+      <a href="#" data-demo-off="1">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+      <div class="ctab-lang">
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/index--this_month.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span></div>
+    </div>
+  </details>
+</nav>
+<script>
+(function () {  // 더 보기: 밖을 누르거나 Esc 면 닫기
+  var d = document.querySelector('details.ctab-more'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  if (typeof window.toggleTheme !== 'function') window.toggleTheme = function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+})();
+</script>
+
+
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-bands.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-d1.css">
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

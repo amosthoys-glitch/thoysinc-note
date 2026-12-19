@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ko" data-kind="cafe">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>생산·폐기 · Haneul Bakery &amp; Cafe (샘플)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "last7", "urls": {"this_week": "/store-report/demo/cafe/ko/waste--this_week.html", "last7": "/store-report/demo/cafe/ko/waste--last7.html", "last30": "/store-report/demo/cafe/ko/waste.html", "this_month": "/store-report/demo/cafe/ko/waste--this_month.html", "last_month": "/store-report/demo/cafe/ko/waste--last_month.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="waste_view">
+<div class="demo-bar" role="note"><b>체험판</b><span>가짜 가게 숫자로 만든 실제 화면이에요. 마음껏 눌러 보세요.</span><a href="/store-report/?lang=ko#demo">내 가게로 무료 시연 신청</a><a class="demo-other" href="/store-report/demo/ko/">체험판 처음으로</a></div>
+<div class="demo-toast" hidden>체험판에서는 이 기능을 쓸 수 없어요. 무료 시연을 신청하면 내 가게 숫자로 볼 수 있어요.</div>
+<div class="sample-band" role="note">샘플 데이터 — 실제 매출 아님</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/cafe/ko/index.html"><img src="/store-report/demo/static/icon-192.png" alt=""><span class="nm">Haneul Bakery &amp; Cafe (샘플)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/cafe/ko/index.html" class="">개요</a>
+    
+    <a href="/store-report/demo/cafe/ko/pnl.html" class="">손익·채널</a>
+    
+    <a href="/store-report/demo/cafe/ko/menu.html" class="">메뉴·옵션</a>
+    
+    <a href="/store-report/demo/cafe/ko/waste.html" class="on">생산·폐기</a>
+    
+    <a href="/store-report/demo/cafe/ko/inventory.html" class="">재고·매입</a>
+    
+    <a href="/store-report/demo/cafe/ko/labor.html" class="">인력</a>
+    
+    <a href="/store-report/demo/cafe/ko/payroll.html" class="">급여</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">더 보기 ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/cafe/ko/seasonal.html" class="">시즌·스페셜</a>
+      
+      <a href="#" data-demo-off="1" class="">날씨·단골</a>
+      
+      <a href="/store-report/demo/cafe/ko/trends.html" class="">추세</a>
+      
+      <a href="#" data-demo-off="1" class="">맞춤 리포트</a>
+      
+      <a href="#" data-demo-off="1" class="">자동 리포트</a>
+      
+      <a href="#" data-demo-off="1" class="">설정</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 휴대폰 화면</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 인쇄</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 어두운 화면</span><span class="to-light">☀️ 밝은 화면</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="인쇄 · PDF로 저장">🖨 인쇄</button>
+  
+<span class="langsw3" title="Language"><b class="langsw">한국어</b><a class="langsw" href="/store-report/demo/cafe/en/waste--last7.html" lang="en">EN</a><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Haneul Bakery &amp; Cafe (샘플)</strong>
+  
+  <span>생산·폐기</span><span class="printed">인쇄 2026-12-19 04:33</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>생산·폐기·로스율</h1>
+    <div class="muted small">2026-12-12 ~ 2026-12-18 · 기록한 날 7일 · 생산량 − Clover 판매량 − 폐기량 연결</div></div>
+  
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="yesterday" >어제</option><option value="last7" selected>최근 7일</option><option value="last_week" >지난주</option><option value="last30" >최근 30일</option><option value="this_month" >이번 달</option><option value="last_month" >지난달</option><option value="last90" >최근 90일</option><option value="custom" >직접 선택</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-12-12"> ~ <input type="date" name="end" value="2026-12-18">
+  </span>
+  
+  <button type="submit">보기</button>
+</form>
+
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">폐기 손실 (원가)</div><div class="val">$199</div>
+    <div class="d"><span>매출 대비</span><span>1.4%</span></div></div>
+  <div class="kpi"><div class="lbl">생산 원가 중 버린 비율</div><div class="val">8.7%</div>
+    <div class="d"><span>매일 만드는 품목 기준</span><span></span></div></div>
+  
+  <div class="kpi"><div class="lbl">권장 생산량을 썼다면</div><div class="val good">$333<span class="small muted">/주</span></div>
+    <div class="d"><span>폐기 감소 + 품절 매출 회복</span><span></span></div></div>
+</div>
+
+<div class="grid2">
+  <div class="panel scroll">
+    <h2>품목별 생산·판매·폐기</h2>
+    <table class="oneline">
+      <tr><th>품목</th><th class="num">생산</th><th class="num">판매</th><th class="num">폐기</th><th class="num">로스율</th><th class="num">폐기 원가</th><th class="num">품절일</th></tr>
+      
+      <tr><td>Macaron</td><td class="num">344</td><td class="num">272</td><td class="num">74</td>
+        <td class="num bad">22%</td><td class="num">$40.70</td>
+        <td class="num ">1/7일</td></tr>
+      
+      <tr><td>Cream Puff</td><td class="num">180</td><td class="num">135</td><td class="num">44</td>
+        <td class="num bad">24%</td><td class="num">$37.84</td>
+        <td class="num ">1/7일</td></tr>
+      
+      <tr><td>Strawberry Shortcake</td><td class="num">180</td><td class="num">166</td><td class="num">17</td>
+        <td class="num ">9%</td><td class="num">$36.72</td>
+        <td class="num bad">5/7일</td></tr>
+      
+      <tr><td>Butter Croissant</td><td class="num">210</td><td class="num">160</td><td class="num">49</td>
+        <td class="num bad">23%</td><td class="num">$35.77</td>
+        <td class="num ">0/7일</td></tr>
+      
+      <tr><td>Basque Cheesecake</td><td class="num">157</td><td class="num">145</td><td class="num">12</td>
+        <td class="num ">8%</td><td class="num">$24.96</td>
+        <td class="num bad">4/7일</td></tr>
+      
+      <tr><td>Fruit Tart</td><td class="num">106</td><td class="num">102</td><td class="num">4</td>
+        <td class="num ">4%</td><td class="num">$8.96</td>
+        <td class="num bad">5/7일</td></tr>
+      
+      <tr><td>Matcha Crepe Cake</td><td class="num">90</td><td class="num">86</td><td class="num">4</td>
+        <td class="num ">4%</td><td class="num">$8.40</td>
+        <td class="num bad">6/7일</td></tr>
+      
+      <tr><td>Chestnut Mont Blanc</td><td class="num">113</td><td class="num">113</td><td class="num">2</td>
+        <td class="num ">2%</td><td class="num">$6.04</td>
+        <td class="num bad">7/7일</td></tr>
+      
+      <tr><td>Tiramisu</td><td class="num">129</td><td class="num">128</td><td class="num">0</td>
+        <td class="num ">0%</td><td class="num">$0.00</td>
+        <td class="num bad">6/7일</td></tr>
+      
+    </table>
+    <p class="note">품절일 = 만든 만큼 다 팔린 날. 품절이 잦으면 실제 수요는 판매량보다 많습니다.</p>
+  </div>
+  <div>
+    <div class="panel">
+      <h2>요일별 하루 평균 폐기 원가</h2>
+      <svg class="chart" viewBox="0 0 720 220" preserveAspectRatio="none" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="56" x2="712" y1="194.0" y2="194.0"/><text class="ax" x="50" y="198.0" text-anchor="end">$0</text><line class="grid" x1="56" x2="712" y1="148.5" y2="148.5"/><text class="ax" x="50" y="152.5" text-anchor="end">$15</text><line class="grid" x1="56" x2="712" y1="103.0" y2="103.0"/><text class="ax" x="50" y="107.0" text-anchor="end">$30</text><line class="grid" x1="56" x2="712" y1="57.5" y2="57.5"/><text class="ax" x="50" y="61.5" text-anchor="end">$45</text><line class="grid" x1="56" x2="712" y1="12.0" y2="12.0"/><text class="ax" x="50" y="16.0" text-anchor="end">$60</text><text class="ax" x="102.9" y="210" text-anchor="middle">월</text><text class="ax" x="196.6" y="210" text-anchor="middle">화</text><text class="ax" x="290.3" y="210" text-anchor="middle">수</text><text class="ax" x="384.0" y="210" text-anchor="middle">목</text><text class="ax" x="477.7" y="210" text-anchor="middle">금</text><text class="ax" x="571.4" y="210" text-anchor="middle">토</text><text class="ax" x="665.1" y="210" text-anchor="middle">일</text><rect class="bar s4" x="73.8" y="45.7" width="58.1" height="148.3" rx="2"><title>월: $49</title></rect><rect class="bar s4" x="167.5" y="45.8" width="58.1" height="148.2" rx="2"><title>화: $49</title></rect><rect class="bar s4" x="261.2" y="38.2" width="58.1" height="155.8" rx="2"><title>수: $51</title></rect><rect class="bar s4" x="354.9" y="115.6" width="58.1" height="78.4" rx="2"><title>목: $26</title></rect><rect class="bar s4" x="448.7" y="159.6" width="58.1" height="34.4" rx="2"><title>금: $11</title></rect><rect class="bar s4" x="542.4" y="179.6" width="58.1" height="14.4" rx="2"><title>토: $5</title></rect><rect class="bar s4" x="636.1" y="168.7" width="58.1" height="25.3" rx="2"><title>일: $8</title></rect></svg>
+      <table class="small">
+        <tr><th>요일</th><th class="num">생산</th><th class="num">판매</th><th class="num">폐기</th><th class="num">로스율</th></tr>
+        <tr><td>월</td><td class="num">201</td><td class="num">157</td>
+          <td class="num">43</td><td class="num">21%</td></tr><tr><td>화</td><td class="num">201</td><td class="num">143</td>
+          <td class="num">58</td><td class="num">29%</td></tr><tr><td>수</td><td class="num">201</td><td class="num">154</td>
+          <td class="num">46</td><td class="num">23%</td></tr><tr><td>목</td><td class="num">201</td><td class="num">181</td>
+          <td class="num">25</td><td class="num">12%</td></tr><tr><td>금</td><td class="num">201</td><td class="num">185</td>
+          <td class="num">15</td><td class="num">7%</td></tr><tr><td>토</td><td class="num">252</td><td class="num">247</td>
+          <td class="num">7</td><td class="num">3%</td></tr><tr><td>일</td><td class="num">252</td><td class="num">240</td>
+          <td class="num">12</td><td class="num">5%</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h2>폐기 사유</h2>
+      <table class="small">
+        <tr><td>마감 후 남음</td><td class="num">199개</td><td class="num">$186</td></tr><tr><td>제조 실수</td><td class="num">5개</td><td class="num">$7.58</td></tr><tr><td>파손·낙하</td><td class="num">2개</td><td class="num">$6.04</td></tr>
+      </table>
+      
+    </div>
+  </div>
+</div>
+
+<div class="panel scroll">
+  <h2>요일별 권장 생산량 <span class="muted small">최근 8주 같은 요일 수요 기준 · 7번 중 6번은 품절 없이 판매할 수 있는 수준</span></h2>
+  <table>
+    <tr><th>품목</th><th class="num">월</th><th class="num">화</th><th class="num">수</th><th class="num">목</th><th class="num">금</th><th class="num">토</th><th class="num">일</th><th class="num">주당 절감 효과</th></tr>
+    
+    <tr><td>Tiramisu</td>
+      <td class="num"><strong>16</strong>
+        <div class="small muted">지금 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">지금 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">지금 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">지금 17</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">지금 17</div></td><td class="num"><strong>26</strong>
+        <div class="small muted">지금 22</div></td><td class="num"><strong>26</strong>
+        <div class="small muted">지금 22</div></td>
+      <td class="num good">$69.44</td></tr>
+    
+    <tr><td>Strawberry Shortcake</td>
+      <td class="num"><strong>28</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>35</strong>
+        <div class="small muted">지금 30</div></td><td class="num"><strong>35</strong>
+        <div class="small muted">지금 30</div></td>
+      <td class="num good">$51.87</td></tr>
+    
+    <tr><td>Basque Cheesecake</td>
+      <td class="num"><strong>19</strong>
+        <div class="small muted">지금 20.9</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">지금 20.9</div></td><td class="num"><strong>25</strong>
+        <div class="small muted">지금 20.9</div></td><td class="num"><strong>25</strong>
+        <div class="small muted">지금 20.9</div></td><td class="num"><strong>25</strong>
+        <div class="small muted">지금 20.9</div></td><td class="num"><strong>30</strong>
+        <div class="small muted">지금 26</div></td><td class="num"><strong>30</strong>
+        <div class="small muted">지금 26</div></td>
+      <td class="num good">$50.16</td></tr>
+    
+    <tr><td>Matcha Crepe Cake</td>
+      <td class="num"><strong>14</strong>
+        <div class="small muted">지금 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">지금 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">지금 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">지금 12</div></td><td class="num"><strong>14</strong>
+        <div class="small muted">지금 12</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">지금 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">지금 15</div></td>
+      <td class="num good">$45.34</td></tr>
+    
+    <tr><td>Fruit Tart</td>
+      <td class="num"><strong>17</strong>
+        <div class="small muted">지금 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">지금 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">지금 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">지금 14</div></td><td class="num"><strong>17</strong>
+        <div class="small muted">지금 14</div></td><td class="num"><strong>21</strong>
+        <div class="small muted">지금 18</div></td><td class="num"><strong>21</strong>
+        <div class="small muted">지금 18</div></td>
+      <td class="num good">$29.64</td></tr>
+    
+    <tr><td>Chestnut Mont Blanc</td>
+      <td class="num"><strong>18</strong>
+        <div class="small muted">지금 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">지금 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">지금 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">지금 15</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">지금 15</div></td><td class="num"><strong>22</strong>
+        <div class="small muted">지금 19</div></td><td class="num"><strong>22</strong>
+        <div class="small muted">지금 19</div></td>
+      <td class="num good">$26.90</td></tr>
+    
+    <tr><td>Macaron</td>
+      <td class="num"><strong>32</strong>
+        <div class="small muted">지금 45.5</div></td><td class="num"><strong>31</strong>
+        <div class="small muted">지금 45.5</div></td><td class="num"><strong>36</strong>
+        <div class="small muted">지금 45.5</div></td><td class="num"><strong>36</strong>
+        <div class="small muted">지금 45.6</div></td><td class="num"><strong>52</strong>
+        <div class="small muted">지금 45.6</div></td><td class="num"><strong>56</strong>
+        <div class="small muted">지금 57</div></td><td class="num"><strong>51</strong>
+        <div class="small muted">지금 57</div></td>
+      <td class="num good">$25.39</td></tr>
+    
+    <tr><td>Butter Croissant</td>
+      <td class="num"><strong>20</strong>
+        <div class="small muted">지금 28</div></td><td class="num"><strong>20</strong>
+        <div class="small muted">지금 28</div></td><td class="num"><strong>26</strong>
+        <div class="small muted">지금 28</div></td><td class="num"><strong>33</strong>
+        <div class="small muted">지금 28</div></td><td class="num"><strong>33</strong>
+        <div class="small muted">지금 28</div></td><td class="num"><strong>41</strong>
+        <div class="small muted">지금 35</div></td><td class="num"><strong>34</strong>
+        <div class="small muted">지금 35</div></td>
+      <td class="num good">$17.36</td></tr>
+    
+    <tr><td>Cream Puff</td>
+      <td class="num"><strong>20</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>18</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>22</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>28</strong>
+        <div class="small muted">지금 24</div></td><td class="num"><strong>35</strong>
+        <div class="small muted">지금 30</div></td><td class="num"><strong>29</strong>
+        <div class="small muted">지금 30</div></td>
+      <td class="num good">$16.87</td></tr>
+    
+  </table>
+  <p class="note">품절된 날은 실제 수요를 판매량보다 15% 높게 잡았습니다. 절감 효과 = 줄어든 폐기 원가 + 품절로 놓친 매출의 마진, 지난 8주에 적용했다고 가정한 값.</p>
+</div>
+
+
+<div class="panel">
+  <h2>내일 생산 권장량 <span class="muted small">요일 권장량 × 날씨 예보 보정 (±30% 이내)</span></h2>
+  <div class="kpis">
+    <div class="kpi"><div class="lbl">Basque Cheesecake</div><div class="val">28</div>
+      <div class="d"><span>요일 기준 30</span><span class="bad">날씨 -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Butter Croissant</div><div class="val">33</div>
+      <div class="d"><span>요일 기준 34</span><span class="bad">날씨 -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Chestnut Mont Blanc</div><div class="val">21</div>
+      <div class="d"><span>요일 기준 22</span><span class="bad">날씨 -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Cream Puff</div><div class="val">28</div>
+      <div class="d"><span>요일 기준 29</span><span class="bad">날씨 -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Fruit Tart</div><div class="val">21</div>
+      <div class="d"><span>요일 기준 21</span><span class="bad">날씨 -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Macaron</div><div class="val">50</div>
+      <div class="d"><span>요일 기준 51</span><span class="bad">날씨 -2%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Matcha Crepe Cake</div><div class="val">17</div>
+      <div class="d"><span>요일 기준 18</span><span class="bad">날씨 -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Strawberry Shortcake</div><div class="val">33</div>
+      <div class="d"><span>요일 기준 35</span><span class="bad">날씨 -6%</span></div></div>
+  
+    <div class="kpi"><div class="lbl">Tiramisu</div><div class="val">24</div>
+      <div class="d"><span>요일 기준 26</span><span class="bad">날씨 -6%</span></div></div>
+  </div>
+</div>
+
+
+<form method="post" action="#" data-demo-off="1" class="panel" id="entry">
+  <input type="hidden" name="back" value="waste_view">
+  <div class="toolbar">
+    <div class="title"><h2 style="margin:0">마감 입력</h2><div class="muted small">오늘 만든 수량과 버린 수량을 입력하세요. 판매량은 Clover에서 자동으로 가져옵니다.</div></div>
+    <input type="date" name="date" value="2026-12-19" onchange="location.href='?date=' + this.value + '#entry'">
+  </div>
+  <div class="scroll"><table class="entry">
+    <tr><th>품목</th><th class="num">생산</th><th class="num" title="Clover에서 자동">판매</th><th class="num">폐기</th><th>사유</th></tr>
+    
+    
+    <tr><td>Basque Cheesecake</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_VJAPNU8YSWYB6"
+          value="" placeholder="30"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_VJAPNU8YSWYB6"
+          value="" placeholder=""></td>
+      <td><select name="reason_VJAPNU8YSWYB6">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Chestnut Mont Blanc</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_AFDNA5WFJMNE4"
+          value="" placeholder="22"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_AFDNA5WFJMNE4"
+          value="" placeholder=""></td>
+      <td><select name="reason_AFDNA5WFJMNE4">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Matcha Crepe Cake</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_252OODWCCHFMB"
+          value="" placeholder="18"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_252OODWCCHFMB"
+          value="" placeholder=""></td>
+      <td><select name="reason_252OODWCCHFMB">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Strawberry Shortcake</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_AQGEC1EIO5CQT"
+          value="" placeholder="35"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_AQGEC1EIO5CQT"
+          value="" placeholder=""></td>
+      <td><select name="reason_AQGEC1EIO5CQT">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Tiramisu</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_535KOM58FGIIR"
+          value="" placeholder="26"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_535KOM58FGIIR"
+          value="" placeholder=""></td>
+      <td><select name="reason_535KOM58FGIIR">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Butter Croissant</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_TAT95ZJNG1T2L"
+          value="" placeholder="41"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_TAT95ZJNG1T2L"
+          value="" placeholder=""></td>
+      <td><select name="reason_TAT95ZJNG1T2L">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Cream Puff</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_I394330ISMBBK"
+          value="" placeholder="35"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_I394330ISMBBK"
+          value="" placeholder=""></td>
+      <td><select name="reason_I394330ISMBBK">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Fruit Tart</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_64RX2DX621RG2"
+          value="" placeholder="21"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_64RX2DX621RG2"
+          value="" placeholder=""></td>
+      <td><select name="reason_64RX2DX621RG2">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+    
+    <tr><td>Macaron</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="prod_JY8Q798NHIHHW"
+          value="" placeholder="56"></td>
+      <td class="num">0</td>
+      <td class="num"><input class="qty" type="number" inputmode="decimal" min="0" step="1" name="waste_JY8Q798NHIHHW"
+          value="" placeholder=""></td>
+      <td><select name="reason_JY8Q798NHIHHW">
+        <option >유통기한 만료</option>
+        <option selected>마감 후 남음</option>
+        <option >제조 실수</option>
+        <option >보관 불량</option>
+        <option >파손·낙하</option>
+        <option >기타</option></select></td></tr>
+    
+  </table></div>
+  <p class="note">회색 글씨: 생산 칸은 권장 생산량, 폐기 칸은 ‘생산 − 판매’로 계산한 남은 수량입니다. 맞으면 그대로 입력하세요.</p>
+  <h3>원재료 폐기 (생크림·과일 등)</h3>
+  
+  <div class="formgrid" style="margin-top:6px">
+    <label>재료 <input name="raw_name" placeholder="예: 생크림 1L"></label>
+    <label>수량 <input name="raw_qty" type="number" inputmode="decimal" min="0" step="0.5"></label>
+    <label>단가 ($) <input name="raw_cost" inputmode="decimal" placeholder="6.50"></label>
+    <label>사유 <select name="raw_reason"><option>유통기한 만료</option><option>마감 후 남음</option><option>제조 실수</option><option>보관 불량</option><option>파손·낙하</option><option>기타</option></select></label>
+  </div>
+  <p><button type="submit">저장</button></p>
+</form>
+
+</main>
+<footer class="copy">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+
+
+
+<nav class="ctabbar" aria-label="아래 메뉴">
+  <a href="/store-report/demo/cafe/ko/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>개요</span></a>
+  <a href="/store-report/demo/cafe/ko/pnl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>손익</span></a>
+  <a href="/store-report/demo/cafe/ko/menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4a7 7 0 0 1-14 0zM9 20h6M12 15v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>메뉴</span></a>
+  <details class="ctab-more">
+    <summary aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>더 보기</span></summary>
+    <div class="ctab-sheet">
+      
+      <a href="/store-report/demo/cafe/ko/waste.html" aria-current="page">생산·폐기</a>
+      
+      <a href="/store-report/demo/cafe/ko/inventory.html">재고·매입</a>
+      
+      <a href="/store-report/demo/cafe/ko/labor.html">인력</a>
+      
+      <a href="/store-report/demo/cafe/ko/payroll.html">급여</a>
+      
+      <a href="/store-report/demo/cafe/ko/seasonal.html">시즌·스페셜</a>
+      
+      <a href="#" data-demo-off="1">날씨·단골</a>
+      
+      <a href="/store-report/demo/cafe/ko/trends.html">추세</a>
+      
+      <a href="#" data-demo-off="1">맞춤 리포트</a>
+      
+      <a href="#" data-demo-off="1">자동 리포트</a>
+      
+      <a href="#" data-demo-off="1">설정</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 휴대폰 화면</a>
+      <button type="button" class="themesw" onclick="window.print()">🖨 인쇄</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 어두운 화면</span><span class="to-light">☀️ 밝은 화면</span></button>
+      
+      <div class="ctab-lang">
+<span class="langsw3" title="Language"><b class="langsw">한국어</b><a class="langsw" href="/store-report/demo/cafe/en/waste--last7.html" lang="en">EN</a><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span></div>
+    </div>
+  </details>
+</nav>
+<script>
+(function () {  // 더 보기: 밖을 누르거나 Esc 면 닫기
+  var d = document.querySelector('details.ctab-more'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  if (typeof window.toggleTheme !== 'function') window.toggleTheme = function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+})();
+</script>
+
+
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-bands.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-d1.css">
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

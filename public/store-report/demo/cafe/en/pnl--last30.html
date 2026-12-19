@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en" data-kind="cafe">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P&amp;L · Haneul Bakery &amp; Cafe (Sample)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "last30", "urls": {"this_week": "/store-report/demo/cafe/en/pnl--this_week.html", "last7": "/store-report/demo/cafe/en/pnl--last7.html", "last30": "/store-report/demo/cafe/en/pnl--last30.html", "this_month": "/store-report/demo/cafe/en/pnl--this_month.html", "last_month": "/store-report/demo/cafe/en/pnl.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="pnl_view">
+<div class="demo-bar" role="note"><b>Demo</b><span>Real screens filled with a made-up store's numbers. Click around.</span><a href="/store-report/?lang=en#demo">Book a free demo for my store</a><a class="demo-other" href="/store-report/demo/en/">Demo home</a></div>
+<div class="demo-toast" hidden>This part is not available in the demo. Book a free demo to see it with your own store's numbers.</div>
+<div class="sample-band" role="note">Sample data — not real sales</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/cafe/en/index.html"><img src="/store-report/demo/static/icon-192.png" alt=""><span class="nm">Haneul Bakery &amp; Cafe (Sample)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/cafe/en/index.html" class="">Overview</a>
+    
+    <a href="/store-report/demo/cafe/en/pnl.html" class="on">P&amp;L</a>
+    
+    <a href="/store-report/demo/cafe/en/menu.html" class="">Menu</a>
+    
+    <a href="/store-report/demo/cafe/en/waste.html" class="">Production</a>
+    
+    <a href="/store-report/demo/cafe/en/inventory.html" class="">Inventory</a>
+    
+    <a href="/store-report/demo/cafe/en/labor.html" class="">Staffing</a>
+    
+    <a href="/store-report/demo/cafe/en/payroll.html" class="">Payroll</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">More ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html" class="">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1" class="">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html" class="">Trends</a>
+      
+      <a href="#" data-demo-off="1" class="">Reports</a>
+      
+      <a href="#" data-demo-off="1" class="">Email report</a>
+      
+      <a href="#" data-demo-off="1" class="">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="Print · save as PDF">🖨 Print</button>
+  
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/pnl--last30.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Haneul Bakery &amp; Cafe (Sample)</strong>
+  
+  <span>P&amp;L</span><span class="printed">Printed 2026-12-19 04:33</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>Profit by channel</h1>
+    <div class="muted small">Clover sales + delivery apps + costs, packaging, waste, labor, fixed costs · 2026-11-19 ~ 2026-12-18 · <a href="#" data-demo-off="1">Export to Ganeum ledger</a></div></div>
+  
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="today" >Today</option><option value="yesterday" >Yesterday</option><option value="last7" >Last 7 days</option><option value="this_week" >This week</option><option value="last_week" >Last week</option><option value="last30" selected>Last 30 days</option><option value="this_month" >This month</option><option value="last_month" >Last month</option><option value="last90" >Last 90 days</option><option value="ytd" >Year to date</option><option value="custom" >Custom</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-11-19"> ~ <input type="date" name="end" value="2026-12-18">
+  </span>
+  
+  <button type="submit">View</button>
+</form>
+
+</div>
+
+
+
+<div class="panel" data-k="note" style="background:var(--warn-bg)">
+  
+  <strong>More input needed for accurate numbers</strong>
+  <ul class="small" style="margin:6px 0 0">
+    
+    <li>No packaging cost: Hot Chocolate</li>
+    
+    
+    
+    
+  </ul>
+  <a class="small" href="#" data-demo-off="1">Enter in Settings →</a>
+</div>
+
+
+<div class="panel" data-k="money">
+  <h2>What each channel actually keeps</h2>
+  
+  
+  <div class="xwrap"><p class="xhint">← Swipe for more</p><div class="scroll"><table class="oneline">
+    <tr><th>Channel</th><th class="num mc">After costs</th><th class="num mc">Sales</th><th class="num">Orders</th><th class="num pc">Sales</th><th class="num">Share</th><th class="num">Fees &amp; ads</th>
+      <th class="num">Card fees</th><th class="num">Ingredients</th><th class="num">Packaging</th><th class="num pc">After costs</th><th class="num">% of sales</th><th class="num">Per order</th></tr>
+    
+    <tr><td>In-store · Dine In</td>
+      <td class="num mc"><strong>$21,407</strong></td><td class="num mc">$29,640</td>
+      <td class="num">2,429</td><td class="num pc">$29,640</td>
+      <td class="num muted">35%</td>
+      
+      <td class="num">$0.00</td>
+      <td class="num">$1,051</td>
+      
+      <td class="num">$7,181</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$21,407</strong></td><td class="num">72.2%</td><td class="num">$8.81</td></tr>
+      
+      
+    
+    <tr><td>In-store · To Go</td>
+      <td class="num mc"><strong>$20,441</strong></td><td class="num mc">$30,452</td>
+      <td class="num">2,434</td><td class="num pc">$30,452</td>
+      <td class="num muted">36%</td>
+      
+      <td class="num">$0.00</td>
+      <td class="num">$1,058</td>
+      
+      <td class="num">$7,437</td><td class="num">$1,516</td>
+      <td class="num pc"><strong>$20,441</strong></td><td class="num">67.1%</td><td class="num">$8.40</td></tr>
+      
+      
+    
+    <tr><td>Delivery · DoorDash</td>
+      <td class="num mc"><strong>$6,013</strong></td><td class="num mc">$14,304</td>
+      <td class="num">730</td><td class="num pc">$14,304</td>
+      <td class="num muted">17%</td>
+      
+      <td class="num">$3,936</td>
+      <td class="num">$0.00</td>
+      
+      <td class="num">$3,480</td><td class="num">$876</td>
+      <td class="num pc"><strong>$6,013</strong></td><td class="num">42.0%</td><td class="num">$8.24</td></tr>
+      
+      
+    
+    <tr><td>Delivery · Uber Eats</td>
+      <td class="num mc"><strong>$3,552</strong></td><td class="num mc">$9,589</td>
+      <td class="num">490</td><td class="num pc">$9,589</td>
+      <td class="num muted">11%</td>
+      
+      <td class="num">$3,117</td>
+      <td class="num">$0.00</td>
+      
+      <td class="num">$2,333</td><td class="num">$588</td>
+      <td class="num pc"><strong>$3,552</strong></td><td class="num">37.0%</td><td class="num">$7.25</td></tr>
+      
+      
+    
+  </table></div></div>
+  
+  
+  <p class="note">‘Kept’ = sales − platform fees &amp; ads − card fees − ingredients − packaging, before labor and fixed costs (contribution). In-store sales match Clover's Net sales (after discounts and refunds, excluding tax, tips and card surcharges charged to customers). Card fees are estimated only on card payments (incl. tips) at the Settings rate (2.6% + 10¢ each); cash payments have none. Delivery ingredient cost is estimated from the store's actual food-cost rate. If delivery orders also come into Clover (via an integration app) they may be double counted, so let us know.</p>
+  
+  <div class="small" style="margin-top:6px">💡 <strong>Delivery · DoorDash</strong>: to keep as much on delivery as in-store, adjust delivery prices by about <strong>+37%</strong> (assumes delivery prices = in-store prices).</div>
+  
+  <div class="small" style="margin-top:6px">💡 <strong>Delivery · Uber Eats</strong>: to keep as much on delivery as in-store, adjust delivery prices by about <strong>+47%</strong> (assumes delivery prices = in-store prices).</div>
+  
+</div>
+
+
+
+<div class="grid3">
+  <div class="panel">
+    <h2>Profit &amp; loss</h2>
+    <div class="xwrap"><p class="xhint">← Swipe for more</p><div class="scroll"><table class="stmt">
+      <tr><th>Item</th><th class="num">This period</th><th class="num">% of sales</th><th class="num">Same period last year</th><th>Notes</th></tr>
+      <tr class="sub"><td colspan="5">Sales</td></tr>
+      
+      <tr><td>In-store · Dine In</td><td class="num">$29,640</td><td></td>
+        <td class="num muted">$30,870</td><td class="muted small">2,429 orders</td></tr>
+      
+      <tr><td>In-store · To Go</td><td class="num">$30,452</td><td></td>
+        <td class="num muted">$27,416</td><td class="muted small">2,434 orders</td></tr>
+      
+      <tr><td>Delivery · DoorDash</td><td class="num">$14,304</td><td></td>
+        <td class="num muted">$13,117</td><td class="muted small">730 orders</td></tr>
+      
+      <tr><td>Delivery · Uber Eats</td><td class="num">$9,589</td><td></td>
+        <td class="num muted">$8,276</td><td class="muted small">490 orders</td></tr>
+      
+      <tr class="sub"><td>Total sales</td><td class="num">$83,985</td><td></td><td class="num">$79,679</td><td></td></tr>
+      <tr class="sub"><td colspan="5">Costs</td></tr>
+      
+      <tr><td>Ingredients (menu &amp; toppings)</td><td class="num">$20,550</td><td class="num muted">24.5%</td>
+        <td class="num muted">$18,823</td><td class="muted small">Recipe costs · delivery at 24% food cost · incl. $120 ingredient delivery fees</td></tr>
+      
+      <tr><td>Waste loss</td><td class="num">$875</td><td class="num muted">1.0%</td>
+        <td class="num muted">$0.00</td><td class="muted small">Waste records (at cost)</td></tr>
+      
+      <tr><td>Packaging</td><td class="num">$2,980</td><td class="num muted">3.5%</td>
+        <td class="num muted">$2,700</td><td class="muted small">To-go items + delivery orders</td></tr>
+      
+      <tr><td>Labor</td><td class="num">$31,818</td><td class="num muted">37.9%</td>
+        <td class="num muted">$31,808</td><td class="muted small">Hours × wage + 12% payroll overhead</td></tr>
+      
+      <tr><td>Delivery app commission</td><td class="num">$6,453</td><td class="num muted">7.7%</td>
+        <td class="num muted">$5,762</td><td class="muted small"></td></tr>
+      
+      <tr><td>Delivery app ads</td><td class="num">$600</td><td class="num muted">0.7%</td>
+        <td class="num muted">$600</td><td class="muted small"></td></tr>
+      
+      <tr><td>Card fees (est.)</td><td class="num">$2,110</td><td class="num muted">2.5%</td>
+        <td class="num muted">$2,035</td><td class="muted small">2.6% + 10¢ / txn</td></tr>
+      
+      <tr><td>Fixed costs</td><td class="num">$13,621</td><td class="num muted">16.2%</td>
+        <td class="num muted">$13,606</td><td class="muted small">Rent, Utilities, Marketing, Equipment lease &amp; repair, Insurance, Accounting &amp; tax, Software &amp; POS</td></tr>
+      
+      <tr><td>Other expenses (receipts)</td><td class="num">$0.00</td><td class="num muted">0.0%</td>
+        <td class="num muted">$0.00</td><td class="muted small">Non-stock receipt lines and tax</td></tr>
+      
+      <tr class="sub"><td>Total costs</td><td class="num">$79,006</td><td></td><td class="num">$75,334</td><td></td></tr>
+      <tr><td class="small muted" colspan="5">Note: actual ingredient purchases on receipts $22,424 · recipe-based ingredient cost $20,550. The gap comes from stock changes or unrecorded waste/over-use.</td></tr>
+      
+      
+      <tr class="total"><td>Operating profit</td><td class="num good">$4,979</td>
+        <td class="num">5.9%</td><td class="num">$4,345</td><td class="small">Last year's margin 5.5%</td></tr>
+      
+    </table></div></div>
+  </div>
+  <div>
+    <div class="kpis" style="grid-template-columns:1fr">
+      <div class="kpi"><div class="lbl" title="Share of sales spent on ingredients, waste and labor (prime cost)">Food, waste &amp; labor %</div><div class="val">63.4%</div>
+        <div class="d"><span>Same period last year</span><span>63.5%</span></div>
+        <div class="note">Cafés and dessert shops usually aim for 55–65% or less.</div></div>
+      <div class="kpi"><div class="lbl">Margin</div><div class="val">5.9%</div>
+        
+        <div class="d"><span>Same period last year</span><span>5.5%</span></div></div>
+      <div class="kpi"><div class="lbl">Waste loss</div><div class="val">$875</div>
+        <div class="d"><span>% of sales</span><span>1.0%</span></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2>Monthly profit (last 12 months)</h2>
+  
+  <p class="fnote">December is still in progress</p><div class="dbars fbars" style="--dh:240px"><div class="dbars-y" aria-hidden="true"><span style="top:212.0px">$0</span><span style="top:149.3px">$10k</span><span style="top:86.7px">$20k</span><span style="top:24.0px">$30k</span></div><div class="dbars-plot"><svg class="dbars-svg" width="100%" height="240" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="0" x2="100%" y1="149.3" y2="149.3"/><line class="grid" x1="0" x2="100%" y1="86.7" y2="86.7"/><line class="grid" x1="0" x2="100%" y1="24.0" y2="24.0"/><line class="zero" x1="0" x2="100%" y1="212.0" y2="212.0"/><g class="slot" tabindex="0" role="button" aria-label="2026-01 · $5,001"><rect class="hit" x="0.000%" y="0" width="8.333%" height="240"/><rect class="fbar" x="1.667%" y="180.7" width="5.000%" height="31.3" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-02 · $1,660"><rect class="hit" x="8.333%" y="0" width="8.333%" height="240"/><rect class="fbar" x="10.000%" y="201.6" width="5.000%" height="10.4" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-03 · $7,686"><rect class="hit" x="16.667%" y="0" width="8.333%" height="240"/><rect class="fbar" x="18.333%" y="163.8" width="5.000%" height="48.2" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-04 · $7,177"><rect class="hit" x="25.000%" y="0" width="8.333%" height="240"/><rect class="fbar" x="26.667%" y="167.0" width="5.000%" height="45.0" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-05 · $15,936"><rect class="hit" x="33.333%" y="0" width="8.333%" height="240"/><rect class="fbar" x="35.000%" y="112.1" width="5.000%" height="99.9" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-06 · $18,833"><rect class="hit" x="41.667%" y="0" width="8.333%" height="240"/><rect class="fbar" x="43.333%" y="94.0" width="5.000%" height="118.0" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-07 · $25,112"><rect class="hit" x="50.000%" y="0" width="8.333%" height="240"/><rect class="fbar" x="51.667%" y="54.6" width="5.000%" height="157.4" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-08 · $23,149"><rect class="hit" x="58.333%" y="0" width="8.333%" height="240"/><rect class="fbar" x="60.000%" y="66.9" width="5.000%" height="145.1" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-09 · $15,946"><rect class="hit" x="66.667%" y="0" width="8.333%" height="240"/><rect class="fbar" x="68.333%" y="112.1" width="5.000%" height="99.9" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-10 · $12,858"><rect class="hit" x="75.000%" y="0" width="8.333%" height="240"/><rect class="fbar" x="76.667%" y="131.4" width="5.000%" height="80.6" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-11 · $5,660"><rect class="hit" x="83.333%" y="0" width="8.333%" height="240"/><rect class="fbar" x="85.000%" y="176.5" width="5.000%" height="35.5" rx="3"/></g><g class="slot" tabindex="0" role="button" aria-label="2026-12 · $2,713"><rect class="hit" x="91.667%" y="0" width="8.333%" height="240"/><rect class="fbar is-part" x="93.333%" y="195.0" width="5.000%" height="17.0" rx="3"/></g><text class="fval" x="12.500%" y="193.6" text-anchor="middle">$1.7k</text><text class="fval" x="54.167%" y="46.6" text-anchor="middle">$25.1k</text><text class="fval" x="87.500%" y="168.5" text-anchor="middle">$5.7k</text><text class="xl odd" x="4.167%" y="232" text-anchor="middle">26-01</text><text class="xl" x="12.500%" y="232" text-anchor="middle">26-02</text><text class="xl odd" x="20.833%" y="232" text-anchor="middle">26-03</text><text class="xl" x="29.167%" y="232" text-anchor="middle">26-04</text><text class="xl odd" x="37.500%" y="232" text-anchor="middle">26-05</text><text class="xl" x="45.833%" y="232" text-anchor="middle">26-06</text><text class="xl odd" x="54.167%" y="232" text-anchor="middle">26-07</text><text class="xl" x="62.500%" y="232" text-anchor="middle">26-08</text><text class="xl odd" x="70.833%" y="232" text-anchor="middle">26-09</text><text class="xl" x="79.167%" y="232" text-anchor="middle">26-10</text><text class="xl odd" x="87.500%" y="232" text-anchor="middle">26-11</text><text class="xl" x="95.833%" y="232" text-anchor="middle">26-12</text></svg><div class="dbars-tip" hidden></div></div></div>
+  
+<script>
+(function () {
+  function setup(root) {
+    if (root.dataset.on) return; root.dataset.on = '1';
+    var tip = root.querySelector('.dbars-tip'), plot = root.querySelector('.dbars-plot');
+    var pt = root.classList.contains('fscatter');
+    function show(g) {
+      var t = g.getAttribute('aria-label'); if (!t || !tip) return;
+      tip.textContent = t; tip.hidden = false;
+      var r = g.querySelector('.hit').getBoundingClientRect(), p = plot.getBoundingClientRect();
+      var x = r.left - p.left + r.width / 2, w = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(p.width - w, x - w / 2)) + 'px';
+      if (pt) {  // 4분류: 점 바로 아래(넘치면 위)
+        var y = r.bottom - p.top + 2, hh = tip.offsetHeight;
+        if (y + hh > p.height) y = r.top - p.top - hh - 2;
+        tip.style.top = Math.max(0, y) + 'px';
+      }
+    }
+    function hide() { if (tip) tip.hidden = true; }
+    root.querySelectorAll('.slot').forEach(function (g) {
+      g.addEventListener('click', function (e) { e.stopPropagation(); show(g); });  // 휴대폰 누르기는 mouseenter 다음 click 이 와서, 끄고 켜기 대신 늘 보여 줘요(밖을 누르면 닫힘)
+      g.addEventListener('mouseenter', function () { show(g); });
+      g.addEventListener('mouseleave', hide);
+      g.addEventListener('focus', function () { show(g); });
+      g.addEventListener('blur', hide);
+    });
+    document.addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    if (pt) {  // 앞(판매 비중 큰 메뉴)에 놓인 이름과 겹치는 이름은 숨겨요. 칸 너비가 바뀌면 다시
+      var labs = Array.prototype.slice.call(root.querySelectorAll('text.pl'));
+      var tidy = function () {
+        var p = plot.getBoundingClientRect(), kept = [];
+        labs.forEach(function (t) {
+          t.style.display = '';
+          var b = t.getBoundingClientRect();
+          var out = b.left < p.left - 1 || b.right > p.right + 1;
+          var hit = kept.some(function (k) { return !(b.right + 2 < k.left || b.left - 2 > k.right || b.bottom < k.top || b.top > k.bottom); });
+          if (out || hit) t.style.display = 'none'; else kept.push(b);
+        });
+      };
+      tidy();
+      var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(tidy, 120); });
+    }
+  }
+  function all() { document.querySelectorAll('.dbars').forEach(setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
+</script>
+  <div class="xwrap"><p class="xhint">← Swipe for more</p><div class="scroll"><table class="small oneline">
+    <tr><th>Month</th><th class="num">Sales</th><th class="num">Ingredients</th><th class="num">Waste</th><th class="num">Packaging</th><th class="num">Labor</th>
+      <th class="num">Fees &amp; ads</th><th class="num">Card fees</th><th class="num">Fixed costs</th><th class="num">Other expenses</th><th class="num">Profit</th><th class="num">Margin</th><th class="num">Prime</th></tr>
+    
+    <tr><td>2026-12 (in progress)</td><td class="num">$50,300</td><td class="num">$12,373</td>
+      <td class="num">$523</td><td class="num">$1,786</td><td class="num">$19,325</td>
+      <td class="num">$4,253</td><td class="num">$1,261</td><td class="num">$8,065</td><td class="num">$0.00</td>
+      <td class="num good">$2,713</td>
+      <td class="num">5.4%</td><td class="num">64.1%</td></tr>
+    
+    <tr><td>2026-11</td><td class="num">$84,620</td><td class="num">$20,147</td>
+      <td class="num">$1,224</td><td class="num">$2,878</td><td class="num">$31,821</td>
+      <td class="num">$6,832</td><td class="num">$2,168</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$5,660</td>
+      <td class="num">6.7%</td><td class="num">62.9%</td></tr>
+    
+    <tr><td>2026-10</td><td class="num">$97,969</td><td class="num">$21,618</td>
+      <td class="num">$1,531</td><td class="num">$3,527</td><td class="num">$34,115</td>
+      <td class="num">$7,998</td><td class="num">$2,431</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$12,858</td>
+      <td class="num">13.1%</td><td class="num">58.5%</td></tr>
+    
+    <tr><td>2026-09</td><td class="num">$98,110</td><td class="num">$21,079</td>
+      <td class="num">$1,590</td><td class="num">$3,553</td><td class="num">$32,224</td>
+      <td class="num">$7,349</td><td class="num">$2,480</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$15,946</td>
+      <td class="num">16.3%</td><td class="num">56.0%</td></tr>
+    
+    <tr><td>2026-08</td><td class="num">$111,047</td><td class="num">$22,661</td>
+      <td class="num">$2,071</td><td class="num">$4,075</td><td class="num">$34,097</td>
+      <td class="num">$8,324</td><td class="num">$2,781</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$23,149</td>
+      <td class="num">20.8%</td><td class="num">53.0%</td></tr>
+    
+    <tr><td>2026-07</td><td class="num">$112,339</td><td class="num">$22,803</td>
+      <td class="num">$1,868</td><td class="num">$4,125</td><td class="num">$33,734</td>
+      <td class="num">$7,942</td><td class="num">$2,865</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$25,112</td>
+      <td class="num">22.4%</td><td class="num">52.0%</td></tr>
+    
+    <tr><td>2026-06</td><td class="num">$99,457</td><td class="num">$20,414</td>
+      <td class="num">$574</td><td class="num">$3,520</td><td class="num">$32,514</td>
+      <td class="num">$7,149</td><td class="num">$2,563</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$18,833</td>
+      <td class="num">18.9%</td><td class="num">53.8%</td></tr>
+    
+    <tr><td>2026-05</td><td class="num">$98,690</td><td class="num">$21,292</td>
+      <td class="num">$0.00</td><td class="num">$3,482</td><td class="num">$34,264</td>
+      <td class="num">$7,282</td><td class="num">$2,544</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$15,936</td>
+      <td class="num">16.1%</td><td class="num">56.3%</td></tr>
+    
+    <tr><td>2026-04</td><td class="num">$84,909</td><td class="num">$19,448</td>
+      <td class="num">$0.00</td><td class="num">$3,035</td><td class="num">$32,470</td>
+      <td class="num">$6,730</td><td class="num">$2,159</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$7,177</td>
+      <td class="num">8.5%</td><td class="num">61.1%</td></tr>
+    
+    <tr><td>2026-03</td><td class="num">$88,531</td><td class="num">$20,794</td>
+      <td class="num">$0.00</td><td class="num">$3,026</td><td class="num">$33,730</td>
+      <td class="num">$7,135</td><td class="num">$2,269</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$7,686</td>
+      <td class="num">8.7%</td><td class="num">61.6%</td></tr>
+    
+    <tr><td>2026-02</td><td class="num">$74,753</td><td class="num">$17,731</td>
+      <td class="num">$0.00</td><td class="num">$2,672</td><td class="num">$30,539</td>
+      <td class="num">$6,380</td><td class="num">$1,880</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$1,660</td>
+      <td class="num">2.2%</td><td class="num">64.6%</td></tr>
+    
+    <tr><td>2026-01</td><td class="num">$83,242</td><td class="num">$19,842</td>
+      <td class="num">$0.00</td><td class="num">$2,832</td><td class="num">$33,071</td>
+      <td class="num">$6,460</td><td class="num">$2,146</td><td class="num">$13,890</td><td class="num">$0.00</td>
+      <td class="num good">$5,001</td>
+      <td class="num">6.0%</td><td class="num">63.6%</td></tr>
+    
+  </table></div></div>
+  
+</div>
+
+<script>
+(function () {
+  function chk(w) {
+    var sc = w.querySelector('.scroll'); if (!sc) return;
+    var over = sc.scrollWidth > sc.clientWidth + 1;
+    w.classList.toggle('is-over', over);
+    w.classList.toggle('at-end', over && sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+  }
+  function all() {
+    document.querySelectorAll('.xwrap').forEach(function (w) {
+      chk(w);
+      if (!w.dataset.on) { w.dataset.on = '1'; var sc = w.querySelector('.scroll'); if (sc) sc.addEventListener('scroll', function () { chk(w); }, { passive: true }); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+  var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(all, 120); });
+})();
+</script>
+
+</main>
+<footer class="copy">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+
+
+
+<nav class="ctabbar" aria-label="Bottom menu">
+  <a href="/store-report/demo/cafe/en/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Overview</span></a>
+  <a href="/store-report/demo/cafe/en/pnl.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>P&amp;L</span></a>
+  <a href="/store-report/demo/cafe/en/menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4a7 7 0 0 1-14 0zM9 20h6M12 15v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></a>
+  <details class="ctab-more">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>More</span></summary>
+    <div class="ctab-sheet">
+      
+      <a href="/store-report/demo/cafe/en/waste.html">Production</a>
+      
+      <a href="/store-report/demo/cafe/en/inventory.html">Inventory</a>
+      
+      <a href="/store-report/demo/cafe/en/labor.html">Staffing</a>
+      
+      <a href="/store-report/demo/cafe/en/payroll.html">Payroll</a>
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html">Trends</a>
+      
+      <a href="#" data-demo-off="1">Reports</a>
+      
+      <a href="#" data-demo-off="1">Email report</a>
+      
+      <a href="#" data-demo-off="1">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+      <div class="ctab-lang">
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/pnl--last30.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span></div>
+    </div>
+  </details>
+</nav>
+<script>
+(function () {  // 더 보기: 밖을 누르거나 Esc 면 닫기
+  var d = document.querySelector('details.ctab-more'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  if (typeof window.toggleTheme !== 'function') window.toggleTheme = function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+})();
+</script>
+
+
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-bands.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-d1.css">
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

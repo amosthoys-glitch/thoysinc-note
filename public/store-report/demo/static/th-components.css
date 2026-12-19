@@ -1,0 +1,323 @@
+/* 원본: dev/thoys-design tokens/components.css (5ca4f1f, 디자인 시스템 v1 + 12번 배지 + 13~22번 음식점 채널 화면 + 바탕 대비 + 23번 값 붙은 세로 막대 + 11/30 안 2 .th-card 2px·그림자 없음) — 고칠 때는 디자인 팀 원본을 고치고 다시 복사해요 */
+/* ==========================================================================
+   Thoys 디자인 시스템 v1 — 구성 요소 (tokens.css 다음에 불러요)
+   클래스는 모두 th- 로 시작해요. 설명·HTML 예시: docs/design-system.md
+   ========================================================================== */
+
+.th-root {
+  font-family: var(--th-font-ko); color: var(--th-ink); background: var(--th-bg);
+  -webkit-font-smoothing: antialiased; letter-spacing: -0.01em;
+  word-break: keep-all; overflow-wrap: break-word;   /* 한국어는 띄어쓰기에서 줄바꿈 */
+}
+.th-root *, .th-root *::before, .th-root *::after { box-sizing: border-box; }
+.th-num { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; letter-spacing: var(--th-ls-num); }
+
+/* ---- 샘플 띠 · 샘플 칩 ---- */
+.th-sample-band {
+  background: var(--th-bad-bg); color: var(--th-bad); text-align: center;
+  font-size: var(--th-fs-caption); font-weight: var(--th-fw-bold); padding: 6px var(--th-page-x);
+}
+.th-chip {
+  display: inline-block; font-size: 11px; font-weight: var(--th-fw-bold); line-height: 1.4;
+  color: var(--th-accent-ink); background: var(--th-accent-soft); border-radius: 6px; padding: 2px 7px; vertical-align: 2px;
+}
+
+/* ---- 흰 카드 (PC·바탕 위 카드) — 테두리 1px + 옅은 그림자로 바탕과 구분 ---- */
+.th-card { background: var(--th-surface); border: var(--th-card-bw) solid var(--th-card-border); border-radius: var(--th-radius-lg);
+  box-shadow: none; padding: var(--th-space-6); }   /* 11/30 안 2: 2px 진한 테두리, 그림자 없음 */
+
+/* ---- 구역 ---- */
+.th-band { height: var(--th-band-h); background: var(--th-band); }
+.th-section { padding: var(--th-section-y) var(--th-page-x); }
+.th-section-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--th-space-4); }
+.th-section-head h2 { font-size: var(--th-fs-h2); font-weight: var(--th-fw-bold); margin: 0; }
+.th-section-head a { font-size: 14px; color: var(--th-muted); text-decoration: none; }
+
+/* ---- 큰 숫자 카드 ---- */
+.th-hero { padding: var(--th-space-5) var(--th-page-x); }
+.th-hero__label { font-size: var(--th-fs-body-sm); font-weight: var(--th-fw-medium); color: var(--th-ink-2); }
+.th-hero__value { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; letter-spacing: var(--th-ls-num);
+  font-size: var(--th-fs-hero); font-weight: var(--th-fw-heavy); line-height: var(--th-lh-tight); margin-top: var(--th-space-1);
+  white-space: nowrap; }
+.th-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--th-space-2); margin-top: var(--th-space-5); }
+.th-mini { background: var(--th-surface-sub); border-radius: var(--th-radius-md); padding: var(--th-space-3) 14px; }
+.th-mini__label { font-size: 12.5px; color: var(--th-muted); }
+.th-mini__value { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; font-size: var(--th-fs-num);
+  font-weight: var(--th-fw-bold); margin-top: 2px; white-space: nowrap; }
+
+/* ---- 증감 문구 ---- */
+.th-delta { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 4px 6px; margin-top: 10px;
+  font-size: var(--th-fs-body-sm); font-weight: var(--th-fw-semibold); }
+.th-delta.is-good { color: var(--th-good); }
+.th-delta.is-bad { color: var(--th-bad); }
+.th-delta.is-flat { color: var(--th-flat); }
+.th-delta__base { color: var(--th-muted); font-weight: var(--th-fw-medium); font-size: 14px; }
+
+/* ---- 챙길 점 ---- */
+.th-notice { margin: 0 var(--th-page-x) var(--th-space-5); background: var(--th-warn-bg); border-radius: var(--th-radius-lg); padding: var(--th-space-4); }
+.th-notice__title { display: flex; align-items: center; gap: 6px; margin: 0 0 var(--th-space-2);
+  font-size: 14px; font-weight: var(--th-fw-bold); color: var(--th-warn); }
+.th-notice ul { margin: 0; padding: 0; list-style: none; }
+.th-notice li { position: relative; padding-left: 14px; margin-top: 4px; font-size: var(--th-fs-body-sm); line-height: var(--th-lh-normal); color: var(--th-ink); }
+.th-notice li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--th-warn-mark); }
+.th-notice.is-info { background: var(--th-accent-soft); }
+.th-notice.is-info .th-notice__title { color: var(--th-accent-ink); }
+.th-notice.is-info li::before { background: var(--th-accent); }
+
+/* ---- 둘로 나눈 숫자 칸 (점심 / 저녁) ---- */
+.th-pair { display: flex; gap: var(--th-space-2); margin-bottom: 18px; }
+.th-pair > div { flex: 1; background: var(--th-surface-sub); border-radius: var(--th-radius-md); padding: 10px var(--th-space-3); }
+
+/* ---- 시간대 막대 그래프 (HTML 버전) ---- */
+.th-bars { display: flex; align-items: flex-end; gap: 2px; height: 140px; padding: 0 2px; border-bottom: 1px solid var(--th-line); }
+.th-bar { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; position: relative; }
+.th-bar > i { display: block; width: 18px; max-width: 100%; background: var(--th-chart-soft); border-radius: 6px 6px 0 0; }
+.th-bar.is-peak > i { background: var(--th-chart-1); }
+.th-bar__tag { position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-family: var(--th-font-num); font-size: 11.5px; font-weight: var(--th-fw-bold); color: var(--th-ink); }
+.th-bar[data-tip]:hover::after, .th-bar[data-tip]:focus-visible::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
+  background: var(--th-ink); color: var(--th-bg); font-size: 12px; padding: 5px 8px; border-radius: 8px; white-space: nowrap; z-index: 2; }
+.th-bars-axis { display: flex; gap: 2px; padding: 6px 2px 0; }
+.th-bars-axis span { flex: 1; text-align: center; font-family: var(--th-font-num); font-size: 11px; color: var(--th-chart-axis); }
+
+/* ---- 비율 막대 (카드 / 현금) ---- */
+.th-split { display: flex; gap: 2px; height: 14px; border-radius: 7px; overflow: hidden; margin: 4px 0 14px; }
+.th-split > div:nth-child(1) { background: var(--th-chart-1); }
+.th-split > div:nth-child(2) { background: var(--th-chart-cmp); }
+.th-legend { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; font-size: var(--th-fs-body-sm); }
+.th-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 8px; }
+
+/* ---- 순위 목록 ---- */
+.th-rank { display: flex; align-items: center; gap: 14px; padding: var(--th-space-3) 0; }
+.th-rank__no { width: 40px; height: 40px; flex: none; display: grid; place-items: center; border-radius: var(--th-radius-md);
+  background: var(--th-surface-sub); color: var(--th-ink-2); font-family: var(--th-font-num); font-weight: var(--th-fw-bold); font-size: var(--th-fs-body-sm); }
+.th-rank:first-child .th-rank__no { background: var(--th-accent-soft); color: var(--th-accent-ink); }
+.th-rank__who { flex: 1; min-width: 0; }
+.th-rank__who b { display: block; font-size: var(--th-fs-body); font-weight: var(--th-fw-semibold); }
+.th-rank__who span, .th-rank__amt span { font-size: var(--th-fs-caption); color: var(--th-muted); }
+.th-rank__amt { text-align: right; }
+.th-rank__amt b { display: block; font-family: var(--th-font-num); font-variant-numeric: tabular-nums; font-size: var(--th-fs-body); font-weight: var(--th-fw-bold); }
+
+/* ---- 등급 배지 ---- */
+.th-grade { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 4px; margin-right: 6px; vertical-align: 1px;
+  border-radius: 7px; font-family: var(--th-font-num); font-size: var(--th-fs-micro); font-weight: var(--th-fw-heavy); }
+.th-grade.is-a { background: var(--th-good-bg); color: var(--th-good); }
+.th-grade.is-b { background: var(--th-warn-bg); color: var(--th-warn); }
+.th-grade.is-c { background: var(--th-bad-bg); color: var(--th-bad); }
+
+/* ---- 표 ---- */
+.th-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+/* 머리줄은 흰 카드와 다른 바탕(--th-table-head) + 진한 회색 글자 — 11/28 "바탕과 표 색이 비슷해" */
+.th-table th { font-size: var(--th-fs-caption); font-weight: var(--th-fw-semibold); color: var(--th-ink-2); text-align: right;
+  background: var(--th-table-head); padding: 9px 8px; border-bottom: 1px solid var(--th-line); }
+.th-table th:first-child { border-radius: 8px 0 0 8px; } .th-table th:last-child { border-radius: 0 8px 8px 0; }
+.th-table td { padding: 12px 8px; text-align: right; border-bottom: 1px solid var(--th-line-soft);
+  font-family: var(--th-font-num); font-variant-numeric: tabular-nums; }
+.th-table th:first-child, .th-table td:first-child { text-align: left; font-family: var(--th-font-ko); }
+.th-table td:first-child { font-weight: var(--th-fw-semibold); }
+.th-table tr:last-child td { border-bottom: 0; }
+
+/* ---- 버튼 ---- */
+.th-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 0 20px;
+  border: 0; border-radius: var(--th-radius-md); font: inherit; font-size: 16px; font-weight: var(--th-fw-bold);
+  cursor: pointer; text-decoration: none; transition: background var(--th-dur) var(--th-ease); }
+.th-btn--primary { background: var(--th-accent); color: #fff; }
+.th-btn--primary:hover, .th-btn--primary:active { background: var(--th-accent-press); }
+.th-btn--secondary { background: var(--th-accent-soft); color: var(--th-accent-ink); }
+.th-btn--plain { background: var(--th-surface-sub); color: var(--th-ink-2); }
+.th-btn--block { display: flex; width: 100%; }
+.th-btn:focus-visible { outline: 3px solid var(--th-accent-soft); outline-offset: 2px; }
+.th-btn[disabled] { background: var(--th-line); color: var(--th-faint); cursor: default; }
+
+/* ---- 아래 탭 메뉴 ---- */
+.th-tabbar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 10; display: flex;
+  background: color-mix(in srgb, var(--th-surface) 94%, transparent); backdrop-filter: blur(12px);
+  border-top: 1px solid var(--th-line); padding: 8px 0 calc(8px + env(safe-area-inset-bottom)); }
+.th-tabbar a { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px;
+  font-size: 11px; color: var(--th-muted); text-decoration: none; }
+.th-tabbar a[aria-current="page"] { color: var(--th-ink); font-weight: var(--th-fw-bold); }
+.th-tabbar svg { width: 22px; height: 22px; }
+
+/* ==========================================================================
+   13~22. 음식점 채널 화면 (2026-11-28 확정 — 사용자 "추천(A+B 흐름)" + "hide 버튼")
+   시안: mockups/2026-11-28-restaurant-channels/ (final-*.png)
+   ========================================================================== */
+
+/* ---- 13. 구역 머리 보탬: 오른쪽 묶음(링크 + ⋯) · 한 줄 요약 문장 · 추정 칩 ---- */
+.th-section { position: relative; }            /* ⋯ 메뉴가 이 안에 떠요 */
+.th-section-head__r { display: flex; align-items: center; gap: 2px; }
+.th-lead { font-size: var(--th-fs-body-sm); color: var(--th-ink-2); line-height: var(--th-lh-normal); margin: -6px 0 var(--th-space-4); }
+.th-lead b { color: var(--th-ink); }
+.th-est { display: inline-block; font-size: 11px; font-weight: var(--th-fw-bold); line-height: 1.4; color: var(--th-ink-2);
+  background: var(--th-surface-sub); border: 1px solid var(--th-line); border-radius: 6px; padding: 1px 6px; vertical-align: 2px; margin-left: 4px; }
+
+/* ---- 14. 비중 바 (쌓은 가로 막대) + 묶음 표시 + 범례 목록 ---- */
+.th-stack { display: flex; gap: 2px; height: 16px; border-radius: 8px; overflow: hidden; }
+.th-stack > i { display: block; height: 100%; }
+.th-stack > i:first-child { border-radius: 4px 0 0 4px; }
+.th-stack > i:last-child { border-radius: 0 4px 4px 0; }
+.th-stack.is-tall { height: 28px; border-radius: 10px; }
+.th-stack__fee { background: repeating-linear-gradient(135deg, var(--th-muted) 0 2px, var(--th-field) 2px 5px) !important; } /* 수수료: 회색 빗금(나쁨 아님) */
+.th-stack__brace { display: flex; gap: 2px; margin-top: 6px; font-size: 12.5px; color: var(--th-muted); }
+.th-stack__brace > span { border-top: 2px solid var(--th-line); padding-top: 4px; text-align: center; white-space: nowrap; }
+.th-stack__brace > span.is-key { border-color: var(--th-ink-2); color: var(--th-ink); font-weight: var(--th-fw-bold); }
+.th-keys { margin: 14px 0 0; padding: 0; list-style: none; }
+.th-key { display: flex; align-items: center; gap: 10px; padding: 9px 0; font-size: var(--th-fs-body-sm); }
+.th-key + .th-key { border-top: 1px solid var(--th-line-soft); }
+.th-key__dot { display: inline-block; width: 10px; height: 10px; border-radius: 3px; flex: none; }
+.th-key__name { flex: 1; min-width: 0; }
+.th-key__name small { display: block; font-size: 12.5px; color: var(--th-muted); }
+.th-key__amt { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; font-weight: var(--th-fw-bold); text-align: right; }
+.th-key__pct { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; color: var(--th-muted); width: 40px; text-align: right; font-size: 14px; }
+
+/* ---- 15. 돈의 흐름 (Clover 순매출 → 수수료 → 가게 순수 매출) ---- */
+.th-flow { margin-top: 18px; }
+.th-flow__row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0; padding: 7px 0; font-size: var(--th-fs-body-sm); }
+.th-flow__row > span { color: var(--th-ink-2); }
+.th-flow__row > b { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; font-weight: var(--th-fw-semibold); white-space: nowrap; }
+.th-flow__row.is-minus > b { color: var(--th-ink-2); }
+.th-flow__row.is-total { border-top: 1px solid var(--th-line); margin-top: 4px; padding-top: 11px; }
+.th-flow__row.is-total > span { color: var(--th-ink); font-weight: var(--th-fw-bold); }
+.th-flow__row.is-total > b { font-weight: var(--th-fw-heavy); font-size: var(--th-fs-num); }
+/* 잠근 값 (원가·인건비 입력 전 영업이익 등) — 숫자 대신 자물쇠 + 말. 틀린 숫자를 흐리게라도 그리지 않아요 */
+.th-flow__lock { display: inline-flex; align-items: center; gap: 5px; font-size: 14px; font-weight: var(--th-fw-semibold); color: var(--th-muted); white-space: nowrap; }
+.th-flow__lock svg { flex: none; }
+
+/* ---- 16. 가로 순위 막대 (배달 인기 메뉴) ---- */
+.th-hbars { margin: 0; padding: 0; list-style: none; }
+.th-hbar { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 4px 10px; padding: 9px 0; }
+.th-hbar__no { font-family: var(--th-font-num); font-weight: var(--th-fw-bold); font-size: 14px; color: var(--th-muted); text-align: center; }
+.th-hbar:first-child .th-hbar__no { color: var(--th-accent-ink); }
+.th-hbar__name { font-size: var(--th-fs-body-sm); font-weight: var(--th-fw-semibold); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.th-hbar__val { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; font-size: 14px; font-weight: var(--th-fw-bold); text-align: right; }
+.th-hbar__track { grid-column: 2 / 4; display: flex; gap: 2px; height: 8px; }
+.th-hbar__track > i { display: block; height: 100%; border-radius: 4px; }
+
+/* ---- 17. 알약 고르기 (메뉴 화면 채널 고르기) ---- */
+.th-seg { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 2px 0; }
+.th-seg button { flex: none; border: 0; font: inherit; font-size: 14px; font-weight: var(--th-fw-semibold); color: var(--th-ink-2);
+  background: var(--th-surface-sub); border-radius: var(--th-radius-pill); padding: 8px 12px; min-height: 36px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+.th-seg button[aria-pressed="true"] { background: var(--th-ink); color: var(--th-bg); }
+.th-seg button i { width: 8px; height: 8px; border-radius: 3px; display: inline-block; }
+
+/* ---- 18. 할 일 목록 (남는 돈 — 입력 전에는 숫자 대신 이걸 보여요) ---- */
+.th-setup { background: var(--th-surface-sub); border-radius: var(--th-radius-lg); padding: 18px; }
+.th-setup__title { margin: 0; font-size: var(--th-fs-num); font-weight: var(--th-fw-bold); }
+.th-setup__sub { margin: 4px 0 0; font-size: 14px; color: var(--th-ink-2); line-height: var(--th-lh-normal); }
+.th-setup__bar { height: 6px; background: var(--th-line); border-radius: 3px; margin: 14px 0 6px; overflow: hidden; }
+.th-setup__bar > i { display: block; height: 100%; background: var(--th-accent); border-radius: 3px; }
+.th-setup__count { margin: 0; font-size: 12.5px; color: var(--th-muted); }
+.th-setup ul { margin: 10px 0 14px; padding: 0; list-style: none; }
+.th-setup li { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: var(--th-fs-body-sm); }
+.th-setup li small { margin-left: auto; font-size: var(--th-fs-caption); color: var(--th-muted); font-family: var(--th-font-num); }
+.th-setup li.is-done span { color: var(--th-muted); text-decoration: line-through; text-decoration-color: var(--th-line-strong); }
+.th-check { width: 22px; height: 22px; border-radius: 50%; flex: none; display: grid; place-items: center; border: 2px solid var(--th-field); }
+.th-check.is-done { background: var(--th-good); border-color: var(--th-good); color: #fff; }
+
+/* ---- 19. 접기·펼치기 ("더 보기" 패널 — 접혀도 한 줄 요약) ---- */
+.th-folds-head { padding: var(--th-section-y) var(--th-page-x) 4px; }
+.th-folds-head h2 { margin: 0; font-size: var(--th-fs-h2); font-weight: var(--th-fw-bold); letter-spacing: -0.02em; }
+.th-folds-head p { margin: 4px 0 0; font-size: 13.5px; color: var(--th-muted); line-height: var(--th-lh-normal); }
+.th-folds { padding: 6px var(--th-page-x) 0; }
+.th-fold { border-bottom: 1px solid var(--th-line-soft); }
+.th-fold__bar { display: flex; align-items: center; gap: 2px; }   /* 펼치기 버튼 + ⋯(숨기기) 버튼 — 버튼 안에 버튼을 넣지 않아요 */
+.th-fold__head { width: 100%; display: flex; align-items: center; gap: 12px; padding: 16px 0; min-height: 64px;
+  background: none; border: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.th-fold__head:focus-visible { outline: 3px solid var(--th-accent-soft); outline-offset: 2px; border-radius: 8px; }
+.th-fold__t { flex: 1; min-width: 0; }
+.th-fold__t b { display: block; font-size: var(--th-fs-body); font-weight: var(--th-fw-bold); }
+.th-fold__t small { display: block; font-size: 14px; color: var(--th-ink-2); margin-top: 3px; line-height: 1.45; }
+.th-fold__t small strong { color: var(--th-ink); font-weight: var(--th-fw-bold); font-family: var(--th-font-num); }
+.th-fold__act { flex: none; font-size: 13.5px; font-weight: var(--th-fw-semibold); color: var(--th-accent-ink); background: var(--th-accent-soft);
+  border-radius: var(--th-radius-pill); padding: 6px 11px; white-space: nowrap; }
+.th-fold.is-open .th-fold__act { color: var(--th-ink-2); background: var(--th-surface-sub); }
+.th-fold__mem { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--th-good); font-weight: var(--th-fw-semibold); margin-top: 4px; }
+.th-fold__body { padding: 2px 0 20px; }
+.th-folds.is-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 32px; align-items: start; grid-auto-flow: dense; padding: 6px 0 0; }
+.th-folds.is-grid .th-fold.is-open { grid-column: 1 / -1; }  /* PC: 접힌 건 3칸 나란히, 펼친 건 한 줄 전체 */
+
+/* 펼친 비중 표: 좁은 칸 + 큰 값 칸만 옅은 파랑 */
+.th-table.is-tight th, .th-table.is-tight td { padding-left: 2px; padding-right: 2px; text-align: center; font-size: 13px; }
+.th-table.is-tight th:first-child, .th-table.is-tight td:first-child { text-align: left; white-space: nowrap; }
+.th-table.is-tight td span { display: inline-block; min-width: 32px; padding: 3px 0; border-radius: 6px; }
+
+/* ---- 20. 카드 메뉴 (⋯ → 이 카드 숨기기 · 맨 위로 올리기) ---- */
+.th-kebab { width: 32px; height: 32px; border: 0; background: none; border-radius: 10px; color: var(--th-muted);
+  display: grid; place-items: center; cursor: pointer; flex: none; margin-left: 2px; }
+.th-kebab:hover, .th-kebab[aria-expanded="true"] { background: var(--th-surface-sub); color: var(--th-ink); }
+.th-menu { position: absolute; right: 16px; top: 62px; z-index: 15; min-width: 200px; padding: 6px;
+  background: var(--th-surface); border-radius: var(--th-radius-md); box-shadow: var(--th-shadow-pop); }
+.th-menu button { display: flex; align-items: center; gap: 10px; width: 100%; border: 0; background: none; font: inherit; font-size: var(--th-fs-body-sm);
+  color: var(--th-ink); padding: 11px 12px; border-radius: 10px; text-align: left; cursor: pointer; }
+.th-menu button:hover, .th-menu button:focus-visible, .th-menu button.is-hover { background: var(--th-surface-sub); outline: none; }
+.th-menu svg { color: var(--th-muted); flex: none; }
+.th-menu small { display: block; font-size: 12px; color: var(--th-muted); padding: 2px 12px 6px; }
+
+/* ---- 21. 숨긴 카드 n개 보기 ---- */
+.th-hidden { margin: 18px var(--th-page-x) 0; background: var(--th-table-head); border-radius: var(--th-radius-md); }
+.th-hidden__toggle { width: 100%; display: flex; align-items: center; justify-content: space-between; border: 0; background: none;
+  font: inherit; font-size: var(--th-fs-body-sm); font-weight: var(--th-fw-semibold); color: var(--th-ink-2); padding: 14px 16px; cursor: pointer; }
+.th-hidden ul { margin: 0; padding: 0 16px 8px; list-style: none; }
+.th-hidden li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-top: 1px solid var(--th-line); font-size: var(--th-fs-body-sm); }
+.th-hidden li small { display: block; font-size: 12.5px; color: var(--th-muted); }
+.th-hidden li .th-btn { min-height: 36px; font-size: 14px; padding: 0 12px; }
+
+/* ---- 22. 입력 칸 (설정 — 배달앱 수수료율) ---- */
+.th-rate { display: flex; align-items: center; gap: 12px; padding: 14px 0; }
+.th-rate + .th-rate { border-top: 1px solid var(--th-line-soft); }
+.th-rate__name { flex: 1; font-size: var(--th-fs-body); font-weight: var(--th-fw-semibold); }
+.th-rate__name small { display: block; font-size: var(--th-fs-caption); color: var(--th-muted); font-weight: var(--th-fw-regular); margin-top: 2px; }
+.th-input { display: inline-flex; align-items: center; width: 104px; height: 48px; padding: 0 12px;
+  border: 1.5px solid var(--th-field); border-radius: 12px; background: var(--th-surface); }
+.th-input input, .th-input > span { flex: 1; min-width: 0; border: 0; background: none; text-align: right; padding: 0 4px 0 0;
+  font-family: var(--th-font-num); font-size: var(--th-fs-num); font-weight: var(--th-fw-bold); color: var(--th-ink); }
+.th-input input::placeholder, .th-input > span.is-empty { color: var(--th-muted); font-weight: var(--th-fw-medium); font-family: var(--th-font-ko); font-size: 15px; }
+.th-input em { font-style: normal; color: var(--th-muted); font-size: var(--th-fs-body-sm); }
+.th-input:focus-within, .th-input.is-focus { border-color: var(--th-accent); box-shadow: 0 0 0 3px var(--th-accent-soft); }
+
+
+/* ---- 23. 값 붙은 세로 막대 (제일 바쁜 시간 · 요일) — 2026-11-28 ----
+   막대마다 위에 % 값, 밑에 모든 시간·요일 이름. 값이 눈금 대신이라 눈금선은 두지 않고 바닥선만 둬요.
+   보통 막대 --th-chart-bar(3.1:1), 제일 높은 막대 --th-chart-peak(7.7:1) + 굵은 값·이름.
+   .is-zero = 문 열었는데 0, .is-off = 쉬는 날("쉼"), .is-none = 아직 안 온 날("—").
+   막대가 14개 이상이면 .is-dense: 값에서 % 빼고(소제목에 "%"), 시간 이름도 숫자만 — 그래도 모든 막대에 값이 있어요.
+   11칸 이상에서 소수 값(최고와 반올림이 같은 칸)이 생겨도 .is-dense 표기로 바꿔요 — % 있는 값과 없는 값을 섞지 않아요. */
+.th-subhead { display: flex; align-items: baseline; justify-content: space-between; margin: var(--th-space-5) 0 var(--th-space-2); }
+.th-subhead h3 { font-size: 14px; font-weight: var(--th-fw-bold); color: var(--th-ink); margin: 0; }
+.th-subhead span { font-size: 12px; color: var(--th-muted); }
+.th-subhead + .th-vbars { margin-top: 0; }
+.th-vbars { --h: 112px; display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.th-vbars.is-days { --h: 72px; gap: 6px; }
+.th-vbar { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: stretch; position: relative; outline: none; }
+.th-vbar__col { height: var(--h); display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+  border-bottom: 1px solid var(--th-chart-axis); }
+.th-vbar__v { font-family: var(--th-font-num); font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: var(--th-fw-semibold);
+  color: var(--th-ink-2); line-height: 1; margin-bottom: 4px; white-space: nowrap; letter-spacing: -0.03em; }
+.th-vbar__col > i { display: block; width: 72%; max-width: 26px; min-height: 2px; background: var(--th-chart-bar); border-radius: 4px 4px 0 0; }
+.th-vbars.is-days .th-vbar__col > i { max-width: 30px; }
+.th-vbar__k { margin-top: 6px; text-align: center; font-family: var(--th-font-num); font-size: 11.5px; color: var(--th-ink-2); white-space: nowrap; line-height: 1.2; }
+.th-vbars.is-days .th-vbar__k { font-family: var(--th-font-ko); font-size: 13px; }
+.th-vbar.is-peak .th-vbar__col > i { background: var(--th-chart-peak); }
+.th-vbar.is-peak .th-vbar__v { color: var(--th-ink); font-weight: var(--th-fw-bold); font-size: 12px; }
+.th-vbar.is-peak .th-vbar__k { color: var(--th-ink); font-weight: var(--th-fw-bold); }
+.th-vbar.is-zero .th-vbar__col > i { background: var(--th-chart-axis); height: 2px; border-radius: 1px; }
+.th-vbar.is-off .th-vbar__col > i, .th-vbar.is-none .th-vbar__col > i { display: none; }
+.th-vbar.is-off .th-vbar__col { border-bottom-style: dashed; }
+.th-vbar.is-off .th-vbar__v, .th-vbar.is-none .th-vbar__v { font-family: var(--th-font-ko); color: var(--th-muted); font-weight: var(--th-fw-semibold); }
+.th-vbar.is-off .th-vbar__k, .th-vbar.is-none .th-vbar__k { color: var(--th-muted); }
+.th-vbars.is-dense .th-vbar__v { font-size: 10.5px; letter-spacing: -0.04em; }
+.th-vbars.is-dense .th-vbar.is-peak .th-vbar__v { font-size: 11.5px; }
+.th-vbars.is-dense .th-vbar__k { font-size: 10.5px; letter-spacing: -0.03em; }
+.th-vbar[data-tip]:hover::after, .th-vbar[data-tip]:focus-visible::after, .th-vbar[data-tip].is-tip::after {
+  content: attr(data-tip); position: absolute; bottom: calc(100% - 4px); left: 50%; transform: translateX(-50%);
+  background: var(--th-ink); color: var(--th-bg); font-family: var(--th-font-ko); font-size: 12px; font-weight: 500;
+  padding: 5px 8px; border-radius: 8px; white-space: nowrap; z-index: 3; pointer-events: none; }
+.th-vbar:first-child[data-tip]::after { left: 0; transform: none; }
+.th-vbar:last-child[data-tip]::after { left: auto; right: 0; transform: none; }
+.th-vbars-note { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: var(--th-space-2); font-size: 12px; color: var(--th-muted); }
+
+/* ---- 가게 첫 글자 배지 (매장 리포트: 가게 로고가 없을 때 머리 아이콘) ---- */
+.th-store-badge { --badge: #4E5968; --size: 28px; display: inline-grid; place-items: center; flex: none;
+  width: var(--size); height: var(--size); border-radius: calc(var(--size) * .22); background: var(--badge);
+  color: #fff; font-family: var(--th-font-ko); font-weight: 700; font-size: calc(var(--size) * .5); line-height: 1; }

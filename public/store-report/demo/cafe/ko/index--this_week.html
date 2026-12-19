@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="ko" data-kind="cafe">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개요 · Haneul Bakery &amp; Cafe (샘플)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "this_week", "urls": {"this_week": "/store-report/demo/cafe/ko/index--this_week.html", "last7": "/store-report/demo/cafe/ko/index.html", "last30": "/store-report/demo/cafe/ko/index--last30.html", "this_month": "/store-report/demo/cafe/ko/index--this_month.html", "last_month": "/store-report/demo/cafe/ko/index--last_month.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="overview">
+<div class="demo-bar" role="note"><b>체험판</b><span>가짜 가게 숫자로 만든 실제 화면이에요. 마음껏 눌러 보세요.</span><a href="/store-report/?lang=ko#demo">내 가게로 무료 시연 신청</a><a class="demo-other" href="/store-report/demo/ko/">체험판 처음으로</a></div>
+<div class="demo-toast" hidden>체험판에서는 이 기능을 쓸 수 없어요. 무료 시연을 신청하면 내 가게 숫자로 볼 수 있어요.</div>
+<div class="sample-band" role="note">샘플 데이터 — 실제 매출 아님</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/cafe/ko/index.html"><img src="/store-report/demo/static/icon-192.png" alt=""><span class="nm">Haneul Bakery &amp; Cafe (샘플)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/cafe/ko/index.html" class="on">개요</a>
+    
+    <a href="/store-report/demo/cafe/ko/pnl.html" class="">손익·채널</a>
+    
+    <a href="/store-report/demo/cafe/ko/menu.html" class="">메뉴·옵션</a>
+    
+    <a href="/store-report/demo/cafe/ko/waste.html" class="">생산·폐기</a>
+    
+    <a href="/store-report/demo/cafe/ko/inventory.html" class="">재고·매입</a>
+    
+    <a href="/store-report/demo/cafe/ko/labor.html" class="">인력</a>
+    
+    <a href="/store-report/demo/cafe/ko/payroll.html" class="">급여</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">더 보기 ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/cafe/ko/seasonal.html" class="">시즌·스페셜</a>
+      
+      <a href="#" data-demo-off="1" class="">날씨·단골</a>
+      
+      <a href="/store-report/demo/cafe/ko/trends.html" class="">추세</a>
+      
+      <a href="#" data-demo-off="1" class="">맞춤 리포트</a>
+      
+      <a href="#" data-demo-off="1" class="">자동 리포트</a>
+      
+      <a href="#" data-demo-off="1" class="">설정</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 휴대폰 화면</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 인쇄</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 어두운 화면</span><span class="to-light">☀️ 밝은 화면</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="인쇄 · PDF로 저장">🖨 인쇄</button>
+  
+<span class="langsw3" title="Language"><b class="langsw">한국어</b><a class="langsw" href="/store-report/demo/cafe/en/index--this_week.html" lang="en">EN</a><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Haneul Bakery &amp; Cafe (샘플)</strong>
+  
+  <span>개요</span><span class="printed">인쇄 2026-12-19 04:33</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>개요</h1><div class="muted small">2026-12-14 ~ 2026-12-19 (월~토) · 위 카드: 지난주 같은 기간·최근 4주 평균·작년 같은 요일과 비교<span> (어제까지 비교)</span>
+      · 메뉴 표 비교: 작년 같은 기간</div></div>
+  
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="today" >오늘</option><option value="yesterday" >어제</option><option value="last7" >최근 7일</option><option value="this_week" selected>이번 주</option><option value="last_week" >지난주</option><option value="last30" >최근 30일</option><option value="this_month" >이번 달</option><option value="last_month" >지난달</option><option value="last90" >최근 90일</option><option value="ytd" >올해</option><option value="custom" >직접 선택</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-12-14"> ~ <input type="date" name="end" value="2026-12-19">
+  </span>
+  
+  <select name="c" onchange="this.form.submit()">
+    <option value="none" >비교: 비교 안 함</option><option value="prev" >비교: 직전 기간</option><option value="wow" >비교: 지난주 같은 기간</option><option value="yoy" selected>비교: 작년 같은 기간</option><option value="avg4" >비교: 최근 4주 평균</option>
+  </select>
+  
+  <button type="submit">보기</button>
+</form>
+
+</div>
+
+
+
+
+<style>
+.demo-calc{background:#fff;color:#191F28;border-radius:18px;padding:20px;margin:0 0 16px;border:3px solid #FFD66B;
+ font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.demo-calc h2{margin:0 0 4px;font-size:20px;color:#191F28}.demo-calc .dc-sub{margin:0 0 14px;color:#4E5968;font-size:14px}
+.dc-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.dc-row,.dc-in{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #E5E8EB;font-size:15px;color:#333D4B}
+.dc-row b{font-variant-numeric:tabular-nums;color:#191F28}
+.dc-in{border-bottom:0;font-weight:700;color:#191F28}
+.dc-box{display:inline-flex;align-items:center;gap:4px;border:2px solid #1F5BD6;border-radius:10px;padding:4px 8px;background:#F2F6FF;font-weight:700}
+.dc-box input{width:7.5em;border:0;background:transparent;font:inherit;font-size:17px;text-align:right;color:#191F28;outline:none}
+.dc-out{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:4px;background:#E8F6EE;border-radius:14px;padding:18px}
+.dc-left-l{font-weight:700;color:#0B6B3A}.dc-left{font-size:clamp(32px,5vw,44px);line-height:1.1;color:#0B6B3A;font-variant-numeric:tabular-nums}
+.dc-margin{color:#0B6B3A;font-weight:600}
+.demo-calc.is-loss .dc-out{background:#FDECEC}.demo-calc.is-loss .dc-out *{color:#B42318}
+.dc-leak{margin:14px 0 0;font-size:14px;color:#333D4B}.dc-leak b{color:#191F28}
+.dc-tag{display:inline-block;background:#FFF1CC;color:#5C4400;border-radius:6px;padding:1px 8px;font-weight:700;margin-right:4px}
+.dc-note{margin:8px 0 0;font-size:12.5px;color:#4E5968}
+@media (max-width:640px){.dc-grid{grid-template-columns:1fr}.demo-calc{padding:16px}}
+</style><section class="demo-calc" aria-label="고정비를 넣으면 이번 달 남는 돈">
+<h2>고정비를 넣으면 이번 달 남는 돈</h2><p class="dc-sub">2026년 11월 한 달 기록으로 계산해요. 아래 칸의 고정비를 바꿔 보세요.</p>
+<div class="dc-grid"><div class="dc-rows"><div class="dc-row"><span>매출</span><b>$84,620</b></div><div class="dc-row"><span>재료비·포장·폐기</span><b>−$24,249</b></div><div class="dc-row"><span>인건비</span><b>−$31,821</b></div><div class="dc-row"><span>배달앱 수수료·광고</span><b>−$6,832</b></div><div class="dc-row"><span>카드 수수료</span><b>−$2,168</b></div>
+<label class="dc-in"><span>임대료 (한 달)</span><span class="dc-box">$<input type="number" inputmode="numeric" min="0" step="100" value="9000" data-demo-calc></span></label>
+<label class="dc-in"><span>공과금·보험·기타 고정비 (한 달)</span><span class="dc-box">$<input type="number" inputmode="numeric" min="0" step="100" value="4890" data-demo-calc></span></label>
+</div><div class="dc-out"><span class="dc-left-l"></span><b class="dc-left"></b><span class="dc-margin"></span></div></div>
+<p class="dc-leak"><span class="dc-tag">새는 돈</span> 배달앱 수수료 <b>$6,082</b> · 카드 수수료 <b>$2,168</b> · 환불 <b>$183</b> · 폐기 <b>$1,224</b></p>
+<p class="dc-note">Clover 기록(매출·결제·근무)에 원가·시급·고정비를 더해 계산해요.</p>
+<script>(function(){var D={"rev": 8461986, "var": 6506969, "margin": "매출의 {x}%", "left": "남는 돈", "loss": "모자라는 돈"};var root=document.currentScript.parentNode;
+function f(v){return '$'+Math.round(Math.abs(v)/100).toLocaleString('en-US')}
+function run(){var fx=0;root.querySelectorAll('[data-demo-calc]').forEach(function(i){var v=parseFloat(i.value);if(v>0)fx+=v*100});
+var left=D.rev-D.var-fx;root.querySelector('.dc-left').textContent=(left<0?'−':'')+f(left);
+root.querySelector('.dc-left-l').textContent=left<0?D.loss:D.left;root.classList.toggle('is-loss',left<0);
+root.querySelector('.dc-margin').textContent=D.rev?D.margin.replace('{x}',(left/D.rev*100).toFixed(1)):''}
+root.addEventListener('input',run);run();})();</script>
+</section>
+<ul class="cb-legend" aria-label="칸 색 안내">
+  <li data-k="sales"><i aria-hidden="true"></i><b>매출</b><span class="cb-what">순매출·총판매액·바쁜 시간·그래프·메뉴</span></li>
+  <li data-k="money"><i aria-hidden="true"></i><b>받은 돈</b><span class="cb-what">받은 금액·팁</span></li>
+  <li data-k="guest"><i aria-hidden="true"></i><b>손님</b><span class="cb-what">주문 수·주문 1건 평균·다시 온 손님</span></li>
+  <li data-k="cost"><i aria-hidden="true"></i><b>비용</b><span class="cb-what">인건비·재료비·폐기·이익</span></li>
+  <li data-k="note"><i aria-hidden="true"></i><b>챙겨 볼 것</b><span class="cb-what">알림·생산 권장량</span></li>
+</ul>
+
+<div class="d1-top">
+  <div class="d1-main">
+
+
+
+<link rel="stylesheet" href="/store-report/demo/static/th-tokens.css">
+<link rel="stylesheet" href="/store-report/demo/static/th-components.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe.css">
+<style>.sr-hero .th-hero__label { margin: 0; } .sr-hero .th-hero__value { margin: 4px 0 0; } .sr-hero p.th-delta__base { margin: 6px 0 0; } .sr-hero .th-delta { margin-top: 8px; }</style>
+<section class="panel th-hero sr-hero" id="hero" data-k="sales">
+  <p class="th-hero__label" title="Clover Net sales 와 같음: 할인·환불 차감, 세금·팁·카드 추가 요금 제외">순매출 <span class="qm" aria-hidden="true">ⓘ</span></p>
+  <p class="th-hero__value">$8,696.70</p>
+  
+  <div class="th-delta is-bad">▼
+    $477.75 줄었어요 <span class="th-delta__base">지난주보다 5.2%</span><span class="th-delta__base" title="오늘은 아직 안 끝나서, 이번 기간과 비교 기간 모두 같은 요일의 어제까지만 견줘요"> (어제까지 비교)</span></div>
+  
+  <p class="th-delta__base">최근 4주 평균보다 0.4% 줄었어요</p><p class="th-delta__base">작년 같은 요일보다 2.6% 늘었어요</p>
+  
+  <div class="legend mk-legend">
+    <span><i class="lg-bar" aria-hidden="true"></i>이번 기간</span>
+    <span><svg class="mk-ico" width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><line class="mk-halo" x1="4" x2="30" y1="8" y2="8"/><line class="mk mk-prev" x1="4" x2="30" y1="8" y2="8"/></svg>지난주</span><span class="lg-pc"><svg class="mk-ico" width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><line class="mk-halo" x1="4" x2="30" y1="8" y2="8"/><line class="mk mk-avg" x1="4" x2="30" y1="8" y2="8"/></svg>4주 평균</span><span class="lg-pc"><svg class="mk-ico" width="34" height="16" viewBox="0 0 34 16" aria-hidden="true"><line class="mk-halo" x1="4" x2="30" y1="8" y2="8"/><line class="mk mk-ly" x1="4" x2="30" y1="8" y2="8"/></svg>작년</span>
+  </div>
+  <div class="hchart"><div class="dbars" style="--dh:280px"><div class="dbars-y" aria-hidden="true"><span style="top:250.0px">$0</span><span style="top:175.3px">$1k</span><span style="top:100.7px">$2k</span><span style="top:26.0px">$3k</span></div><div class="dbars-plot"><svg class="dbars-svg" width="100%" height="280" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="0" x2="100%" y1="175.3" y2="175.3"/><line class="grid" x1="0" x2="100%" y1="100.7" y2="100.7"/><line class="grid" x1="0" x2="100%" y1="26.0" y2="26.0"/><line class="zero" x1="0" x2="100%" y1="250.0" y2="250.0"/><g class="slot" tabindex="0" role="button" aria-label="12/14(월) 이번 $1,633.35 · 지난주 $1,429.65 · 4주 평균 $1,518.85 · 작년 $1,218.15"><rect class="hit" x="0.000%" y="0" width="16.667%" height="280"/><rect class="dbar" x="4.167%" y="128.0" width="8.333%" height="122.0" rx="4"/><rect class="dbar" x="4.167%" y="132.0" width="8.333%" height="118.0"/></g><g class="slot" tabindex="0" role="button" aria-label="12/15(화) 이번 $1,479.85 · 지난주 $1,747.55 · 4주 평균 $1,634.46 · 작년 $1,298.80"><rect class="hit" x="16.667%" y="0" width="16.667%" height="280"/><rect class="dbar" x="20.833%" y="139.5" width="8.333%" height="110.5" rx="4"/><rect class="dbar" x="20.833%" y="143.5" width="8.333%" height="106.5"/></g><g class="slot" tabindex="0" role="button" aria-label="12/16(수) 이번 $1,597.60 · 지난주 $1,435.30 · 4주 평균 $1,756.42 · 작년 $1,842.65"><rect class="hit" x="33.333%" y="0" width="16.667%" height="280"/><rect class="dbar" x="37.500%" y="130.7" width="8.333%" height="119.3" rx="4"/><rect class="dbar" x="37.500%" y="134.7" width="8.333%" height="115.3"/></g><g class="slot" tabindex="0" role="button" aria-label="12/17(목) 이번 $1,951.60 · 지난주 $2,101.40 · 4주 평균 $1,454.46 · 작년 $1,529.80"><rect class="hit" x="50.000%" y="0" width="16.667%" height="280"/><rect class="dbar" x="54.167%" y="104.3" width="8.333%" height="145.7" rx="4"/><rect class="dbar" x="54.167%" y="108.3" width="8.333%" height="141.7"/></g><g class="slot" tabindex="0" role="button" aria-label="12/18(금) 이번 $2,034.30 · 지난주 $2,460.55 · 4주 평균 $2,369.34 · 작년 $2,587.00"><rect class="hit" x="66.667%" y="0" width="16.667%" height="280"/><rect class="dbar is-max" x="70.833%" y="98.1" width="8.333%" height="151.9" rx="4"/><rect class="dbar is-max" x="70.833%" y="102.1" width="8.333%" height="147.9"/></g><g class="slot" tabindex="0" role="button" aria-label="12/19(토) 이번 $0.00"><rect class="hit" x="83.333%" y="0" width="16.667%" height="280"/></g><rect class="dv-bg" x="8.333%" y="110.5" width="42" height="14" rx="2" transform="translate(-21.0 0)"/><rect class="dv-bg" x="25.000%" y="122.0" width="42" height="14" rx="2" transform="translate(-21.0 0)"/><rect class="dv-bg" x="41.667%" y="113.2" width="42" height="14" rx="2" transform="translate(-21.0 0)"/><rect class="dv-bg" x="58.333%" y="73.1" width="27" height="14" rx="2" transform="translate(-13.5 0)"/><rect class="dv-bg" x="75.000%" y="80.6" width="27" height="14" rx="2" transform="translate(-13.5 0)"/><g class="mkg is-first"><line class="mk-halo" x1="3.167%" x2="13.500%" y1="143.3" y2="143.3"/><line class="mk mk-prev" x1="3.167%" x2="13.500%" y1="143.3" y2="143.3"/><line class="mk-halo" x1="19.833%" x2="30.167%" y1="119.5" y2="119.5"/><line class="mk mk-prev" x1="19.833%" x2="30.167%" y1="119.5" y2="119.5"/><line class="mk-halo" x1="36.500%" x2="46.833%" y1="142.8" y2="142.8"/><line class="mk mk-prev" x1="36.500%" x2="46.833%" y1="142.8" y2="142.8"/><line class="mk-halo" x1="53.167%" x2="63.500%" y1="93.1" y2="93.1"/><line class="mk mk-prev" x1="53.167%" x2="63.500%" y1="93.1" y2="93.1"/><line class="mk-halo" x1="69.833%" x2="80.167%" y1="66.3" y2="66.3"/><line class="mk mk-prev" x1="69.833%" x2="80.167%" y1="66.3" y2="66.3"/></g><g class="mkg"><line class="mk-halo" x1="3.167%" x2="13.500%" y1="136.6" y2="136.6"/><line class="mk mk-avg" x1="3.167%" x2="13.500%" y1="136.6" y2="136.6"/><line class="mk-halo" x1="19.833%" x2="30.167%" y1="128.0" y2="128.0"/><line class="mk mk-avg" x1="19.833%" x2="30.167%" y1="128.0" y2="128.0"/><line class="mk-halo" x1="36.500%" x2="46.833%" y1="118.9" y2="118.9"/><line class="mk mk-avg" x1="36.500%" x2="46.833%" y1="118.9" y2="118.9"/><line class="mk-halo" x1="53.167%" x2="63.500%" y1="141.4" y2="141.4"/><line class="mk mk-avg" x1="53.167%" x2="63.500%" y1="141.4" y2="141.4"/><line class="mk-halo" x1="69.833%" x2="80.167%" y1="73.1" y2="73.1"/><line class="mk mk-avg" x1="69.833%" x2="80.167%" y1="73.1" y2="73.1"/></g><g class="mkg"><line class="mk-halo" x1="3.167%" x2="13.500%" y1="159.0" y2="159.0"/><line class="mk mk-ly" x1="3.167%" x2="13.500%" y1="159.0" y2="159.0"/><line class="mk-halo" x1="19.833%" x2="30.167%" y1="153.0" y2="153.0"/><line class="mk mk-ly" x1="19.833%" x2="30.167%" y1="153.0" y2="153.0"/><line class="mk-halo" x1="36.500%" x2="46.833%" y1="112.4" y2="112.4"/><line class="mk mk-ly" x1="36.500%" x2="46.833%" y1="112.4" y2="112.4"/><line class="mk-halo" x1="53.167%" x2="63.500%" y1="135.8" y2="135.8"/><line class="mk mk-ly" x1="53.167%" x2="63.500%" y1="135.8" y2="135.8"/><line class="mk-halo" x1="69.833%" x2="80.167%" y1="56.8" y2="56.8"/><line class="mk mk-ly" x1="69.833%" x2="80.167%" y1="56.8" y2="56.8"/></g><text class="dval dv-pc" x="8.333%" y="118.0" text-anchor="middle">$1.6k</text><text class="dval dv-m" x="8.333%" y="122.5" text-anchor="middle">$1.6k</text><text class="dval dv-pc" x="25.000%" y="109.5" text-anchor="middle">$1.5k</text><text class="dval dv-m" x="25.000%" y="134.0" text-anchor="middle">$1.5k</text><text class="dval dv-pc" x="41.667%" y="102.4" text-anchor="middle">$1.6k</text><text class="dval dv-m" x="41.667%" y="125.2" text-anchor="middle">$1.6k</text><text class="dval dv-pc" x="58.333%" y="83.1" text-anchor="middle">$2k</text><text class="dval dv-m" x="58.333%" y="85.1" text-anchor="middle">$2k</text><text class="dval is-max dv-pc" x="75.000%" y="46.8" text-anchor="middle">$2k</text><text class="dval is-max dv-m" x="75.000%" y="92.6" text-anchor="middle">$2k</text><text class="dday" x="8.333%" y="272" text-anchor="middle">월</text><text class="dday" x="25.000%" y="272" text-anchor="middle">화</text><text class="dday" x="41.667%" y="272" text-anchor="middle">수</text><text class="dday" x="58.333%" y="272" text-anchor="middle">목</text><text class="dday is-max" x="75.000%" y="272" text-anchor="middle">금</text><text class="dday" x="91.667%" y="272" text-anchor="middle">토</text></svg><div class="dbars-tip" hidden></div></div></div></div>
+  <p class="th-delta__base hchart-help">막대를 누르면 금액이 나와요</p>
+  
+  
+<p class="th-delta__base sr-collected" style="margin:8px 0 0">받은 금액 $10,500.42 · 세금 $775.49 · 팁 $1,031.77 포함</p>
+  
+</section>
+
+<script>
+(function () {
+  function setup(root) {
+    if (root.dataset.on) return; root.dataset.on = '1';
+    var tip = root.querySelector('.dbars-tip'), plot = root.querySelector('.dbars-plot');
+    var pt = root.classList.contains('fscatter');
+    function show(g) {
+      var t = g.getAttribute('aria-label'); if (!t || !tip) return;
+      tip.textContent = t; tip.hidden = false;
+      var r = g.querySelector('.hit').getBoundingClientRect(), p = plot.getBoundingClientRect();
+      var x = r.left - p.left + r.width / 2, w = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(p.width - w, x - w / 2)) + 'px';
+      if (pt) {  // 4분류: 점 바로 아래(넘치면 위)
+        var y = r.bottom - p.top + 2, hh = tip.offsetHeight;
+        if (y + hh > p.height) y = r.top - p.top - hh - 2;
+        tip.style.top = Math.max(0, y) + 'px';
+      }
+    }
+    function hide() { if (tip) tip.hidden = true; }
+    root.querySelectorAll('.slot').forEach(function (g) {
+      g.addEventListener('click', function (e) { e.stopPropagation(); show(g); });  // 휴대폰 누르기는 mouseenter 다음 click 이 와서, 끄고 켜기 대신 늘 보여 줘요(밖을 누르면 닫힘)
+      g.addEventListener('mouseenter', function () { show(g); });
+      g.addEventListener('mouseleave', hide);
+      g.addEventListener('focus', function () { show(g); });
+      g.addEventListener('blur', hide);
+    });
+    document.addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    if (pt) {  // 앞(판매 비중 큰 메뉴)에 놓인 이름과 겹치는 이름은 숨겨요. 칸 너비가 바뀌면 다시
+      var labs = Array.prototype.slice.call(root.querySelectorAll('text.pl'));
+      var tidy = function () {
+        var p = plot.getBoundingClientRect(), kept = [];
+        labs.forEach(function (t) {
+          t.style.display = '';
+          var b = t.getBoundingClientRect();
+          var out = b.left < p.left - 1 || b.right > p.right + 1;
+          var hit = kept.some(function (k) { return !(b.right + 2 < k.left || b.left - 2 > k.right || b.bottom < k.top || b.top > k.bottom); });
+          if (out || hit) t.style.display = 'none'; else kept.push(b);
+        });
+      };
+      tidy();
+      var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(tidy, 120); });
+    }
+  }
+  function all() { document.querySelectorAll('.dbars').forEach(setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
+</script>
+
+    <div class="panel" data-k="cost">
+      <h2>예상 이익 <span class="muted small">(이 기간)</span></h2>
+      
+      <div class="bigval bad">-$841.04</div>
+      <div class="muted small">이익률 -7.1% · <span title="매출 중 재료비·폐기·인건비가 차지하는 비율 (프라임 코스트)">재료·폐기·인건비 비율</span> 70.0%</div>
+      
+      
+      <div class="small" style="margin-top:8px"><a href="/store-report/demo/cafe/ko/pnl--this_week.html">손익 자세히 보기 →</a></div>
+    </div>
+  </div>
+  <div class="d1-side">
+    
+    <div class="panel" data-k="note">
+      <h2>알림</h2>
+      <ul class="alerts"><li class="warn">최근 7일 인건비 비율 37.4%: 기준 32%를 넘었습니다.</li><li class="warn">&#39;Matcha Latte&#39; 판매가 최근 2주 155개로 직전 평균(272개)보다 43% 줄었습니다. 재료·품절·품질 확인이 필요할 수 있습니다.</li><li class="warn">재료 단가 상승: 딸기 Strawberries $14.82/kg (+20%, Green Market Produce). 레시피 원가에 반영되었습니다.</li><li class="warn">재료 단가 상승: 생크림 Heavy Cream $9.33/L (+12%, Hudson Valley Dairy Co.). 레시피 원가에 반영되었습니다.</li><li class="info">확인을 기다리는 매입 영수증 1장이 있습니다.</li></ul>
+      
+    </div>
+    
+  </div>
+</div>
+
+<div class="kpis">
+  
+  <div class="kpi" data-key="gross_sales">
+    <div class="lbl" title="Clover Gross sales 와 같음: 할인 전 메뉴·옵션 가격 합계">총판매액 <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$8,696.70</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="bad">-5.2%</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="flat">-0.4%</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="good">+2.6%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="amount_collected">
+    <div class="lbl" title="Clover 의 Amount collected 와 같음: 결제 금액(세금 포함) + 팁 − 환불">받은 금액 <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$10,500.42</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="bad">-4.8%</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="flat">+0.1%</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="good">+3.0%</span></div>
+    
+    <div class="d extra"><span>카드 $9,557.86 · 현금 $986.05 · 기타·환불 -$43.49</span></div><div class="d extra"><span>그중 세금 $775.49 · 팁 $1,031.77</span></div>
+    
+  </div>
+  
+  <div class="kpi" data-key="avg_ticket">
+    <div class="lbl" title="손님이 주문 한 번에 평균 얼마를 썼는지 (순매출 ÷ 주문 수, 흔히 객단가)">주문 1건 평균 <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">$12.39</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="bad">-1.2%</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="bad">-0.5%</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="good">+3.0%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="orders">
+    <div class="lbl" title="결제된 주문 건수">주문 수 <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">702</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="bad">-4.1%</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="flat">+0.1%</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="flat">-0.4%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="tips">
+    <div class="lbl">팁</div>
+    <div class="val">$1,031.77</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="flat">-0.4%</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="good">+4.8%</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="good">+6.5%</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="labor_pct">
+    <div class="lbl" title="직원 인건비 ÷ 순매출(매장+배달). 인건비 = Clover 출퇴근 시간 × 설정에 넣은 시급 + 급여 부대비용(설정, 기본 12%). 팁과 초과근무 할증은 넣지 않아요. 시급이 없는 사람과 퇴근을 안 찍은 근무는 빠져요. Clover 에서 지운 직원의 근무는 설정의 &#39;지운 직원 평균 시급&#39;을 넣었을 때만 그 시급으로 들어가요.">인건비 비율 <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">43.3%</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="bad">+3.2%p</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="bad">+2.4%p</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="flat">-0.3%p</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="food_cost_pct">
+    <div class="lbl" title="메뉴 매출 중 재료비가 차지하는 비율 (흔히 원가율)">재료비 비율 <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">24.7%</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="flat">+0.3%p</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="bad">+0.6%p</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="bad">+1.1%p</span></div>
+    
+    
+    
+  </div>
+  
+  <div class="kpi" data-key="returning">
+    <div class="lbl" title="고른 기간에 카드로 결제한 손님 중, 그 기간 전에 온 적이 있거나 기간 안에서 다른 날 또 온 손님의 비율이에요. Clover 가 손님을 알아본 주문만 세서, 현금·휴대폰 결제나 다른 카드로 온 단골은 빠지거나 새 손님으로 세여 실제보다 낮게 나와요. 기간 길이에 따라 숫자가 달라지고(Clover 기록 초반이 들어간 기간은 더 낮게 나와요), 같은 길이 기간끼리 비교하세요.">다시 온 손님 비율 <span class="qm" aria-hidden="true">ⓘ</span></div>
+    <div class="val">67.4%</div>
+    
+    <div class="d"><span>지난주 같은 기간</span><span class="bad">-3.9%p</span></div>
+    
+    <div class="d"><span>최근 4주 평균</span><span class="bad">-1.4%p</span></div>
+    
+    <div class="d"><span>작년 같은 기간</span><span class="bad">-6.6%p</span></div>
+    
+    <div class="d extra"><span>다시 온 손님 188 / 279명 (카드 기준)</span></div><div class="d extra"><span>고객이 확인된 주문 40%만 계산</span></div>
+    <div class="d"><a href="#" data-demo-off="1">다시 온 손님 자세히 →</a></div>
+  </div>
+  
+</div>
+
+
+
+
+<link rel="stylesheet" href="/store-report/demo/static/th-tokens.css">
+<link rel="stylesheet" href="/store-report/demo/static/th-components.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe.css">
+<section class="panel busy-cafe" id="busy" data-k="sales">
+  <div class="th-section-head"><h2>제일 바쁜 시간</h2><a href="/store-report/demo/cafe/ko/labor.html">인력 ›</a></div>
+  
+
+
+
+    <p class="th-lead"><b>오후 2~3시</b>가 제일 바쁘고, 요일은 <b>금요일</b>이에요.</p>
+    <div class="th-subhead"><h3>시간대별</h3><span>순매출 비중 · 1시간씩</span></div>
+    <ol class="th-vbars" aria-label="시간대별 순매출 비중">
+      
+      <li class="th-vbar" tabindex="0" data-tip="아침 10~11시 · $203 · 2%" aria-label="아침 10~11시 · $203 · 2%">
+        <div class="th-vbar__col"><span class="th-vbar__v">2%</span><i style="height:15%"></i></div>
+        <span class="th-vbar__k">10시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="점심 11~12시 · $243 · 3%" aria-label="점심 11~12시 · $243 · 3%">
+        <div class="th-vbar__col"><span class="th-vbar__v">3%</span><i style="height:18%"></i></div>
+        <span class="th-vbar__k">11시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="점심 12~1시 · $644 · 7%" aria-label="점심 12~1시 · $644 · 7%">
+        <div class="th-vbar__col"><span class="th-vbar__v">7%</span><i style="height:48%"></i></div>
+        <span class="th-vbar__k">12시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="점심 1~2시 · $1,017 · 12%" aria-label="점심 1~2시 · $1,017 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:75%"></i></div>
+        <span class="th-vbar__k">1시</span></li>
+      
+      <li class="th-vbar is-peak" tabindex="0" data-tip="오후 2~3시 · $1,347 · 15%" aria-label="오후 2~3시 · $1,347 · 15%">
+        <div class="th-vbar__col"><span class="th-vbar__v">15%</span><i style="height:100%"></i></div>
+        <span class="th-vbar__k">2시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="오후 3~4시 · $1,007 · 12%" aria-label="오후 3~4시 · $1,007 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:75%"></i></div>
+        <span class="th-vbar__k">3시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="오후 4~5시 · $576 · 7%" aria-label="오후 4~5시 · $576 · 7%">
+        <div class="th-vbar__col"><span class="th-vbar__v">7%</span><i style="height:43%"></i></div>
+        <span class="th-vbar__k">4시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="저녁 5~6시 · $475 · 5%" aria-label="저녁 5~6시 · $475 · 5%">
+        <div class="th-vbar__col"><span class="th-vbar__v">5%</span><i style="height:35%"></i></div>
+        <span class="th-vbar__k">5시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="저녁 6~7시 · $688 · 8%" aria-label="저녁 6~7시 · $688 · 8%">
+        <div class="th-vbar__col"><span class="th-vbar__v">8%</span><i style="height:51%"></i></div>
+        <span class="th-vbar__k">6시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="저녁 7~8시 · $1,091 · 12%" aria-label="저녁 7~8시 · $1,091 · 12%">
+        <div class="th-vbar__col"><span class="th-vbar__v">12%</span><i style="height:81%"></i></div>
+        <span class="th-vbar__k">7시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="저녁 8~9시 · $892 · 10%" aria-label="저녁 8~9시 · $892 · 10%">
+        <div class="th-vbar__col"><span class="th-vbar__v">10%</span><i style="height:66%"></i></div>
+        <span class="th-vbar__k">8시</span></li>
+      
+      <li class="th-vbar" tabindex="0" data-tip="밤 9~10시 · $555 · 6%" aria-label="밤 9~10시 · $555 · 6%">
+        <div class="th-vbar__col"><span class="th-vbar__v">6%</span><i style="height:41%"></i></div>
+        <span class="th-vbar__k">9시</span></li>
+      
+    </ol>
+    <div class="th-subhead"><h3>요일별</h3><span>순매출 비중</span></div>
+    <ol class="th-vbars is-days" aria-label="요일별 순매출 비중">
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="월요일 · $1,648 · 19%" aria-label="월요일 · $1,648 · 19%">
+        <div class="th-vbar__col"><span class="th-vbar__v">19%</span><i style="height:80%"></i></div>
+        <span class="th-vbar__k">월</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="화요일 · $1,480 · 17%" aria-label="화요일 · $1,480 · 17%">
+        <div class="th-vbar__col"><span class="th-vbar__v">17%</span><i style="height:72%"></i></div>
+        <span class="th-vbar__k">화</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="수요일 · $1,608 · 18%" aria-label="수요일 · $1,608 · 18%">
+        <div class="th-vbar__col"><span class="th-vbar__v">18%</span><i style="height:78%"></i></div>
+        <span class="th-vbar__k">수</span></li>
+      
+      
+      <li class="th-vbar" tabindex="0" data-tip="목요일 · $1,952 · 22%" aria-label="목요일 · $1,952 · 22%">
+        <div class="th-vbar__col"><span class="th-vbar__v">22%</span><i style="height:95%"></i></div>
+        <span class="th-vbar__k">목</span></li>
+      
+      
+      <li class="th-vbar is-peak" tabindex="0" data-tip="금요일 · $2,050 · 23%" aria-label="금요일 · $2,050 · 23%">
+        <div class="th-vbar__col"><span class="th-vbar__v">23%</span><i style="height:100%"></i></div>
+        <span class="th-vbar__k">금</span></li>
+      
+      
+      <li class="th-vbar is-zero" tabindex="0" data-tip="토요일 · $0.00 · 0%" aria-label="토요일 · $0.00 · 0%">
+        <div class="th-vbar__col"><span class="th-vbar__v">0%</span><i style="height:0%"></i></div>
+        <span class="th-vbar__k">토·오늘</span></li>
+      
+      
+      <li class="th-vbar is-none" tabindex="0" data-tip="일요일 · 아직 안 온 날" aria-label="일요일 · 아직 안 온 날"><div class="th-vbar__col"><span class="th-vbar__v">—</span><i></i></div><span class="th-vbar__k">일</span></li>
+      
+    </ol>
+    <p class="th-vbars-note"><span>막대를 누르면 금액이 나와요</span></p>
+</section>
+<script>
+(function () {  // 막대를 누르면 그 칸 금액(한 번에 하나) — 휴대폰용
+  var root = document.getElementById('busy'); if (!root) return;
+  root.querySelectorAll('.th-vbar[data-tip]').forEach(function (b) {
+    b.addEventListener('click', function (e) {
+      e.stopPropagation();
+      var on = !b.classList.contains('is-tip');
+      root.querySelectorAll('.th-vbar.is-tip').forEach(function (x) { x.classList.remove('is-tip'); });
+      if (on) b.classList.add('is-tip');
+    });
+  });
+  document.addEventListener('click', function () { root.querySelectorAll('.th-vbar.is-tip').forEach(function (x) { x.classList.remove('is-tip'); }); });
+})();
+</script>
+
+
+
+
+
+
+
+
+<div class="grid2">
+  
+  <div class="panel" data-k="sales">
+    <h2>많이 오른 메뉴 <span class="muted small">메뉴 매출 · 작년 같은 기간 대비</span></h2>
+    <table>
+      <tr><th>메뉴</th><th class="num">매출</th><th class="num">수량</th><th class="num">차이</th></tr>
+      
+      <tr><td>Chestnut Mont Blanc</td><td class="num">$671.25</td><td class="num">75</td>
+        <td class="num good">+$671.25</td></tr>
+      
+      <tr><td>Strawberry Latte</td><td class="num">$1,006.25</td><td class="num">161</td>
+        <td class="num good">+$225.00</td></tr>
+      
+      <tr><td>Hot Chocolate</td><td class="num">$671.00</td><td class="num">122</td>
+        <td class="num good">+$192.50</td></tr>
+      
+      <tr><td>Cafe Latte</td><td class="num">$850.50</td><td class="num">162</td>
+        <td class="num good">+$110.25</td></tr>
+      
+      <tr><td>Americano</td><td class="num">$643.85</td><td class="num">163</td>
+        <td class="num good">+$106.65</td></tr>
+      
+    </table>
+  </div>
+  
+  <div class="panel" data-k="sales">
+    <h2>많이 떨어진 메뉴 <span class="muted small">메뉴 매출 · 작년 같은 기간 대비</span></h2>
+    <table>
+      <tr><th>메뉴</th><th class="num">매출</th><th class="num">수량</th><th class="num">차이</th></tr>
+      
+      <tr><td>Matcha Latte</td><td class="num">$214.20</td><td class="num">36</td>
+        <td class="num bad">-$315.35</td></tr>
+      
+      <tr><td>Basque Cheesecake</td><td class="num">$674.25</td><td class="num">93</td>
+        <td class="num bad">-$239.25</td></tr>
+      
+      <tr><td>Cream Puff</td><td class="num">$316.00</td><td class="num">80</td>
+        <td class="num bad">-$63.20</td></tr>
+      
+      <tr><td>Matcha Crepe Cake</td><td class="num">$476.00</td><td class="num">56</td>
+        <td class="num bad">-$59.50</td></tr>
+      
+      <tr><td>Strawberry Shortcake</td><td class="num">$795.00</td><td class="num">106</td>
+        <td class="num bad">-$37.50</td></tr>
+      
+    </table>
+  </div>
+  
+</div>
+
+
+<details class="panel gloss">
+  <summary>숫자 설명 — 이 화면의 말 뜻</summary>
+  <dl>
+    
+    <dt>순매출</dt><dd>Clover Net sales 와 같음: 할인·환불 차감, 세금·팁·카드 추가 요금 제외</dd>
+    
+    <dt>총판매액</dt><dd>Clover Gross sales 와 같음: 할인 전 메뉴·옵션 가격 합계</dd>
+    
+    <dt>받은 금액</dt><dd>Clover 의 Amount collected 와 같음: 결제 금액(세금 포함) + 팁 − 환불</dd>
+    
+    <dt>주문 1건 평균</dt><dd>손님이 주문 한 번에 평균 얼마를 썼는지 (순매출 ÷ 주문 수, 흔히 객단가)</dd>
+    
+    <dt>인건비 비율</dt><dd>직원 인건비 ÷ 순매출(매장+배달). 인건비 = Clover 출퇴근 시간 × 설정에 넣은 시급 + 급여 부대비용(설정, 기본 12%). 팁과 초과근무 할증은 넣지 않아요. 시급이 없는 사람과 퇴근을 안 찍은 근무는 빠져요. Clover 에서 지운 직원의 근무는 설정의 &#39;지운 직원 평균 시급&#39;을 넣었을 때만 그 시급으로 들어가요.</dd>
+    
+    <dt>재료비 비율</dt><dd>메뉴 매출 중 재료비가 차지하는 비율 (흔히 원가율)</dd>
+    
+    <dt>재료·폐기·인건비 비율</dt><dd>매출 중 재료비·폐기·인건비가 차지하는 비율 (프라임 코스트). 카페·디저트 가게는 보통 55~65% 안쪽을 목표로 해요.</dd>
+    <dt>이익률</dt><dd>매출 중 마지막에 남는 이익의 비율 (재료비·인건비·고정비·수수료를 모두 뺀 뒤)</dd>
+    <dt>비교</dt><dd>지난주 같은 기간·최근 4주 평균·작년 같은 기간과 비교해요. 초록은 좋아짐, 빨강은 나빠짐이에요.</dd>
+  </dl>
+</details>
+
+</main>
+<footer class="copy">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+
+
+
+<nav class="ctabbar" aria-label="아래 메뉴">
+  <a href="/store-report/demo/cafe/ko/index.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>개요</span></a>
+  <a href="/store-report/demo/cafe/ko/pnl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>손익</span></a>
+  <a href="/store-report/demo/cafe/ko/menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4a7 7 0 0 1-14 0zM9 20h6M12 15v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>메뉴</span></a>
+  <details class="ctab-more">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>더 보기</span></summary>
+    <div class="ctab-sheet">
+      
+      <a href="/store-report/demo/cafe/ko/waste.html">생산·폐기</a>
+      
+      <a href="/store-report/demo/cafe/ko/inventory.html">재고·매입</a>
+      
+      <a href="/store-report/demo/cafe/ko/labor.html">인력</a>
+      
+      <a href="/store-report/demo/cafe/ko/payroll.html">급여</a>
+      
+      <a href="/store-report/demo/cafe/ko/seasonal.html">시즌·스페셜</a>
+      
+      <a href="#" data-demo-off="1">날씨·단골</a>
+      
+      <a href="/store-report/demo/cafe/ko/trends.html">추세</a>
+      
+      <a href="#" data-demo-off="1">맞춤 리포트</a>
+      
+      <a href="#" data-demo-off="1">자동 리포트</a>
+      
+      <a href="#" data-demo-off="1">설정</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 휴대폰 화면</a>
+      <button type="button" class="themesw" onclick="window.print()">🖨 인쇄</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 어두운 화면</span><span class="to-light">☀️ 밝은 화면</span></button>
+      
+      <div class="ctab-lang">
+<span class="langsw3" title="Language"><b class="langsw">한국어</b><a class="langsw" href="/store-report/demo/cafe/en/index--this_week.html" lang="en">EN</a><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span></div>
+    </div>
+  </details>
+</nav>
+<script>
+(function () {  // 더 보기: 밖을 누르거나 Esc 면 닫기
+  var d = document.querySelector('details.ctab-more'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  if (typeof window.toggleTheme !== 'function') window.toggleTheme = function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+})();
+</script>
+
+
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-bands.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-d1.css">
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

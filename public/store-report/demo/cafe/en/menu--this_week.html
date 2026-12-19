@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="en" data-kind="cafe">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu · Haneul Bakery &amp; Cafe (Sample)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "this_week", "urls": {"this_week": "/store-report/demo/cafe/en/menu--this_week.html", "last7": "/store-report/demo/cafe/en/menu--last7.html", "last30": "/store-report/demo/cafe/en/menu.html", "this_month": "/store-report/demo/cafe/en/menu--this_month.html", "last_month": "/store-report/demo/cafe/en/menu--last_month.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="menu_view">
+<div class="demo-bar" role="note"><b>Demo</b><span>Real screens filled with a made-up store's numbers. Click around.</span><a href="/store-report/?lang=en#demo">Book a free demo for my store</a><a class="demo-other" href="/store-report/demo/en/">Demo home</a></div>
+<div class="demo-toast" hidden>This part is not available in the demo. Book a free demo to see it with your own store's numbers.</div>
+<div class="sample-band" role="note">Sample data — not real sales</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/cafe/en/index.html"><img src="/store-report/demo/static/icon-192.png" alt=""><span class="nm">Haneul Bakery &amp; Cafe (Sample)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/cafe/en/index.html" class="">Overview</a>
+    
+    <a href="/store-report/demo/cafe/en/pnl.html" class="">P&amp;L</a>
+    
+    <a href="/store-report/demo/cafe/en/menu.html" class="on">Menu</a>
+    
+    <a href="/store-report/demo/cafe/en/waste.html" class="">Production</a>
+    
+    <a href="/store-report/demo/cafe/en/inventory.html" class="">Inventory</a>
+    
+    <a href="/store-report/demo/cafe/en/labor.html" class="">Staffing</a>
+    
+    <a href="/store-report/demo/cafe/en/payroll.html" class="">Payroll</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="">More ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html" class="">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1" class="">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html" class="">Trends</a>
+      
+      <a href="#" data-demo-off="1" class="">Reports</a>
+      
+      <a href="#" data-demo-off="1" class="">Email report</a>
+      
+      <a href="#" data-demo-off="1" class="">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="Print · save as PDF">🖨 Print</button>
+  
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/menu--this_week.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Haneul Bakery &amp; Cafe (Sample)</strong>
+  
+  <span>Menu</span><span class="printed">Printed 2026-12-19 04:33</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>What each item earns · topping add-on rate</h1>
+    <div class="muted small">2026-12-14 ~ 2026-12-19 · ranked by what you actually keep, not by sales · <a href="/store-report/demo/cafe/en/seasonal.html">Seasonal &amp; special report →</a></div></div>
+  
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="last7" >Last 7 days</option><option value="last30" >Last 30 days</option><option value="this_month" >This month</option><option value="last_month" >Last month</option><option value="last90" >Last 90 days</option><option value="ytd" >Year to date</option><option value="custom" >Custom</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-12-14"> ~ <input type="date" name="end" value="2026-12-19">
+  </span>
+  
+  <button type="submit">View</button>
+</form>
+
+</div>
+
+
+
+
+
+
+<div class="panel">
+  <h2>What each item earns <span class="muted small">(contribution margin)</span></h2>
+  
+  
+  <div class="xwrap"><p class="xhint">← Swipe for more</p><div class="scroll"><table class="oneline">
+    <tr><th>Menu</th><th class="num mc">After costs</th><th class="num mc">Profit rank</th><th class="num">Sales rank</th><th class="num pc">Profit rank</th><th class="num">Sold</th><th class="num">Sales (incl. toppings)</th>
+      <th class="num">Ingredients &amp; toppings</th><th class="num">Packaging</th><th class="num">Waste</th><th class="num pc" title="Price + paid toppings − ingredients − packaging − waste">After costs</th><th class="num" title="Share of sales left after these costs">Margin</th><th class="num">After costs per item</th><th>Group</th></tr>
+    
+    <tr><td>Strawberry Latte</td>
+      <td class="num mc"><strong>$728</strong></td><td class="num mc ">1</td>
+      <td class="num">1</td>
+      
+      <td class="num pc ">1</td>
+      <td class="num">161</td><td class="num">$1,026</td>
+      <td class="num">$275</td><td class="num">$23.70</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$728</strong></td><td class="num">71%</td>
+      <td class="num">$4.52</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Cafe Latte</td>
+      <td class="num mc"><strong>$690</strong></td><td class="num mc ">2</td>
+      <td class="num">2</td>
+      
+      <td class="num pc ">2</td>
+      <td class="num">162</td><td class="num">$880</td>
+      <td class="num">$168</td><td class="num">$21.90</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$690</strong></td><td class="num">78%</td>
+      <td class="num">$4.26</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Americano</td>
+      <td class="num mc"><strong>$552</strong></td><td class="num mc good">3</td>
+      <td class="num">8</td>
+      
+      <td class="num pc good">3</td>
+      <td class="num">163</td><td class="num">$674</td>
+      <td class="num">$95.90</td><td class="num">$26.10</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$552</strong></td><td class="num">82%</td>
+      <td class="num">$3.39</td>
+      <td><span class="qdot qd-plow"></span>Workhorse</td></tr>
+    
+    <tr><td>Strawberry Shortcake</td>
+      <td class="num mc"><strong>$516</strong></td><td class="num mc ">4</td>
+      <td class="num">3</td>
+      
+      <td class="num pc ">4</td>
+      <td class="num">106</td><td class="num">$808</td>
+      <td class="num">$235</td><td class="num">$20.25</td><td class="num">$36.72</td>
+      <td class="num pc"><strong>$516</strong></td><td class="num">64%</td>
+      <td class="num">$4.87</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Hot Chocolate</td>
+      <td class="num mc"><strong>$512</strong></td><td class="num mc ">5</td>
+      <td class="num">4</td>
+      
+      <td class="num pc ">5</td>
+      <td class="num">122</td><td class="num">$692</td>
+      <td class="num">$180</td><td class="num">$0.00</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$512</strong></td><td class="num">74%</td>
+      <td class="num">$4.20</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Tiramisu</td>
+      <td class="num mc"><strong>$450</strong></td><td class="num mc ">6</td>
+      <td class="num">7</td>
+      
+      <td class="num pc ">6</td>
+      <td class="num">84</td><td class="num">$676</td>
+      <td class="num">$209</td><td class="num">$17.10</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$450</strong></td><td class="num">67%</td>
+      <td class="num">$5.35</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Basque Cheesecake</td>
+      <td class="num mc"><strong>$442</strong></td><td class="num mc ">7</td>
+      <td class="num">5</td>
+      
+      <td class="num pc ">7</td>
+      <td class="num">93</td><td class="num">$684</td>
+      <td class="num">$198</td><td class="num">$19.35</td><td class="num">$24.96</td>
+      <td class="num pc"><strong>$442</strong></td><td class="num">65%</td>
+      <td class="num">$4.75</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Chestnut Mont Blanc</td>
+      <td class="num mc"><strong>$424</strong></td><td class="num mc ">8</td>
+      <td class="num">6</td>
+      
+      <td class="num pc ">8</td>
+      <td class="num">75</td><td class="num">$676</td>
+      <td class="num">$229</td><td class="num">$18.00</td><td class="num">$6.04</td>
+      <td class="num pc"><strong>$424</strong></td><td class="num">63%</td>
+      <td class="num">$5.65</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Macaron</td>
+      <td class="num mc"><strong>$350</strong></td><td class="num mc ">9</td>
+      <td class="num">9</td>
+      
+      <td class="num pc ">9</td>
+      <td class="num">164</td><td class="num">$484</td>
+      <td class="num">$90.20</td><td class="num">$6.80</td><td class="num">$36.30</td>
+      <td class="num pc"><strong>$350</strong></td><td class="num">72%</td>
+      <td class="num">$2.14</td>
+      <td><span class="qdot qd-plow"></span>Workhorse</td></tr>
+    
+    <tr><td>Matcha Crepe Cake</td>
+      <td class="num mc"><strong>$340</strong></td><td class="num mc ">10</td>
+      <td class="num">10</td>
+      
+      <td class="num pc ">10</td>
+      <td class="num">56</td><td class="num">$481</td>
+      <td class="num">$120</td><td class="num">$12.60</td><td class="num">$8.40</td>
+      <td class="num pc"><strong>$340</strong></td><td class="num">71%</td>
+      <td class="num">$6.08</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Butter Croissant</td>
+      <td class="num mc"><strong>$300</strong></td><td class="num mc ">11</td>
+      <td class="num">12</td>
+      
+      <td class="num pc ">11</td>
+      <td class="num">96</td><td class="num">$408</td>
+      <td class="num">$70.08</td><td class="num">$6.30</td><td class="num">$31.39</td>
+      <td class="num pc"><strong>$300</strong></td><td class="num">74%</td>
+      <td class="num">$3.13</td>
+      <td><span class="qdot qd-plow"></span>Workhorse</td></tr>
+    
+    <tr><td>Fruit Tart</td>
+      <td class="num mc"><strong>$290</strong></td><td class="num mc ">12</td>
+      <td class="num">11</td>
+      
+      <td class="num pc ">12</td>
+      <td class="num">66</td><td class="num">$459</td>
+      <td class="num">$148</td><td class="num">$11.55</td><td class="num">$8.96</td>
+      <td class="num pc"><strong>$290</strong></td><td class="num">63%</td>
+      <td class="num">$4.40</td>
+      <td><span class="qdot qd-star"></span>Star</td></tr>
+    
+    <tr><td>Cream Puff</td>
+      <td class="num mc"><strong>$208</strong></td><td class="num mc ">13</td>
+      <td class="num">13</td>
+      
+      <td class="num pc ">13</td>
+      <td class="num">80</td><td class="num">$316</td>
+      <td class="num">$68.80</td><td class="num">$5.80</td><td class="num">$33.54</td>
+      <td class="num pc"><strong>$208</strong></td><td class="num">66%</td>
+      <td class="num">$2.60</td>
+      <td><span class="qdot qd-plow"></span>Workhorse</td></tr>
+    
+    <tr><td>Matcha Latte</td>
+      <td class="num mc"><strong>$179</strong></td><td class="num mc ">14</td>
+      <td class="num">14</td>
+      
+      <td class="num pc ">14</td>
+      <td class="num">36</td><td class="num">$224</td>
+      <td class="num">$39.42</td><td class="num">$5.70</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$179</strong></td><td class="num">80%</td>
+      <td class="num">$4.96</td>
+      <td><span class="qdot qd-puzzle"></span>Hidden gem</td></tr>
+    
+    <tr><td>Mango Bingsu</td>
+      <td class="num mc"><strong>$86.60</strong></td><td class="num mc ">15</td>
+      <td class="num">15</td>
+      
+      <td class="num pc ">15</td>
+      <td class="num">7</td><td class="num">$109</td>
+      <td class="num">$20.35</td><td class="num">$2.20</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$86.60</strong></td><td class="num">79%</td>
+      <td class="num">$12.37</td>
+      <td><span class="qdot qd-puzzle"></span>Hidden gem</td></tr>
+    
+    <tr><td>Soft Serve Cup</td>
+      <td class="num mc"><strong>$30.73</strong></td><td class="num mc ">16</td>
+      <td class="num">16</td>
+      
+      <td class="num pc ">16</td>
+      <td class="num">7</td><td class="num">$39.40</td>
+      <td class="num">$7.92</td><td class="num">$0.75</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$30.73</strong></td><td class="num">78%</td>
+      <td class="num">$4.39</td>
+      <td><span class="qdot qd-puzzle"></span>Hidden gem</td></tr>
+    
+    <tr><td>Grapefruit Ade</td>
+      <td class="num mc"><strong>$20.99</strong></td><td class="num mc ">17</td>
+      <td class="num">17</td>
+      
+      <td class="num pc ">17</td>
+      <td class="num">4</td><td class="num">$26.00</td>
+      <td class="num">$3.96</td><td class="num">$1.05</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$20.99</strong></td><td class="num">81%</td>
+      <td class="num">$5.25</td>
+      <td><span class="qdot qd-puzzle"></span>Hidden gem</td></tr>
+    
+    <tr><td>Yuzu Ade</td>
+      <td class="num mc"><strong>$15.75</strong></td><td class="num mc ">18</td>
+      <td class="num">18</td>
+      
+      <td class="num pc ">18</td>
+      <td class="num">3</td><td class="num">$20.50</td>
+      <td class="num">$3.70</td><td class="num">$1.05</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$15.75</strong></td><td class="num">77%</td>
+      <td class="num">$5.25</td>
+      <td><span class="qdot qd-puzzle"></span>Hidden gem</td></tr>
+    
+    <tr><td>Injeolmi Bingsu</td>
+      <td class="num mc"><strong>$10.44</strong></td><td class="num mc ">19</td>
+      <td class="num">19</td>
+      
+      <td class="num pc ">19</td>
+      <td class="num">1</td><td class="num">$12.95</td>
+      <td class="num">$1.41</td><td class="num">$1.10</td><td class="num">$0.00</td>
+      <td class="num pc"><strong>$10.44</strong></td><td class="num">81%</td>
+      <td class="num">$10.44</td>
+      <td><span class="qdot qd-puzzle"></span>Hidden gem</td></tr>
+    
+  </table></div></div>
+  
+  <p class="note">After costs (contribution margin) = menu price + paid toppings − ingredients − topping ingredients − packaging (to-go only) − waste. This is before labor and rent. If an item's profit rank is much lower than its sales rank (red), it keeps you busy but earns less.</p>
+</div>
+
+
+<div class="panel">
+  <h2>Menu in 4 groups <span class="muted small">how well it sells × what one earns after costs</span></h2>
+  <div class="grid3">
+    <div><div class="dbars fscatter" style="--dh:340px"><div class="dbars-y" aria-hidden="true"><span style="top:310.0px">$0</span><span style="top:236.0px">$4</span><span style="top:162.0px">$8</span><span style="top:88.0px">$11</span><span style="top:14.0px">$15</span></div><div class="dbars-plot"><svg class="dbars-svg" width="100%" height="340" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="0" x2="100%" y1="236.0" y2="236.0"/><line class="grid" x1="0" x2="100%" y1="162.0" y2="162.0"/><line class="grid" x1="0" x2="100%" y1="88.0" y2="88.0"/><line class="grid" x1="0" x2="100%" y1="14.0" y2="14.0"/><line class="zero" x1="0" x2="100%" y1="310.0" y2="310.0"/><text class="xl" x="0.000%" y="332" text-anchor="start">0%</text><text class="xl" x="25.000%" y="332" text-anchor="middle">4%</text><text class="xl" x="50.000%" y="332" text-anchor="middle">8%</text><text class="xl" x="75.000%" y="332" text-anchor="middle">11%</text><text class="xl" x="100.000%" y="332" text-anchor="end">15%</text><line class="cut" x1="24.561%" x2="24.561%" y1="14" y2="310.0"/><line class="cut" x1="0" x2="100%" y1="228.4" y2="228.4"/><g class="slot pg" tabindex="0" role="button" aria-label="Macaron · Share of sales 11% · After costs per item $2.14"><circle class="hit" cx="73.576%" cy="267.8" r="12"/><circle class="pt q-plow" cx="73.576%" cy="267.8" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Americano · Share of sales 11% · After costs per item $3.39"><circle class="hit" cx="73.127%" cy="243.1" r="12"/><circle class="pt q-plow" cx="73.127%" cy="243.1" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Cafe Latte · Share of sales 11% · After costs per item $4.26"><circle class="hit" cx="72.678%" cy="225.9" r="12"/><circle class="pt q-star" cx="72.678%" cy="225.9" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Strawberry Latte · Share of sales 11% · After costs per item $4.52"><circle class="hit" cx="72.230%" cy="220.8" r="12"/><circle class="pt q-star" cx="72.230%" cy="220.8" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Hot Chocolate · Share of sales 8% · After costs per item $4.20"><circle class="hit" cx="54.733%" cy="227.1" r="12"/><circle class="pt q-star" cx="54.733%" cy="227.1" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Strawberry Shortcake · Share of sales 7% · After costs per item $4.87"><circle class="hit" cx="47.555%" cy="213.9" r="12"/><circle class="pt q-star" cx="47.555%" cy="213.9" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Butter Croissant · Share of sales 6% · After costs per item $3.13"><circle class="hit" cx="43.069%" cy="248.3" r="12"/><circle class="pt q-plow" cx="43.069%" cy="248.3" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Basque Cheesecake · Share of sales 6% · After costs per item $4.75"><circle class="hit" cx="41.723%" cy="216.2" r="12"/><circle class="pt q-star" cx="41.723%" cy="216.2" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Tiramisu · Share of sales 6% · After costs per item $5.35"><circle class="hit" cx="37.685%" cy="204.4" r="12"/><circle class="pt q-star" cx="37.685%" cy="204.4" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Cream Puff · Share of sales 5% · After costs per item $2.60"><circle class="hit" cx="35.891%" cy="258.7" r="12"/><circle class="pt q-plow" cx="35.891%" cy="258.7" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Chestnut Mont Blanc · Share of sales 5% · After costs per item $5.65"><circle class="hit" cx="33.647%" cy="198.6" r="12"/><circle class="pt q-star" cx="33.647%" cy="198.6" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Fruit Tart · Share of sales 4% · After costs per item $4.40"><circle class="hit" cx="29.610%" cy="223.2" r="12"/><circle class="pt q-star" cx="29.610%" cy="223.2" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Matcha Crepe Cake · Share of sales 4% · After costs per item $6.08"><circle class="hit" cx="25.123%" cy="190.1" r="12"/><circle class="pt q-star" cx="25.123%" cy="190.1" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Matcha Latte · Share of sales 2% · After costs per item $4.96"><circle class="hit" cx="16.151%" cy="212.1" r="12"/><circle class="pt q-puzzle" cx="16.151%" cy="212.1" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Mango Bingsu · Share of sales 0% · After costs per item $12.37"><circle class="hit" cx="3.140%" cy="65.9" r="12"/><circle class="pt q-puzzle" cx="3.140%" cy="65.9" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Soft Serve Cup · Share of sales 0% · After costs per item $4.39"><circle class="hit" cx="3.140%" cy="223.4" r="12"/><circle class="pt q-puzzle" cx="3.140%" cy="223.4" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Grapefruit Ade · Share of sales 0% · After costs per item $5.25"><circle class="hit" cx="1.795%" cy="206.4" r="12"/><circle class="pt q-puzzle" cx="1.795%" cy="206.4" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Yuzu Ade · Share of sales 0% · After costs per item $5.25"><circle class="hit" cx="1.346%" cy="206.4" r="12"/><circle class="pt q-puzzle" cx="1.346%" cy="206.4" r="6"/></g><g class="slot pg" tabindex="0" role="button" aria-label="Injeolmi Bingsu · Share of sales 0% · After costs per item $10.44"><circle class="hit" cx="0.449%" cy="104.0" r="12"/><circle class="pt q-puzzle" cx="0.449%" cy="104.0" r="6"/></g><text class="pl" x="73.576%" dx="-10" y="271.8" text-anchor="end">Macaron</text><text class="pl" x="73.127%" dx="-10" y="247.1" text-anchor="end">Americano</text><text class="pl" x="72.678%" dx="-10" y="229.9" text-anchor="end">Cafe Latte</text><text class="pl" x="72.230%" dx="-10" y="224.8" text-anchor="end">Strawberry Latte</text><text class="pl" x="54.733%" dx="10" y="231.1" text-anchor="start">Hot Chocolate</text><text class="pl" x="47.555%" dx="10" y="217.9" text-anchor="start">Strawberry Shortcake</text><text class="pl" x="43.069%" dx="10" y="252.3" text-anchor="start">Butter Croissant</text><text class="pl" x="41.723%" dx="10" y="220.2" text-anchor="start">Basque Cheesecake</text><text class="pl" x="37.685%" dx="10" y="208.4" text-anchor="start">Tiramisu</text><text class="pl" x="35.891%" dx="10" y="262.7" text-anchor="start">Cream Puff</text><text class="pl" x="33.647%" dx="10" y="202.6" text-anchor="start">Chestnut Mont Blanc</text><text class="pl" x="29.610%" dx="10" y="227.2" text-anchor="start">Fruit Tart</text><text class="pl" x="25.123%" dx="10" y="194.1" text-anchor="start">Matcha Crepe Cake</text><text class="pl" x="16.151%" dx="10" y="216.1" text-anchor="start">Matcha Latte</text><text class="pl" x="3.140%" dx="10" y="69.9" text-anchor="start">Mango Bingsu</text><text class="pl" x="3.140%" dx="10" y="227.4" text-anchor="start">Soft Serve Cup</text><text class="pl" x="1.795%" dx="10" y="210.4" text-anchor="start">Grapefruit Ade</text><text class="pl" x="1.346%" dx="10" y="210.4" text-anchor="start">Yuzu Ade</text><text class="pl" x="0.449%" dx="10" y="108.0" text-anchor="start">Injeolmi Bingsu</text></svg><div class="dbars-tip" hidden></div></div><div class="fx-title">Share of sales (further right = sells more) →</div></div>
+<script>
+(function () {
+  function setup(root) {
+    if (root.dataset.on) return; root.dataset.on = '1';
+    var tip = root.querySelector('.dbars-tip'), plot = root.querySelector('.dbars-plot');
+    var pt = root.classList.contains('fscatter');
+    function show(g) {
+      var t = g.getAttribute('aria-label'); if (!t || !tip) return;
+      tip.textContent = t; tip.hidden = false;
+      var r = g.querySelector('.hit').getBoundingClientRect(), p = plot.getBoundingClientRect();
+      var x = r.left - p.left + r.width / 2, w = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(p.width - w, x - w / 2)) + 'px';
+      if (pt) {  // 4분류: 점 바로 아래(넘치면 위)
+        var y = r.bottom - p.top + 2, hh = tip.offsetHeight;
+        if (y + hh > p.height) y = r.top - p.top - hh - 2;
+        tip.style.top = Math.max(0, y) + 'px';
+      }
+    }
+    function hide() { if (tip) tip.hidden = true; }
+    root.querySelectorAll('.slot').forEach(function (g) {
+      g.addEventListener('click', function (e) { e.stopPropagation(); show(g); });  // 휴대폰 누르기는 mouseenter 다음 click 이 와서, 끄고 켜기 대신 늘 보여 줘요(밖을 누르면 닫힘)
+      g.addEventListener('mouseenter', function () { show(g); });
+      g.addEventListener('mouseleave', hide);
+      g.addEventListener('focus', function () { show(g); });
+      g.addEventListener('blur', hide);
+    });
+    document.addEventListener('click', hide);
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    if (pt) {  // 앞(판매 비중 큰 메뉴)에 놓인 이름과 겹치는 이름은 숨겨요. 칸 너비가 바뀌면 다시
+      var labs = Array.prototype.slice.call(root.querySelectorAll('text.pl'));
+      var tidy = function () {
+        var p = plot.getBoundingClientRect(), kept = [];
+        labs.forEach(function (t) {
+          t.style.display = '';
+          var b = t.getBoundingClientRect();
+          var out = b.left < p.left - 1 || b.right > p.right + 1;
+          var hit = kept.some(function (k) { return !(b.right + 2 < k.left || b.left - 2 > k.right || b.bottom < k.top || b.top > k.bottom); });
+          if (out || hit) t.style.display = 'none'; else kept.push(b);
+        });
+      };
+      tidy();
+      var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(tidy, 120); });
+    }
+  }
+  function all() { document.querySelectorAll('.dbars').forEach(setup); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+})();
+</script><div class="note">Dashed lines: horizontal = average earned per item, vertical = the ‘sells well’ line (70% of an average item's share of sales)</div></div>
+    <div>
+      <h3><span class="qdot qd-star"></span>Star</h3><div class="small">Popular and profitable → keep as is, put it first on the menu and in the display</div>
+      <div class="small muted">Strawberry Latte, Cafe Latte, Strawberry Shortcake, Hot Chocolate, Tiramisu, Basque Cheesecake, Chestnut Mont Blanc, Matcha Crepe Cake, Fruit Tart</div>
+    
+      <h3><span class="qdot qd-plow"></span>Workhorse</h3><div class="small">Sells well but earns little → small price rise, cheaper ingredients/packaging, pair with toppings that earn well</div>
+      <div class="small muted">Americano, Macaron, Butter Croissant, Cream Puff</div>
+    
+      <h3><span class="qdot qd-puzzle"></span>Hidden gem</h3><div class="small">Earns well but sells less → recommend it to customers and make it stand out with display spot and bundles</div>
+      <div class="small muted">Matcha Latte, Mango Bingsu, Soft Serve Cup, Grapefruit Ade, Yuzu Ade, Injeolmi Bingsu</div>
+    
+      <h3><span class="qdot qd-dog"></span>Cut candidate</h3><div class="small">Sells less and earns little → consider removing it or changing the recipe</div>
+      <div class="small muted">None</div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl" title="Share of eligible items sold with a paid add-on (topping)">Paid add-on rate</div><div class="val">16.4%</div>
+    <div class="d"><span>of 1,080 items that take options</span><span></span></div></div>
+  <div class="kpi"><div class="lbl">Paid option sales</div><div class="val">$164</div>
+    <div class="d"><span>Option margin</span><span>$113</span></div></div>
+</div>
+<div class="grid2">
+  <div class="panel scroll">
+    <h2>Paid add-on rate by item</h2>
+    <table>
+      <tr><th>Menu</th><th class="num">Sold</th><th class="num">With option</th><th class="num">Add-on rate</th><th class="num">Option sales per item</th></tr>
+      <tr><td>Americano</td><td class="num">163</td><td class="num">39</td>
+        <td class="num">24%</td><td class="num">$0.19</td></tr><tr><td>Cafe Latte</td><td class="num">162</td><td class="num">38</td>
+        <td class="num">23%</td><td class="num">$0.18</td></tr><tr><td>Strawberry Latte</td><td class="num">161</td><td class="num">21</td>
+        <td class="num">13%</td><td class="num">$0.12</td></tr><tr><td>Hot Chocolate</td><td class="num">122</td><td class="num">21</td>
+        <td class="num">17%</td><td class="num">$0.17</td></tr><tr><td>Strawberry Shortcake</td><td class="num">106</td><td class="num">11</td>
+        <td class="num">10%</td><td class="num">$0.13</td></tr><tr><td>Basque Cheesecake</td><td class="num">93</td><td class="num">8</td>
+        <td class="num">9%</td><td class="num">$0.10</td></tr><tr><td>Tiramisu</td><td class="num">84</td><td class="num">9</td>
+        <td class="num">11%</td><td class="num">$0.10</td></tr><tr><td>Chestnut Mont Blanc</td><td class="num">75</td><td class="num">4</td>
+        <td class="num">5%</td><td class="num">$0.07</td></tr><tr><td>Matcha Crepe Cake</td><td class="num">56</td><td class="num">5</td>
+        <td class="num">9%</td><td class="num">$0.09</td></tr><tr><td>Matcha Latte</td><td class="num">36</td><td class="num">12</td>
+        <td class="num">33%</td><td class="num">$0.27</td></tr><tr><td>Mango Bingsu</td><td class="num">7</td><td class="num">4</td>
+        <td class="num">57%</td><td class="num">$0.64</td></tr><tr><td>Soft Serve Cup</td><td class="num">7</td><td class="num">4</td>
+        <td class="num">57%</td><td class="num">$0.68</td></tr><tr><td>Grapefruit Ade</td><td class="num">4</td><td class="num">0</td>
+        <td class="num">0%</td><td class="num">$0.00</td></tr><tr><td>Yuzu Ade</td><td class="num">3</td><td class="num">1</td>
+        <td class="num">33%</td><td class="num">$0.33</td></tr><tr><td>Injeolmi Bingsu</td><td class="num">1</td><td class="num">0</td>
+        <td class="num">0%</td><td class="num">$0.00</td></tr>
+    </table>
+  </div>
+  <div class="panel scroll">
+    <h2>Add-ons by staff <span class="muted small">(upselling)</span></h2>
+    <table>
+      <tr><th>Staff</th><th class="num">Items served</th><th class="num">Add-on rate</th><th class="num">vs avg</th><th class="num">Option sales</th></tr>
+      <tr><td>Emily Han</td><td class="num">235</td><td class="num">22.1%</td>
+        <td class="num good">+35%</td>
+        <td class="num">$45.45</td></tr><tr><td>Daniel Lim</td><td class="num">244</td><td class="num">18.4%</td>
+        <td class="num good">+13%</td>
+        <td class="num">$40.20</td></tr><tr><td>Sora Lee</td><td class="num">254</td><td class="num">16.5%</td>
+        <td class="num ">+1%</td>
+        <td class="num">$39.75</td></tr><tr><td>Mia Jung</td><td class="num">53</td><td class="num">11.3%</td>
+        <td class="num bad">-31%</td>
+        <td class="num">$5.50</td></tr><tr><td>Jason Choi</td><td class="num">294</td><td class="num">10.9%</td>
+        <td class="num bad">-34%</td>
+        <td class="num">$31.45</td></tr>
+    </table>
+    <p class="note">Based on the employee recorded on each Clover order. Staff with fewer than 30 items are excluded.</p>
+  </div>
+</div>
+<div class="grid2">
+  <div class="panel scroll">
+    <h2>Top item + topping combos</h2>
+    <table>
+      <tr><th>Combo</th><th class="num">Count</th><th class="num">Option sales</th></tr>
+      <tr><td>Americano + Extra Shot</td><td class="num">14</td><td class="num">$12.60</td></tr><tr><td>Americano + Oat Milk</td><td class="num">14</td><td class="num">$11.20</td></tr><tr><td>Cafe Latte + Extra Shot</td><td class="num">13</td><td class="num">$11.70</td></tr><tr><td>Cafe Latte + Vanilla Syrup</td><td class="num">13</td><td class="num">$7.80</td></tr><tr><td>Cafe Latte + Oat Milk</td><td class="num">12</td><td class="num">$9.60</td></tr><tr><td>Americano + Vanilla Syrup</td><td class="num">11</td><td class="num">$6.60</td></tr><tr><td>Strawberry Shortcake + Gift Box</td><td class="num">7</td><td class="num">$10.50</td></tr><tr><td>Tiramisu + Ice Pack</td><td class="num">7</td><td class="num">$5.25</td></tr><tr><td>Hot Chocolate + Mochi</td><td class="num">6</td><td class="num">$6.00</td></tr><tr><td>Matcha Latte + Extra Shot</td><td class="num">6</td><td class="num">$5.40</td></tr>
+    </table>
+    <p class="note">Frequent combos can become set menus or the default build to raise the average ticket.</p>
+  </div>
+  <div class="panel scroll">
+    <h2>Free option trends <span class="muted small">26 weeks</span></h2>
+    <table class="oneline">
+      <tr><th>Option</th><th>Trend</th><th class="num">First 4 weeks</th><th class="num">Last 4 weeks</th></tr>
+      <tr><td>Less Sweet <span class="muted small">Sweetness</span></td><td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,4.5 4.8,5.4 9.6,6.1 14.4,5.6 19.2,5.6 24.0,5.2 28.8,5.8 33.6,4.9 38.4,4.8 43.2,4.8 48.0,3.9 52.8,4.8 57.6,5.0 62.4,4.6 67.2,4.8 72.0,4.6 76.8,4.6 81.6,3.9 86.4,2.6 91.2,4.9 96.0,3.3 100.8,4.9 105.6,2.8 110.4,3.1 115.2,2.8 120.0,2.0"/></svg></td>
+        <td class="num">29%</td><td class="num bad">33%</td></tr><tr><td>No Ice <span class="muted small">Ice</span></td><td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,7.9 4.8,8.8 9.6,8.5 14.4,7.0 19.2,5.1 24.0,3.1 28.8,7.4 33.6,8.9 38.4,8.8 43.2,8.0 48.0,6.0 52.8,2.0 57.6,9.1 62.4,4.7 67.2,7.8 72.0,10.3 76.8,4.8 81.6,6.7 86.4,7.3 91.2,8.0 96.0,11.5 100.8,6.6 105.6,3.7 110.4,2.4 115.2,4.7 120.0,5.5"/></svg></td>
+        <td class="num">6%</td><td class="num ">7%</td></tr><tr><td>Less Ice <span class="muted small">Ice</span></td><td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,6.1 4.8,2.9 9.6,2.9 14.4,7.2 19.2,4.4 24.0,3.4 28.8,5.6 33.6,8.5 38.4,4.3 43.2,5.6 48.0,6.0 52.8,3.6 57.6,8.3 62.4,3.6 67.2,4.0 72.0,8.1 76.8,9.1 81.6,5.7 86.4,9.4 91.2,3.2 96.0,2.0 100.8,4.1 105.6,5.6 110.4,6.6 115.2,5.0 120.0,7.5"/></svg></td>
+        <td class="num">6%</td><td class="num ">6%</td></tr><tr><td>Extra Sweet <span class="muted small">Sweetness</span></td><td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,7.2 4.8,11.4 9.6,11.9 14.4,11.4 19.2,6.4 24.0,8.7 28.8,9.3 33.6,6.2 38.4,6.1 43.2,10.6 48.0,10.1 52.8,9.5 57.6,8.6 62.4,9.3 67.2,5.2 72.0,11.2 76.8,6.5 81.6,6.7 86.4,6.6 91.2,5.8 96.0,9.5 100.8,2.0 105.6,7.3 110.4,9.8 115.2,10.3 120.0,10.2"/></svg></td>
+        <td class="num">5%</td><td class="num ">5%</td></tr><tr><td>Extra Ice <span class="muted small">Ice</span></td><td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,5.0 4.8,6.3 9.6,9.0 14.4,10.0 19.2,3.3 24.0,3.2 28.8,7.9 33.6,6.1 38.4,4.4 43.2,6.7 48.0,2.0 52.8,8.1 57.6,2.0 62.4,6.2 67.2,5.6 72.0,3.3 76.8,3.0 81.6,9.4 86.4,4.0 91.2,4.9 96.0,5.3 100.8,6.3 105.6,7.1 110.4,8.6 115.2,6.5 120.0,5.6"/></svg></td>
+        <td class="num">5%</td><td class="num ">6%</td></tr>
+    </table>
+    <p class="note">If ‘less sweet’ keeps rising, consider lowering the default sweetness (it also saves cost).</p>
+  </div>
+</div>
+
+
+<div class="panel">
+  <h2>Item sales trend <span class="muted small">last 8 weeks vs the 8 before, and vs the same time last year</span></h2>
+  <div class="scroll"><table class="oneline">
+    <tr><th>Menu</th><th>Status</th><th>26-week trend</th><th class="num">Last 8 weeks</th><th class="num">vs prior 8 weeks</th><th class="num">vs same time last year</th><th>First sold</th><th>Last sold</th></tr>
+    
+    <tr><td>Chestnut Mont Blanc <span class="tag">Special</span></td><td><span class="tag t-신규">New</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,26.0 4.8,26.0 9.6,26.0 14.4,26.0 19.2,26.0 24.0,26.0 28.8,26.0 33.6,26.0 38.4,26.0 43.2,26.0 48.0,26.0 52.8,26.0 57.6,26.0 62.4,26.0 67.2,26.0 72.0,26.0 76.8,26.0 81.6,26.0 86.4,26.0 91.2,26.0 96.0,12.6 100.8,5.4 105.6,5.8 110.4,2.4 115.2,2.2 120.0,2.0"/></svg></td><td class="num">591</td>
+      <td class="num ">–</td>
+      <td class="num ">–</td>
+      <td class="small muted">2026-11-07</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Americano</td><td><span class="tag t-성장">Growing</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,10.5 4.8,9.8 9.6,11.3 14.4,9.8 19.2,13.2 24.0,12.1 28.8,12.8 33.6,11.1 38.4,9.7 43.2,10.6 48.0,13.1 52.8,10.3 57.6,11.7 62.4,11.8 67.2,8.8 72.0,11.2 76.8,9.4 81.6,8.5 86.4,6.1 91.2,3.7 96.0,6.9 100.8,4.0 105.6,7.5 110.4,8.1 115.2,2.0 120.0,3.2"/></svg></td><td class="num">2,136</td>
+      <td class="num good">+35%</td>
+      <td class="num good">+28%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Cafe Latte</td><td><span class="tag t-성장">Growing</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,11.8 4.8,10.7 9.6,8.9 14.4,11.6 19.2,12.2 24.0,11.3 28.8,11.4 33.6,13.6 38.4,11.7 43.2,8.3 48.0,11.1 52.8,9.2 57.6,11.2 62.4,8.3 67.2,4.4 72.0,10.9 76.8,6.4 81.6,7.7 86.4,4.2 91.2,5.1 96.0,8.3 100.8,2.9 105.6,8.2 110.4,6.1 115.2,2.4 120.0,2.0"/></svg></td><td class="num">1,955</td>
+      <td class="num good">+22%</td>
+      <td class="num good">+22%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Strawberry Latte</td><td><span class="tag t-성장">Growing</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,13.8 4.8,13.1 9.6,12.3 14.4,13.8 19.2,13.1 24.0,13.3 28.8,15.9 33.6,13.2 38.4,12.8 43.2,13.2 48.0,12.5 52.8,11.5 57.6,13.2 62.4,8.1 67.2,6.8 72.0,12.7 76.8,11.7 81.6,8.4 86.4,8.0 91.2,8.0 96.0,8.8 100.8,7.3 105.6,9.8 110.4,9.1 115.2,5.2 120.0,2.0"/></svg></td><td class="num">1,822</td>
+      <td class="num good">+22%</td>
+      <td class="num good">+36%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Hot Chocolate</td><td><span class="tag t-성장">Growing</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,22.2 4.8,23.3 9.6,24.3 14.4,22.9 19.2,24.3 24.0,23.9 28.8,23.7 33.6,24.6 38.4,22.4 43.2,24.9 48.0,23.5 52.8,22.8 57.6,20.7 62.4,21.0 67.2,16.9 72.0,21.2 76.8,17.3 81.6,17.8 86.4,14.1 91.2,11.2 96.0,13.7 100.8,7.8 105.6,9.6 110.4,7.3 115.2,3.0 120.0,2.0"/></svg></td><td class="num">1,132</td>
+      <td class="num good">+197%</td>
+      <td class="num good">+22%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Soft Serve Cup</td><td><span class="tag t-계절-하락">Seasonal dip</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,9.2 4.8,2.0 9.6,4.7 14.4,6.0 19.2,8.4 24.0,5.1 28.8,6.9 33.6,5.4 38.4,8.9 43.2,5.0 48.0,9.2 52.8,11.0 57.6,12.1 62.4,13.2 67.2,16.4 72.0,13.5 76.8,17.7 81.6,18.5 86.4,20.7 91.2,22.4 96.0,21.7 100.8,24.6 105.6,24.8 110.4,25.3 115.2,25.5 120.0,25.1"/></svg></td><td class="num">230</td>
+      <td class="num bad">-81%</td>
+      <td class="num good">+27%</td>
+      <td class="small muted">2024-12-20</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Yuzu Ade</td><td><span class="tag t-계절-하락">Seasonal dip</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,8.4 4.8,2.0 9.6,4.8 14.4,5.4 19.2,6.3 24.0,5.0 28.8,6.1 33.6,6.3 38.4,10.5 43.2,7.7 48.0,8.5 52.8,11.0 57.6,14.5 62.4,12.6 67.2,17.9 72.0,14.4 76.8,18.5 81.6,19.7 86.4,20.5 91.2,22.7 96.0,22.6 100.8,22.9 105.6,25.5 110.4,24.6 115.2,25.3 120.0,25.2"/></svg></td><td class="num">210</td>
+      <td class="num bad">-79%</td>
+      <td class="num good">+31%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-17</td></tr>
+    
+    <tr><td>Grapefruit Ade</td><td><span class="tag t-계절-하락">Seasonal dip</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,7.3 4.8,2.0 9.6,2.4 14.4,3.4 19.2,6.3 24.0,4.0 28.8,5.9 33.6,4.2 38.4,6.6 43.2,3.8 48.0,7.1 52.8,10.8 57.6,13.4 62.4,11.2 67.2,17.0 72.0,13.9 76.8,17.3 81.6,17.4 86.4,20.7 91.2,21.7 96.0,22.9 100.8,24.2 105.6,25.0 110.4,25.1 115.2,24.9 120.0,24.0"/></svg></td><td class="num">176</td>
+      <td class="num bad">-81%</td>
+      <td class="num good">+38%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Injeolmi Bingsu</td><td><span class="tag t-계절-하락">Seasonal dip</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,10.3 4.8,2.0 9.6,6.4 14.4,6.8 19.2,7.7 24.0,6.2 28.8,7.5 33.6,7.0 38.4,11.1 43.2,6.6 48.0,11.3 52.8,11.4 57.6,15.3 62.4,13.2 67.2,17.8 72.0,16.6 76.8,18.4 81.6,18.3 86.4,20.1 91.2,23.3 96.0,23.3 100.8,24.2 105.6,25.3 110.4,25.0 115.2,25.2 120.0,25.2"/></svg></td><td class="num">139</td>
+      <td class="num bad">-81%</td>
+      <td class="num good">+45%</td>
+      <td class="small muted">2024-12-21</td><td class="small muted">2026-12-16</td></tr>
+    
+    <tr><td>Macaron</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,8.5 4.8,7.6 9.6,7.8 14.4,7.5 19.2,10.2 24.0,8.6 28.8,11.3 33.6,9.3 38.4,7.9 43.2,8.0 48.0,6.1 52.8,4.9 57.6,9.7 62.4,6.9 67.2,5.4 72.0,8.0 76.8,7.2 81.6,4.2 86.4,2.6 91.2,3.3 96.0,5.7 100.8,3.6 105.6,6.1 110.4,5.0 115.2,4.9 120.0,2.0"/></svg></td><td class="num">1,980</td>
+      <td class="num good">+12%</td>
+      <td class="num good">+7%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Butter Croissant</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,9.1 4.8,7.9 9.6,6.9 14.4,7.7 19.2,8.1 24.0,9.2 28.8,10.7 33.6,9.4 38.4,6.9 43.2,5.7 48.0,7.2 52.8,5.7 57.6,8.0 62.4,6.5 67.2,6.5 72.0,9.0 76.8,6.5 81.6,2.7 86.4,3.5 91.2,2.0 96.0,3.4 100.8,3.8 105.6,4.6 110.4,4.3 115.2,5.3 120.0,4.2"/></svg></td><td class="num">1,298</td>
+      <td class="num good">+13%</td>
+      <td class="num good">+9%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Strawberry Shortcake</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,6.0 4.8,7.4 9.6,7.4 14.4,5.9 19.2,7.0 24.0,5.9 28.8,5.6 33.6,6.0 38.4,7.1 43.2,7.8 48.0,7.4 52.8,4.6 57.6,6.3 62.4,5.9 67.2,3.7 72.0,8.2 76.8,5.4 81.6,3.1 86.4,4.2 91.2,3.9 96.0,3.5 100.8,3.2 105.6,6.0 110.4,3.9 115.2,2.0 120.0,3.1"/></svg></td><td class="num">1,291</td>
+      <td class="num good">+9%</td>
+      <td class="num bad">-6%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Basque Cheesecake</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,3.8 4.8,5.4 9.6,4.8 14.4,7.4 19.2,4.3 24.0,4.8 28.8,7.0 33.6,8.3 38.4,6.4 43.2,4.3 48.0,5.1 52.8,4.8 57.6,4.6 62.4,4.6 67.2,3.3 72.0,5.4 76.8,4.8 81.6,4.9 86.4,4.1 91.2,2.6 96.0,2.0 100.8,3.6 105.6,6.9 110.4,2.8 115.2,2.8 120.0,2.5"/></svg></td><td class="num">1,114</td>
+      <td class="num good">+6%</td>
+      <td class="num bad">-5%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Cream Puff</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,6.5 4.8,6.7 9.6,6.7 14.4,7.5 19.2,9.1 24.0,7.2 28.8,8.6 33.6,10.4 38.4,8.6 43.2,8.0 48.0,6.8 52.8,8.0 57.6,8.0 62.4,3.8 67.2,3.1 72.0,8.1 76.8,5.4 81.6,6.7 86.4,6.2 91.2,2.2 96.0,5.9 100.8,2.0 105.6,3.3 110.4,4.1 115.2,3.1 120.0,4.3"/></svg></td><td class="num">1,099</td>
+      <td class="num good">+12%</td>
+      <td class="num bad">-3%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Matcha Latte</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,10.5 4.8,12.8 9.6,10.3 14.4,14.7 19.2,14.5 24.0,11.6 28.8,12.1 33.6,13.5 38.4,10.8 43.2,12.5 48.0,10.7 52.8,10.4 57.6,11.3 62.4,12.8 67.2,6.5 72.0,8.7 76.8,6.6 81.6,9.3 86.4,2.0 91.2,6.1 96.0,9.9 100.8,4.6 105.6,9.3 110.4,8.7 115.2,12.6 120.0,19.0"/></svg></td><td class="num">1,035</td>
+      <td class="num good">+3%</td>
+      <td class="num good">+4%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Tiramisu</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,9.7 4.8,4.4 9.6,6.7 14.4,6.1 19.2,6.7 24.0,6.3 28.8,7.8 33.6,6.9 38.4,5.4 43.2,6.1 48.0,4.2 52.8,6.5 57.6,6.9 62.4,4.1 67.2,4.4 72.0,7.2 76.8,3.7 81.6,6.1 86.4,4.1 91.2,2.4 96.0,4.1 100.8,2.4 105.6,5.9 110.4,3.1 115.2,2.8 120.0,2.0"/></svg></td><td class="num">967</td>
+      <td class="num good">+10%</td>
+      <td class="num bad">-8%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Fruit Tart</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,6.5 4.8,8.6 9.6,4.7 14.4,8.6 19.2,7.7 24.0,5.4 28.8,5.6 33.6,6.5 38.4,8.8 43.2,4.5 48.0,5.8 52.8,5.6 57.6,4.3 62.4,4.5 67.2,4.3 72.0,8.8 76.8,5.6 81.6,5.2 86.4,7.0 91.2,2.9 96.0,3.8 100.8,4.7 105.6,5.6 110.4,3.6 115.2,2.0 120.0,2.9"/></svg></td><td class="num">775</td>
+      <td class="num good">+7%</td>
+      <td class="num bad">-14%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Matcha Crepe Cake</td><td><span class="tag t-유지">Steady</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,2.0 4.8,7.6 9.6,6.8 14.4,7.6 19.2,10.5 24.0,4.4 28.8,7.1 33.6,6.8 38.4,6.3 43.2,7.3 48.0,6.0 52.8,4.7 57.6,6.0 62.4,7.6 67.2,5.5 72.0,4.4 76.8,2.3 81.6,4.7 86.4,4.1 91.2,3.3 96.0,5.2 100.8,3.1 105.6,6.8 110.4,2.3 115.2,4.4 120.0,3.1"/></svg></td><td class="num">659</td>
+      <td class="num good">+5%</td>
+      <td class="num bad">-15%</td>
+      <td class="small muted">2024-12-19</td><td class="small muted">2026-12-18</td></tr>
+    
+    <tr><td>Pumpkin Spice Latte <span class="tag">Seasonal</span></td><td><span class="tag t-시즌-아님">Off season</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,26.0 4.8,26.0 9.6,26.0 14.4,26.0 19.2,26.0 24.0,26.0 28.8,26.0 33.6,26.0 38.4,26.0 43.2,26.0 48.0,20.9 52.8,6.3 57.6,8.8 62.4,7.1 67.2,5.3 72.0,10.5 76.8,8.4 81.6,5.5 86.4,5.3 91.2,2.0 96.0,5.3 100.8,2.8 105.6,4.5 110.4,14.5 115.2,26.0 120.0,26.0"/></svg></td><td class="num">911</td>
+      <td class="num bad">-10%</td>
+      <td class="num good">+34%</td>
+      <td class="small muted">2025-09-01</td><td class="small muted">2026-11-30</td></tr>
+    
+    <tr><td>Mango Bingsu <span class="tag">Seasonal</span></td><td><span class="tag t-시즌-아님">Off season</span></td>
+      <td><svg class="spark" viewBox="0 0 120 28" preserveAspectRatio="none"><polyline class="ln s1" points="0.0,10.3 4.8,3.7 9.6,3.3 14.4,3.4 19.2,5.6 24.0,2.1 28.8,6.0 33.6,2.0 38.4,7.4 43.2,7.0 48.0,5.7 52.8,10.0 57.6,11.4 62.4,12.2 67.2,17.1 72.0,13.1 76.8,17.6 81.6,18.0 86.4,19.9 91.2,22.6 96.0,22.4 100.8,24.3 105.6,25.5 110.4,25.3 115.2,25.1 120.0,24.9"/></svg></td><td class="num">185</td>
+      <td class="num bad">-83%</td>
+      <td class="num good">+12%</td>
+      <td class="small muted">2024-12-20</td><td class="small muted">2026-12-18</td></tr>
+    
+  </table></div>
+  <p class="note">‘Seasonal dip’: down recently but similar to the same time last year, so likely seasonal (also seasonal-tagged items without a sale period). ‘Off season’: tagged seasonal and now outside its sale period. <a href="#" data-demo-off="1">Seasonal &amp; special tags →</a></p>
+</div>
+
+<script>
+(function () {
+  function chk(w) {
+    var sc = w.querySelector('.scroll'); if (!sc) return;
+    var over = sc.scrollWidth > sc.clientWidth + 1;
+    w.classList.toggle('is-over', over);
+    w.classList.toggle('at-end', over && sc.scrollLeft + sc.clientWidth >= sc.scrollWidth - 2);
+  }
+  function all() {
+    document.querySelectorAll('.xwrap').forEach(function (w) {
+      chk(w);
+      if (!w.dataset.on) { w.dataset.on = '1'; var sc = w.querySelector('.scroll'); if (sc) sc.addEventListener('scroll', function () { chk(w); }, { passive: true }); }
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', all); else all();
+  var tm; window.addEventListener('resize', function () { clearTimeout(tm); tm = setTimeout(all, 120); });
+})();
+</script>
+
+</main>
+<footer class="copy">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+
+
+
+<nav class="ctabbar" aria-label="Bottom menu">
+  <a href="/store-report/demo/cafe/en/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>Overview</span></a>
+  <a href="/store-report/demo/cafe/en/pnl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>P&amp;L</span></a>
+  <a href="/store-report/demo/cafe/en/menu.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4a7 7 0 0 1-14 0zM9 20h6M12 15v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Menu</span></a>
+  <details class="ctab-more">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>More</span></summary>
+    <div class="ctab-sheet">
+      
+      <a href="/store-report/demo/cafe/en/waste.html">Production</a>
+      
+      <a href="/store-report/demo/cafe/en/inventory.html">Inventory</a>
+      
+      <a href="/store-report/demo/cafe/en/labor.html">Staffing</a>
+      
+      <a href="/store-report/demo/cafe/en/payroll.html">Payroll</a>
+      
+      <a href="/store-report/demo/cafe/en/seasonal.html">Seasonal &amp; Specials</a>
+      
+      <a href="#" data-demo-off="1">Weather</a>
+      
+      <a href="/store-report/demo/cafe/en/trends.html">Trends</a>
+      
+      <a href="#" data-demo-off="1">Reports</a>
+      
+      <a href="#" data-demo-off="1">Email report</a>
+      
+      <a href="#" data-demo-off="1">Settings</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 Phone view</a>
+      <button type="button" class="themesw" onclick="window.print()">🖨 Print</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 Dark mode</span><span class="to-light">☀️ Light mode</span></button>
+      
+      <div class="ctab-lang">
+<span class="langsw3" title="Language"><a class="langsw" href="/store-report/demo/cafe/ko/menu--this_week.html" lang="ko">한국어</a><b class="langsw">EN</b><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span></div>
+    </div>
+  </details>
+</nav>
+<script>
+(function () {  // 더 보기: 밖을 누르거나 Esc 면 닫기
+  var d = document.querySelector('details.ctab-more'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  if (typeof window.toggleTheme !== 'function') window.toggleTheme = function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+})();
+</script>
+
+
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-bands.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-d1.css">
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>

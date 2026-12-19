@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko" data-kind="cafe">
+<head>
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>시즌·스페셜 · Haneul Bakery &amp; Cafe (샘플)</title>
+<link rel="stylesheet" href="/store-report/demo/static/style.css">
+
+
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
+
+<link rel="apple-touch-icon" href="/store-report/demo/static/icon-180.png">
+<meta name="theme-color" content="#1f6f5c">
+
+<style>
+.demo-bar{position:relative;z-index:50;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;justify-content:center;
+ background:#FFD66B;color:#2B2000;font:600 14px/1.4 system-ui,-apple-system,"Malgun Gothic",sans-serif;padding:8px 14px;text-align:center}
+.demo-bar b{background:#2B2000;color:#FFD66B;border-radius:6px;padding:1px 8px}
+.demo-bar a{color:#fff;background:#1F5BD6;border-radius:8px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.demo-bar a.demo-other{color:#2B2000;background:transparent;border:1.5px solid #2B2000}
+[data-demo-hide]{display:none!important}
+.demo-toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:60;max-width:min(92vw,440px);background:#191F28;color:#fff;
+ border-radius:12px;padding:12px 16px;font:500 14px/1.5 system-ui,-apple-system,"Malgun Gothic",sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.3)}
+</style>
+<script>window.__DEMO_P={"cur": "this_week", "urls": {"this_week": "/store-report/demo/cafe/ko/seasonal--this_week.html", "last7": "/store-report/demo/cafe/ko/seasonal--last7.html", "last30": "/store-report/demo/cafe/ko/seasonal.html", "this_month": "/store-report/demo/cafe/ko/seasonal--this_month.html", "last_month": "/store-report/demo/cafe/ko/seasonal--last_month.html"}};</script>
+<script>
+(function(){var h;
+function show(){var t=document.querySelector('.demo-toast');if(!t)return;t.hidden=false;clearTimeout(h);h=setTimeout(function(){t.hidden=true},3500)}
+function off(e){if(e){e.preventDefault();e.stopPropagation()}show();return false}
+HTMLFormElement.prototype.submit=function(){show()};HTMLFormElement.prototype.requestSubmit=function(){show()};
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-demo-off]');if(a)off(e)},true);
+document.addEventListener('submit',off,true);
+var P=window.__DEMO_P||{};
+document.addEventListener('change',function(e){var el=e.target;if(!(el.matches&&el.matches('form select, form input')))return;
+ e.stopPropagation();if(el.name==='p'&&P.urls&&P.urls[el.value]){location.href=P.urls[el.value];return}
+ show();if(el.name==='p'&&P.cur)el.value=P.cur;else if(el.tagName==='SELECT'){for(var i=0;i<el.options.length;i++)if(el.options[i].defaultSelected)el.selectedIndex=i}},true);
+window.fetch=function(){return Promise.reject(new Error('demo'))};})();
+</script>
+</head>
+<body data-page="seasonal_view">
+<div class="demo-bar" role="note"><b>체험판</b><span>가짜 가게 숫자로 만든 실제 화면이에요. 마음껏 눌러 보세요.</span><a href="/store-report/?lang=ko#demo">내 가게로 무료 시연 신청</a><a class="demo-other" href="/store-report/demo/ko/">체험판 처음으로</a></div>
+<div class="demo-toast" hidden>체험판에서는 이 기능을 쓸 수 없어요. 무료 시연을 신청하면 내 가게 숫자로 볼 수 있어요.</div>
+<div class="sample-band" role="note">샘플 데이터 — 실제 매출 아님</div>
+<header class="top onerow"><div class="in">
+  <a class="brand" href="/store-report/demo/cafe/ko/index.html"><img src="/store-report/demo/static/icon-192.png" alt=""><span class="nm">Haneul Bakery &amp; Cafe (샘플)</span></a>
+  <nav class="main">
+    
+    <a href="/store-report/demo/cafe/ko/index.html" class="">개요</a>
+    
+    <a href="/store-report/demo/cafe/ko/pnl.html" class="">손익·채널</a>
+    
+    <a href="/store-report/demo/cafe/ko/menu.html" class="">메뉴·옵션</a>
+    
+    <a href="/store-report/demo/cafe/ko/waste.html" class="">생산·폐기</a>
+    
+    <a href="/store-report/demo/cafe/ko/inventory.html" class="">재고·매입</a>
+    
+    <a href="/store-report/demo/cafe/ko/labor.html" class="">인력</a>
+    
+    <a href="/store-report/demo/cafe/ko/payroll.html" class="">급여</a>
+    
+    
+  </nav>
+  
+  <details class="more">
+    <summary class="on">더 보기 ▾</summary>
+    <div class="menu">
+      
+      <a href="/store-report/demo/cafe/ko/seasonal.html" class="on">시즌·스페셜</a>
+      
+      <a href="#" data-demo-off="1" class="">날씨·단골</a>
+      
+      <a href="/store-report/demo/cafe/ko/trends.html" class="">추세</a>
+      
+      <a href="#" data-demo-off="1" class="">맞춤 리포트</a>
+      
+      <a href="#" data-demo-off="1" class="">자동 리포트</a>
+      
+      <a href="#" data-demo-off="1" class="">설정</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 휴대폰 화면</a>
+      <button type="button" class="themesw narrow-only" onclick="window.print()">🖨 인쇄</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 어두운 화면</span><span class="to-light">☀️ 밝은 화면</span></button>
+      
+    </div>
+  </details>
+  
+  <button type="button" class="printbtn" onclick="window.print()" title="인쇄 · PDF로 저장">🖨 인쇄</button>
+  
+<span class="langsw3" title="Language"><b class="langsw">한국어</b><a class="langsw" href="/store-report/demo/cafe/en/seasonal--this_week.html" lang="en">EN</a><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span>
+  
+</div></header>
+<script>
+  // 휴대폰에서 메뉴가 한 줄로 옆으로 밀릴 때, 지금 보는 화면의 메뉴가 보이도록 가운데로
+  (function () {
+    var n = document.querySelector('nav.main'), a = n && n.querySelector('a.on');
+    if (a && n.scrollWidth > n.clientWidth) n.scrollLeft = a.offsetLeft - n.clientWidth / 2 + a.offsetWidth / 2;
+  })();
+  // '더 보기' 밖을 누르거나 Esc 를 누르면 닫기
+  (function () {
+    var d = document.querySelector('details.more');
+    if (!d) return;
+    document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  })();
+  function toggleTheme() {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  }
+</script>
+<main>
+
+<div class="print-head"><strong>Haneul Bakery &amp; Cafe (샘플)</strong>
+  
+  <span>시즌·스페셜</span><span class="printed">인쇄 2026-12-19 04:33</span></div>
+
+
+
+<div class="toolbar">
+  <div class="title"><h1>시즌·스페셜 메뉴</h1>
+    <div class="muted small">2026-12-14 ~ 2026-12-19 · 표시한 메뉴만 · 매출은 Clover Gross sales 기준(메뉴 가격 + 옵션)</div></div>
+  
+<form method="get" class="toolbar" style="margin:0">
+  
+  <select name="p" onchange="this.form.querySelector('.cust').style.display = this.value=='custom' ? '' : 'none'; if (this.value!='custom') this.form.submit()">
+    <option value="last7" >최근 7일</option><option value="last30" >최근 30일</option><option value="this_month" >이번 달</option><option value="last_month" >지난달</option><option value="last90" >최근 90일</option><option value="ytd" >올해</option><option value="custom" >직접 선택</option>
+  </select>
+  <span class="cust" style="display:none">
+    <input type="date" name="start" value="2026-12-14"> ~ <input type="date" name="end" value="2026-12-19">
+  </span>
+  
+  <button type="submit">보기</button>
+</form>
+
+</div>
+<p class="no-print"><a href="#" data-demo-off="1">메뉴 표시·판매 기간 정하기 →</a></p>
+
+
+
+<div class="kpis">
+  <div class="kpi"><div class="lbl">시즌·스페셜 매출</div><div class="val">$785.65</div>
+    <div class="d"><span>전체 매출의</span><span>9.0%</span></div>
+    <div class="d"><span>작년 같은 기간</span><span class="good">+516%</span></div></div>
+  <div class="kpi"><div class="lbl">판매 수량</div><div class="val">82</div>
+    <div class="d"><span>작년 같은 기간</span><span>8</span></div></div>
+  
+  <div class="kpi"><div class="lbl">시즌 매출 <span class="muted">· 메뉴 2개</span></div><div class="val">$109.15</div>
+    <div class="d"><span>전체 매출의</span><span>1.3%</span></div>
+    <div class="d"><span>작년 같은 기간</span><span class="bad">-14%</span></div></div>
+  
+  <div class="kpi"><div class="lbl">스페셜 매출 <span class="muted">· 메뉴 1개</span></div><div class="val">$676.50</div>
+    <div class="d"><span>전체 매출의</span><span>7.8%</span></div>
+    <div class="d"><span>작년 같은 기간</span><span class="muted">–</span></div></div>
+  
+</div>
+
+
+<div class="panel">
+  <h2>시즌·스페셜별 합계</h2>
+  <div class="scroll"><table>
+    <tr><th>구분</th><th class="num">메뉴</th><th class="num">판매 수량</th><th class="num">매출</th><th class="num">전체 대비</th>
+      <th class="num">기간 안</th><th class="num">기간 밖</th><th class="num">작년 같은 기간</th><th class="num">증감</th></tr>
+    
+    <tr><td><span class="sea-tag sea-seasonal">시즌</span></td><td class="num">2</td><td class="num">7</td><td class="num">$109.15</td>
+      <td class="num">1.3%</td>
+      <td class="num">$0.00</td><td class="num">$109.15</td>
+      
+      <td class="num">$127.60</td><td class="num"><span class="bad">-14%</span></td></tr>
+    
+    <tr><td><span class="sea-tag sea-special">스페셜</span></td><td class="num">1</td><td class="num">75</td><td class="num">$676.50</td>
+      <td class="num">7.8%</td>
+      <td class="num na">–</td><td class="num na">–</td>
+      <td class="num">$0.00</td><td class="num"><span class="muted">–</span></td></tr>
+    
+    
+    <tr><td><strong>합계</strong></td><td class="num">3</td><td class="num">82</td><td class="num"><strong>$785.65</strong></td>
+      <td class="num">9.0%</td>
+      <td class="num">$0.00</td><td class="num">$109.15</td>
+      
+      <td class="num">$127.60</td><td class="num"><span class="good">+516%</span></td></tr>
+    
+  </table></div>
+  <p class="note">전체 대비 = 이 기간 전체 매출(Gross sales) 중 비율. 기간 안·밖은 판매 기간을 넣은 메뉴만 나눠요.</p>
+</div>
+
+
+<div class="panel">
+  <h2>날짜별 매출 <span class="muted small">· 점선: 작년 같은 기간</span></h2>
+  <svg class="chart" viewBox="0 0 720 240" preserveAspectRatio="none" role="img" xmlns="http://www.w3.org/2000/svg"><line class="grid" x1="56" x2="708" y1="214.0" y2="214.0"/><text class="ax" x="50" y="218.0" text-anchor="end">$0</text><line class="grid" x1="56" x2="708" y1="163.5" y2="163.5"/><text class="ax" x="50" y="167.5" text-anchor="end">$38</text><line class="grid" x1="56" x2="708" y1="113.0" y2="113.0"/><text class="ax" x="50" y="117.0" text-anchor="end">$75</text><line class="grid" x1="56" x2="708" y1="62.5" y2="62.5"/><text class="ax" x="50" y="66.5" text-anchor="end">$112</text><line class="grid" x1="56" x2="708" y1="12.0" y2="12.0"/><text class="ax" x="50" y="16.0" text-anchor="end">$150</text><text class="ax" x="56.0" y="230" text-anchor="middle">12/14</text><text class="ax" x="186.4" y="230" text-anchor="middle">12/15</text><text class="ax" x="316.8" y="230" text-anchor="middle">12/16</text><text class="ax" x="447.2" y="230" text-anchor="middle">12/17</text><text class="ax" x="577.6" y="230" text-anchor="middle">12/18</text><text class="ax" x="708.0" y="230" text-anchor="middle">12/19</text><polyline class="ln s1" points="56.0,193.9 186.4,150.6 316.8,193.9 447.2,214.0 577.6,170.7 708.0,214.0"><title>시즌</title></polyline><circle class="dot s1" cx="56.0" cy="193.9" r="2.5"><title>시즌: $15</title></circle><circle class="dot s1" cx="186.4" cy="150.6" r="2.5"><title>시즌: $47</title></circle><circle class="dot s1" cx="316.8" cy="193.9" r="2.5"><title>시즌: $15</title></circle><circle class="dot s1" cx="447.2" cy="214.0" r="2.5"><title>시즌: $0</title></circle><circle class="dot s1" cx="577.6" cy="170.7" r="2.5"><title>시즌: $32</title></circle><circle class="dot s1" cx="708.0" cy="214.0" r="2.5"><title>시즌: $0</title></circle><polyline class="ln s1 dash" points="56.0,214.0 186.4,214.0 316.8,214.0 447.2,171.7 577.6,192.5 708.0,105.9"><title>작년 시즌</title></polyline><circle class="dot s1" cx="56.0" cy="214.0" r="2.5"><title>작년 시즌: $0</title></circle><circle class="dot s1" cx="186.4" cy="214.0" r="2.5"><title>작년 시즌: $0</title></circle><circle class="dot s1" cx="316.8" cy="214.0" r="2.5"><title>작년 시즌: $0</title></circle><circle class="dot s1" cx="447.2" cy="171.7" r="2.5"><title>작년 시즌: $31</title></circle><circle class="dot s1" cx="577.6" cy="192.5" r="2.5"><title>작년 시즌: $16</title></circle><circle class="dot s1" cx="708.0" cy="105.9" r="2.5"><title>작년 시즌: $80</title></circle><polyline class="ln s3" points="56.0,31.2 186.4,31.2 316.8,33.2 447.2,31.2 577.6,32.2 708.0,214.0"><title>스페셜</title></polyline><circle class="dot s3" cx="56.0" cy="31.2" r="2.5"><title>스페셜: $136</title></circle><circle class="dot s3" cx="186.4" cy="31.2" r="2.5"><title>스페셜: $136</title></circle><circle class="dot s3" cx="316.8" cy="33.2" r="2.5"><title>스페셜: $134</title></circle><circle class="dot s3" cx="447.2" cy="31.2" r="2.5"><title>스페셜: $136</title></circle><circle class="dot s3" cx="577.6" cy="32.2" r="2.5"><title>스페셜: $135</title></circle><circle class="dot s3" cx="708.0" cy="214.0" r="2.5"><title>스페셜: $0</title></circle><polyline class="ln s3 dash" points="56.0,214.0 186.4,214.0 316.8,214.0 447.2,214.0 577.6,214.0 708.0,214.0"><title>작년 스페셜</title></polyline><circle class="dot s3" cx="56.0" cy="214.0" r="2.5"><title>작년 스페셜: $0</title></circle><circle class="dot s3" cx="186.4" cy="214.0" r="2.5"><title>작년 스페셜: $0</title></circle><circle class="dot s3" cx="316.8" cy="214.0" r="2.5"><title>작년 스페셜: $0</title></circle><circle class="dot s3" cx="447.2" cy="214.0" r="2.5"><title>작년 스페셜: $0</title></circle><circle class="dot s3" cx="577.6" cy="214.0" r="2.5"><title>작년 스페셜: $0</title></circle><circle class="dot s3" cx="708.0" cy="214.0" r="2.5"><title>작년 스페셜: $0</title></circle></svg>
+  <div class="legend">
+    <span><i style="background:var(--accent)"></i>시즌</span><span><i style="background:var(--c3)"></i>스페셜</span>
+    <span><i style="background:var(--muted);opacity:.6"></i>작년 같은 기간 (점선)</span>
+  </div>
+</div>
+
+
+<div class="panel">
+  <h2>메뉴별</h2>
+  <div class="scroll"><table>
+    <tr><th>메뉴 · 판매 기간</th><th>구분</th><th class="num">판매 수량</th><th class="num">매출</th><th class="num">전체 대비</th>
+      <th class="num">기간 안</th><th class="num">기간 밖</th><th class="num">작년 같은 기간</th><th class="num">증감</th></tr>
+    
+    <tr><td class="seaname">Mango Bingsu<div class="muted small">Bingsu · 매년 06/01 ~ 09/30</div></td>
+      <td><span class="sea-tag sea-seasonal">시즌</span></td>
+      <td class="num">7</td><td class="num">$109.15</td>
+      <td class="num">1.3%</td>
+      <td class="num">$0.00<div class="muted small">0</div></td>
+      <td class="num bad">$109.15<div class="muted small">7</div></td>
+      
+      <td class="num">$127.60</td><td class="num"><span class="bad">-14%</span></td></tr>
+    
+    <tr><td class="seaname">Pumpkin Spice Latte<div class="muted small">Coffee · 매년 09/01 ~ 11/30</div></td>
+      <td><span class="sea-tag sea-seasonal">시즌</span></td>
+      <td class="num">0</td><td class="num">$0.00</td>
+      <td class="num">0.0%</td>
+      <td class="num">$0.00<div class="muted small">0</div></td>
+      <td class="num ">$0.00<div class="muted small">0</div></td>
+      
+      <td class="num">$0.00</td><td class="num"><span class="muted">–</span></td></tr>
+    
+    <tr><td class="seaname">Chestnut Mont Blanc<div class="muted small">Cakes</div></td>
+      <td><span class="sea-tag sea-special">스페셜</span></td>
+      <td class="num">75</td><td class="num">$676.50</td>
+      <td class="num">7.8%</td>
+      <td class="num na">–</td><td class="num na">–</td>
+      <td class="num">$0.00</td><td class="num"><span class="muted">–</span></td></tr>
+    
+  </table></div>
+  <p class="note">기간 안·밖 아래 작은 숫자는 판매 수량. ‘기간 밖’에 판매가 있으면 판매 기간이 맞는지, 기간이 끝난 뒤에도 팔고 있는지 확인해 보세요.
+    작년 같은 기간은 같은 요일로 맞춘 날짜예요(달 전체를 고르면 작년 같은 달).</p>
+</div>
+
+
+</main>
+<footer class="copy">Powered by Thoys · © 2026 Jongmin Jung. All rights reserved.</footer>
+<script>
+  // 큰 금액(7~8자리)이 카드보다 길면 한 줄에 들어가게 글자를 줄여요. 같은 묶음의 카드는 같은 크기로 맞춰요.
+  // CSS 에서 숫자 칸은 줄바꿈하지 않게(white-space: nowrap) 해 두었고, 여기서는 넘칠 때만 줄여요(최소 14px).
+  (function () {
+    var groups = [['.kpis', '.kpi > .val'], ['.mgrid', '.mk > .v'], ['.hero', '.big'], ['.th-hero', '.th-hero__value']];  // 큰 숫자 칸도(12/6 센트로 길어져서)
+    function fit() {
+      groups.forEach(function (g) {
+        document.querySelectorAll(g[0]).forEach(function (box) {
+          var vs = box.querySelectorAll(g[1]), r = 1;
+          vs.forEach(function (v) { v.style.fontSize = ''; });
+          vs.forEach(function (v) { if (v.clientWidth && v.scrollWidth > v.clientWidth + 1) r = Math.min(r, v.clientWidth / v.scrollWidth); });
+          if (r < 1) vs.forEach(function (v) {
+            var f = parseFloat(getComputedStyle(v).fontSize);
+            v.style.fontSize = Math.max(14, Math.floor(f * r * 0.98 * 10) / 10) + 'px';
+          });
+        });
+      });
+    }
+    var t; fit();
+    addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 80); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+  })();
+</script>
+
+
+
+
+
+<nav class="ctabbar" aria-label="아래 메뉴">
+  <a href="/store-report/demo/cafe/ko/index.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h6V4H4zM14 20h6V11h-6zM4 20h6v-4H4zM14 7h6V4h-6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>개요</span></a>
+  <a href="/store-report/demo/cafe/ko/pnl.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>손익</span></a>
+  <a href="/store-report/demo/cafe/ko/menu.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v4a7 7 0 0 1-14 0zM9 20h6M12 15v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>메뉴</span></a>
+  <details class="ctab-more">
+    <summary aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="19" cy="12" r="2" fill="currentColor"/></svg><span>더 보기</span></summary>
+    <div class="ctab-sheet">
+      
+      <a href="/store-report/demo/cafe/ko/waste.html">생산·폐기</a>
+      
+      <a href="/store-report/demo/cafe/ko/inventory.html">재고·매입</a>
+      
+      <a href="/store-report/demo/cafe/ko/labor.html">인력</a>
+      
+      <a href="/store-report/demo/cafe/ko/payroll.html">급여</a>
+      
+      <a href="/store-report/demo/cafe/ko/seasonal.html" aria-current="page">시즌·스페셜</a>
+      
+      <a href="#" data-demo-off="1">날씨·단골</a>
+      
+      <a href="/store-report/demo/cafe/ko/trends.html">추세</a>
+      
+      <a href="#" data-demo-off="1">맞춤 리포트</a>
+      
+      <a href="#" data-demo-off="1">자동 리포트</a>
+      
+      <a href="#" data-demo-off="1">설정</a>
+      
+      <hr>
+      <a href="#" data-demo-off="1">📱 휴대폰 화면</a>
+      <button type="button" class="themesw" onclick="window.print()">🖨 인쇄</button>
+      <button type="button" class="themesw" onclick="toggleTheme()"><span class="to-dark">🌙 어두운 화면</span><span class="to-light">☀️ 밝은 화면</span></button>
+      
+      <div class="ctab-lang">
+<span class="langsw3" title="Language"><b class="langsw">한국어</b><a class="langsw" href="/store-report/demo/cafe/en/seasonal--this_week.html" lang="en">EN</a><a class="langsw" href="#" data-demo-off="1" data-demo-hide="1" lang="vi">VI</a></span></div>
+    </div>
+  </details>
+</nav>
+<script>
+(function () {  // 더 보기: 밖을 누르거나 Esc 면 닫기
+  var d = document.querySelector('details.ctab-more'); if (!d) return;
+  document.addEventListener('click', function (e) { if (d.open && !d.contains(e.target)) d.open = false; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') d.open = false; });
+  if (typeof window.toggleTheme !== 'function') window.toggleTheme = function () {
+    var r = document.documentElement, dark = r.getAttribute('data-theme') !== 'dark';
+    if (dark) r.setAttribute('data-theme', 'dark'); else r.removeAttribute('data-theme');
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  };
+})();
+</script>
+
+
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-bands.css">
+<link rel="stylesheet" href="/store-report/demo/static/store-report-cafe-d1.css">
+<script>
+  // 위 메뉴 한 줄 지키기: 자리가 모자라면 끝 메뉴부터 '더 보기' 맨 위로 옮기고, 넓어지면 되돌려요.
+  // 글자 폭이 다 정해진 뒤(모든 CSS 다음)여야 해서 맨 아래에 있어요.
+  (function () {
+    var n = document.querySelector('.onerow nav.main'), d = document.querySelector('.onerow details.more');
+    if (!n || !d) return;
+    var items = [].slice.call(n.children), menu = d.querySelector('.menu'), sum = d.querySelector('summary'),
+        sumOn = sum.classList.contains('on'), last = 0;
+    function fit() {
+      items.forEach(function (a) { a.classList.remove('fit'); n.appendChild(a); });
+      sum.classList.toggle('on', sumOn);
+      if (window.innerWidth <= 640) return;
+      for (var i = items.length - 1; i > 0 && n.scrollWidth > n.clientWidth; i--) {
+        items[i].classList.add('fit');
+        menu.insertBefore(items[i], menu.firstChild);
+        if (items[i].classList.contains('on')) sum.classList.add('on');  // 지금 보는 화면이 안에 있으면 '더 보기'에 표시
+      }
+    }
+    fit();
+    window.addEventListener('load', fit);
+    window.addEventListener('resize', function () { if (window.innerWidth !== last) { last = window.innerWidth; fit(); } });
+  })();
+</script>
+</body>
+</html>
