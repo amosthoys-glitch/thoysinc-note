@@ -150,12 +150,30 @@ function parseColumn(file) {
 	if (firstStop > 40) excerpt = excerpt.slice(0, firstStop + 1);
 	if (excerpt.length > 110) excerpt = excerpt.slice(0, 108).trimEnd() + '…';
 
+	// 검색 설명(seoDescription): Bing은 150~160자를 권해요(2026-12-19 Bing SEO 보고서).
+	// 본문 문장을 앞에서부터 165자 안에서 이어 붙이고, 그래도 짧으면 다음 문장을 잘라 채웁니다.
+	const sentences = body
+		.filter((p) => !p.style.startsWith('Heading'))
+		.flatMap((p) => p.text.match(/[^.?!]+[.?!]+["”’']?/g) || [p.text])
+		.map((t) => t.trim())
+		.filter(Boolean);
+	let seoDescription = '';
+	for (const t of sentences) {
+		const next = seoDescription ? `${seoDescription} ${t}` : t;
+		if (next.length > 165) {
+			if (seoDescription.length < 150) seoDescription = next.slice(0, 158).trimEnd() + '…';
+			break;
+		}
+		seoDescription = next;
+	}
+
 	return {
 		series: series.name,
 		episode,
 		date,
 		title: titlePara.text,
 		excerpt,
+		seoDescription,
 		slug: `column-${String(series.offset + episode).padStart(2, '0')}`,
 		markdown: lines.join('\n\n') + '\n',
 	};
@@ -210,6 +228,7 @@ for (const file of files) {
 		'---',
 		`title: ${yaml(parsed.title)}`,
 		`excerpt: ${yaml(parsed.excerpt)}`,
+		`seoDescription: ${yaml(parsed.seoDescription)}`,
 		"cat: 'retirement'",
 		`date: '${parsed.date}'`,
 		"read: '4분'",
