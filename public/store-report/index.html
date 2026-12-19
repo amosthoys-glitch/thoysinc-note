@@ -97,6 +97,10 @@ h2{font-size:var(--srs-h2);line-height:1.35;font-weight:800;margin-bottom:12px}
 .plan h3 .p small{font:600 15px var(--f-body);color:var(--ink2)}
 .plan ul{margin:0;padding-left:20px;font-size:16px;line-height:1.65}
 .plan .small{font-size:14.5px;color:var(--ink2);margin-top:10px}
+/* 여러 매장 한 줄(12/19 참모실, 사용자 "광고에는 그 점을 강조") — 지금은 매장마다 리포트, 묶어 보기는 준비 중 */
+.multi{margin-top:14px;padding:16px 18px;border-color:var(--acc)}
+.multi p{margin:0;font-size:16.5px;line-height:1.55}
+.multi a{font-weight:800;color:var(--acc)}
 .ex{border:1.5px solid var(--cardline);border-left:6px solid var(--acc);border-radius:0 12px 12px 0;padding:10px 14px;margin:10px 0;background:#fff}
 .checks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
 .checks li{display:grid;grid-template-columns:28px 1fr;gap:6px;font-weight:600}
@@ -264,6 +268,9 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
         <p class="small" data-t="plan-small">처음 설치 $199(한 번) · 가게 전용 서버 약 $14/월은 사장님 카드로 DigitalOcean에 직접 · 사용료는 Zelle·현금·체크로 받아요 · 기간·환불·세금은 상담 뒤 정해요 · Clover 요금제는 그대로예요</p>
       </div>
     </div>
+    <div class="card multi">
+      <p><b data-t="multi-h">매장이 여러 곳이세요?</b> <span data-t="multi-p">매장마다 리포트를 만들어 드리고, 여러 매장을 한 화면에서 비교하는 기능도 준비하고 있어요. 먼저 문의 주시면 맞춰 드려요.</span> <a href="#demo" data-t="multi-cta" data-track="multi_store">문의하기 →</a></p>
+    </div>
   </div>
 </section>
 
@@ -306,6 +313,12 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
           <option value="dessert" data-t="o-dessert">디저트·베이커리</option>
           <option value="retail" data-t="o-retail">소매점</option>
           <option value="other" data-t="o-other">기타</option>
+        </select></label>
+      <label for="f-count"><span data-t="l-count">매장 수</span>
+        <select id="f-count" name="store_count">
+          <option value="1" data-t="o-c1">1곳</option>
+          <option value="2-3" data-t="o-c2">2~3곳</option>
+          <option value="4+" data-t="o-c4">4곳 이상</option>
         </select></label>
       <label for="f-clover"><span data-t="l-clover">Clover POS를 쓰고 계세요?</span>
         <select id="f-clover" name="uses_clover">
@@ -429,7 +442,9 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       "f-sms":"You can also text: <a href=\"sms:+14807200114\">(480) 720-0114</a> · <a href=\"mailto:info@thoysinc.com\">info@thoysinc.com</a>",
       "f-other":"Another kind of business? Just ask.",
       "l-store":"Store name", "l-name":"Your name", "l-email":"Email", "l-phone":"Phone", "l-opt":"(optional)", "l-type":"Business type", "l-clover":"Do you use Clover POS?",
-      "o-rest":"Restaurant", "o-cafe":"Café", "o-dessert":"Dessert · bakery", "o-retail":"Retail", "o-other":"Other", "o-yes":"Yes", "o-no":"No", "o-unsure":"Not sure",
+      "o-rest":"Restaurant", "o-cafe":"Café", "o-dessert":"Dessert · bakery", "o-retail":"Retail", "o-other":"Other",
+      "multi-h":"More than one store?", "multi-p":"We set up a report for each store, and we're building a way to compare several stores on one screen. Ask us first and we'll set it up around you.", "multi-cta":"Ask us →",
+      "l-count":"Number of stores", "o-c1":"1", "o-c2":"2–3", "o-c4":"4 or more", "o-yes":"Yes", "o-no":"No", "o-unsure":"Not sure",
       "l-when":"Best time to reach you", "l-msg":"Message", "ph-when":"e.g. weekdays 2–4 pm", "ph-msg":"Store location, questions, etc.",
       "f-send":"Send demo request", "f-privacy":"We use this only to contact you about the demo. We never sell it or use it for ads.",
       "st-need":"Please fill in store name, your name and a valid email.", "st-sending":"Sending…", "st-ok":"Thank you. Your request has been sent; we'll contact you soon.", "st-err":"Sending failed. Please try again in a moment.",
@@ -484,7 +499,10 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       "f-sms":"Nhắn tin cũng được: <a href=\"sms:+14807200114\">(480) 720-0114</a> · <a href=\"mailto:info@thoysinc.com\">info@thoysinc.com</a>",
       "f-other":"Loại hình kinh doanh khác? Xin cứ hỏi.",
       "l-store":"Tên quán", "l-name":"Họ tên", "l-email":"Email", "l-phone":"Điện thoại", "l-opt":"(không bắt buộc)", "l-type":"Loại hình", "l-clover":"Quán có dùng Clover POS không?",
-      "o-rest":"Quán ăn", "o-cafe":"Quán cà phê", "o-dessert":"Bánh ngọt · tiệm bánh", "o-retail":"Retail", "o-other":"Khác", "o-yes":"Đang dùng", "o-no":"Không dùng", "o-unsure":"Không rõ",
+      "o-rest":"Quán ăn", "o-cafe":"Quán cà phê", "o-dessert":"Bánh ngọt · tiệm bánh", "o-retail":"Retail", "o-other":"Khác",
+      /* 여러 매장 줄·매장 수 칸 vi는 감수 전이라 영어 */
+      "multi-h":"More than one store?", "multi-p":"We set up a report for each store, and we're building a way to compare several stores on one screen. Ask us first and we'll set it up around you.", "multi-cta":"Ask us →",
+      "l-count":"Number of stores", "o-c1":"1", "o-c2":"2–3", "o-c4":"4 or more", "o-yes":"Đang dùng", "o-no":"Không dùng", "o-unsure":"Không rõ",
       "l-when":"Thời gian tiện liên lạc", "l-msg":"Lời nhắn", "ph-when":"VD: ngày thường 2–4 giờ chiều", "ph-msg":"Địa chỉ quán, câu hỏi…",
       "f-send":"Gửi đăng ký xem thử", "f-privacy":"Thông tin chỉ dùng để liên hệ về buổi xem thử, không bán và không dùng cho quảng cáo.",
       "st-need":"Vui lòng nhập tên quán, họ tên và email hợp lệ.", "st-sending":"Đang gửi…", "st-ok":"Cảm ơn bạn. Đăng ký đã được gửi, chúng tôi sẽ sớm liên hệ.", "st-err":"Gửi không thành công. Vui lòng thử lại sau ít phút.",
@@ -559,7 +577,7 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       subject: '[Store Report] 시연 신청: ' + f.store.value.trim(),
       from_name: 'Store Report 사이트',
       store: f.store.value.trim(), name: f.name.value.trim(), email: f.email.value.trim(),
-      phone: f.phone.value.trim(), business_type: f.business_type.value, uses_clover: f.uses_clover.value,
+      phone: f.phone.value.trim(), business_type: f.business_type.value, store_count: f.store_count.value, uses_clover: f.uses_clover.value,
       best_time: f.best_time.value.trim(), message: f.message.value.trim(), page_language: cur,
       source: window.srSource || '(none)',
       botcheck: f.botcheck.checked
@@ -567,7 +585,7 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
     btn.disabled = true; say('st-sending');
     fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
       .then(function(r){ return r.json().catch(function(){ return {}; }); })
-      .then(function(j){ if (j && j.success) { form.reset(); say('st-ok', 'ok'); if (window.srTrack) srTrack.event('demo_request_sent', { business_type: data.business_type, uses_clover: data.uses_clover }); } else { say('st-err', 'err'); } })
+      .then(function(j){ if (j && j.success) { form.reset(); say('st-ok', 'ok'); if (window.srTrack) srTrack.event('demo_request_sent', { business_type: data.business_type, store_count: data.store_count, uses_clover: data.uses_clover }); } else { say('st-err', 'err'); } })
       .catch(function(){ say('st-err', 'err'); })
       .then(function(){ btn.disabled = false; });
   });
