@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0 # IndexNow 단계가 이번 푸시에서 바뀐 페이지를 찾을 수 있게
       - uses: actions/setup-node@v5
         with:
           node-version: 22
@@ -62,3 +64,27 @@ jobs:
           done
           echo '배포가 라이브에 반영되지 않았습니다. 위 static-web-apps-deploy 로그를 확인하세요.'
           exit 1
+
+      # 이번 푸시에서 바뀐 페이지만 Bing·Naver 등에 알립니다(IndexNow, 2026-12-19 참모실 — 12/8 뒤로 www 알림이 없었음).
+      # 실패해도 배포는 그대로 성공 처리합니다. 체험판(/demo/)은 noindex 라 보내지 않습니다.
+      - name: IndexNow 제출
+        if: github.event_name == 'push'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE=HEAD~1; fi
+          W=https://www.thoysinc.com
+          URLS=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- src/content/notes src/pages public \
+            | grep -v '/demo/' \
+            | sed -n \
+              -e "s#^src/content/notes/ko/\(.*\)\.mdx\?\$#$W/\1/#p" \
+              -e "s#^src/content/notes/en/\(.*\)\.mdx\?\$#$W/en/\1/#p" \
+              -e "s#^src/pages/en/index\.astro\$#$W/en/#p" \
+              -e "s#^src/pages/index\.astro\$#$W/#p" \
+              -e "s#^src/pages/en/\([a-z0-9-]*\)\.astro\$#$W/en/\1/#p" \
+              -e "s#^src/pages/\([a-z0-9-]*\)\.astro\$#$W/\1/#p" \
+              -e "s#^public/\(.*/\)index\.html\$#$W/\1#p" \
+            | sort -u)
+          echo "바뀐 페이지: $URLS"
+          if [ -n "$URLS" ]; then node scripts/indexnow.mjs www.thoysinc.com $URLS; fi
