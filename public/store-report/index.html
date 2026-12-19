@@ -71,6 +71,7 @@ html:not([lang="ko"]) .hero h1{font-size:var(--srs-h1-long);letter-spacing:-.01e
 .refresh{display:inline-block;margin-top:10px;padding:2px 10px;border-radius:999px;border:1.5px solid var(--line);font-size:14.5px;font-weight:700;color:var(--ink2)}
 .sub{margin-top:12px;color:var(--ink2)}
 .price{margin-top:14px;font-size:15.5px;font-weight:700;color:var(--ink2)}
+.multi-hero{display:inline-block;margin-top:8px;font-size:15.5px;font-weight:800;color:var(--acc);text-decoration:underline;text-underline-offset:3px;line-height:1.45}
 .price b{color:var(--ink);font-weight:800}
 .price .it{white-space:nowrap}
 .under{margin-top:10px;font-size:var(--srs-text-sm);color:var(--ink2);line-height:1.55}
@@ -197,6 +198,7 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       <span class="refresh">↻ <span data-t="refresh">매시간 새로</span></span>
       <p class="sub" data-t="sub">쓰시던 Clover 기록을 읽기만 해서 새는 곳을 한 화면으로 보여 드려요. 임대료 같은 고정비를 넣으시면 이번 달 남는 돈까지 나와요. 가격·상품·결제는 건드리지 않아요.</p>
       <p class="price" data-t="price"><span class="it">카페·일반 가게 월 <b>$59</b> ·</span> <span class="it">음식점 월 <b>$99</b> ·</span> <span class="it">처음 설치 <b>$199</b>(한 번)</span></p>
+      <a class="multi-hero" href="#multi" data-t="multi-hero" data-track="hero_multi">매장이 여러 곳이어도 — 매장마다 리포트, 여러 매장 한 화면 비교는 준비 중 →</a>
       <div class="btns">
         <a class="btn pri" href="#demo" data-t="demo" data-track="hero_demo">무료 시연 신청</a>
         <a class="btn" href="#price" data-t="see">가격 보기</a>
@@ -268,7 +270,7 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
         <p class="small" data-t="plan-small">처음 설치 $199(한 번) · 가게 전용 서버 약 $14/월은 사장님 카드로 DigitalOcean에 직접 · 사용료는 Zelle·현금·체크로 받아요 · 기간·환불·세금은 상담 뒤 정해요 · Clover 요금제는 그대로예요</p>
       </div>
     </div>
-    <div class="card multi">
+    <div class="card multi" id="multi">
       <p><b data-t="multi-h">매장이 여러 곳이세요?</b> <span data-t="multi-p">매장마다 리포트를 만들어 드리고, 여러 매장을 한 화면에서 비교하는 기능도 준비하고 있어요. 먼저 문의 주시면 맞춰 드려요.</span> <a href="#demo" data-t="multi-cta" data-track="multi_store">문의하기 →</a></p>
     </div>
   </div>
@@ -299,7 +301,7 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       <h2 data-t="f-h2">우리 가게 숫자로 보고 싶으시면</h2>
       <p class="sub" data-t="f-p">아래 신청서를 보내 주시면 직접 연락드려 시간을 잡을게요.</p>
       <p class="contact" data-t="f-sms">문자도 돼요: <a href="sms:+14807200114">(480) 720-0114</a> · <a href="mailto:info@thoysinc.com">info@thoysinc.com</a></p>
-      <p class="other" data-t="f-other">다른 업종은 문의해 주세요.</p>
+      <p class="other" data-t="f-other">매장이 여러 곳이면 신청서의 매장 수 칸에 골라 주세요.</p>
     </div>
     <form class="card demo" id="demo-form" novalidate>
       <label for="f-store"><span data-t="l-store">매장 이름</span><input id="f-store" name="store" required autocomplete="organization"></label>
@@ -440,10 +442,10 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       "f-h2":"Want to see it with your store's numbers?",
       "f-p":"Send the form below and we'll contact you to set a time.",
       "f-sms":"You can also text: <a href=\"sms:+14807200114\">(480) 720-0114</a> · <a href=\"mailto:info@thoysinc.com\">info@thoysinc.com</a>",
-      "f-other":"Another kind of business? Just ask.",
+      "f-other":"Several stores? Pick the number in the form.",
       "l-store":"Store name", "l-name":"Your name", "l-email":"Email", "l-phone":"Phone", "l-opt":"(optional)", "l-type":"Business type", "l-clover":"Do you use Clover POS?",
       "o-rest":"Restaurant", "o-cafe":"Café", "o-dessert":"Dessert · bakery", "o-retail":"Retail", "o-other":"Other",
-      "multi-h":"More than one store?", "multi-p":"We set up a report for each store, and we're building a way to compare several stores on one screen. Ask us first and we'll set it up around you.", "multi-cta":"Ask us →",
+      "multi-hero":"More than one store? A report for each — compare-all coming soon →", "multi-h":"More than one store?", "multi-p":"We set up a report for each store, and we're building a way to compare several stores on one screen. Ask us first and we'll set it up around you.", "multi-cta":"Ask us →",
       "l-count":"Number of stores", "o-c1":"1", "o-c2":"2–3", "o-c4":"4 or more", "o-yes":"Yes", "o-no":"No", "o-unsure":"Not sure",
       "l-when":"Best time to reach you", "l-msg":"Message", "ph-when":"e.g. weekdays 2–4 pm", "ph-msg":"Store location, questions, etc.",
       "f-send":"Send demo request", "f-privacy":"We use this only to contact you about the demo. We never sell it or use it for ads.",
@@ -501,7 +503,7 @@ footer.tf[data-site="www-store-report"]{padding-bottom:calc(var(--srs-sticky-h) 
       "l-store":"Tên quán", "l-name":"Họ tên", "l-email":"Email", "l-phone":"Điện thoại", "l-opt":"(không bắt buộc)", "l-type":"Loại hình", "l-clover":"Quán có dùng Clover POS không?",
       "o-rest":"Quán ăn", "o-cafe":"Quán cà phê", "o-dessert":"Bánh ngọt · tiệm bánh", "o-retail":"Retail", "o-other":"Khác",
       /* 여러 매장 줄·매장 수 칸 vi는 감수 전이라 영어 */
-      "multi-h":"More than one store?", "multi-p":"We set up a report for each store, and we're building a way to compare several stores on one screen. Ask us first and we'll set it up around you.", "multi-cta":"Ask us →",
+      "multi-hero":"More than one store? A report for each — compare-all coming soon →", "multi-h":"More than one store?", "multi-p":"We set up a report for each store, and we're building a way to compare several stores on one screen. Ask us first and we'll set it up around you.", "multi-cta":"Ask us →",
       "l-count":"Number of stores", "o-c1":"1", "o-c2":"2–3", "o-c4":"4 or more", "o-yes":"Đang dùng", "o-no":"Không dùng", "o-unsure":"Không rõ",
       "l-when":"Thời gian tiện liên lạc", "l-msg":"Lời nhắn", "ph-when":"VD: ngày thường 2–4 giờ chiều", "ph-msg":"Địa chỉ quán, câu hỏi…",
       "f-send":"Gửi đăng ký xem thử", "f-privacy":"Thông tin chỉ dùng để liên hệ về buổi xem thử, không bán và không dùng cho quảng cáo.",
