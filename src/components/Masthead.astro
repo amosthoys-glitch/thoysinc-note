@@ -14,6 +14,8 @@ interface Props {
 }
 const { lang, altHref, compact = false } = Astro.props;
 const s = SITE[lang];
+// 개인정보 쪽은 본문에 h1이 따로 있어서 이 줄은 문단으로 둬요(쪽마다 h1 하나).
+const T = /\/privacy\/?$/.test(Astro.url.pathname) ? 'p' : 'h1';
 ---
 
 <header class:list={["masthead", { compact }]}>
@@ -22,7 +24,7 @@ const s = SITE[lang];
 		{!compact && (
 		<div class="mh-body">
 			<div class="eyebrow">{s.eyebrow}</div>
-			<h1>{s.title}</h1>
+			<T class="mh-title">{s.title}</T>
 			<p class="lede">{s.lede}</p>
 			<div class="credential">
 				{s.cred.map((c) => <span set:html={c} />)}

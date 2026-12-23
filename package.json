@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/package-swa.mjs",
+    "build": "astro build && node scripts/check-seo.mjs && node scripts/package-swa.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "check": "astro check",

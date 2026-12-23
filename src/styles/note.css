@@ -106,7 +106,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .mh-body { padding-top: 58px; max-width: 20em; }
 .mh-body .eyebrow { color: var(--seal); }
-.masthead h1 {
+.masthead h1, .masthead p.mh-title {
   font-family: "Pretendard", var(--sans-sys); font-weight: 700; font-size: clamp(36px, 6.4vw, 60px);
   line-height: 1.06; letter-spacing: -.038em; margin: 16px 0 18px; text-wrap: balance;
 }
