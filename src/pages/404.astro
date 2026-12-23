@@ -21,6 +21,42 @@ import { href } from '../lib/urls';
 		<a href={href('ko', 'glossary')}>용어 사전</a>
 	</p>
 
+	<div id="near" hidden>
+		<p id="near-label"></p>
+		<ul id="near-list"></ul>
+	</div>
+	{/* 줄여 보인 주소("/some-post...")나 뒤에 글자가 붙은 주소를 맞는 글로 이어 줍니다. */}
+	<script is:inline>
+		(async function () {
+			let path = location.pathname;
+			try { path = decodeURIComponent(path); } catch (e) {}
+			const cut = ((path.toLowerCase().match(/^\/[a-z0-9/-]*/) || [''])[0]).replace(/[/-]+$/, '');
+			const en = /^\/en(\/|$)/.test(cut);
+			if (cut.replace(/^\/en(\/|$)/, '/').length < 5) return;
+			let pages = [];
+			try {
+				const xml = await (await fetch('/sitemap-0.xml')).text();
+				pages = [...xml.matchAll(/<loc>https?:\/\/[^/<]+([^<]*)<\/loc>/g)].map((m) => m[1]);
+			} catch (e) { return; }
+			const go = (p) => location.replace(p + location.search + location.hash);
+			const exact = pages.find((p) => p.replace(/\/$/, '') === cut);
+			if (exact && exact !== path) return go(exact);
+			const near = pages.filter((p) => p.startsWith(cut) && /^\/en\//.test(p) === en);
+			if (near.length === 1) return go(near[0]);
+			if (near.length < 2 || near.length > 6) return;
+			document.getElementById('near-label').textContent = en ? 'Were you looking for one of these?' : '혹시 이 글을 찾으셨나요?';
+			for (const p of near) {
+				const a = document.createElement('a');
+				a.href = p;
+				a.textContent = p.replace(/^\/(en\/)?|\/$/g, '').replace(/-/g, ' ');
+				const li = document.createElement('li');
+				li.append(a);
+				document.getElementById('near-list').append(li);
+			}
+			document.getElementById('near').hidden = false;
+		})();
+	</script>
+
 	<style>
 		.lede {
 			max-width: 52ch;
