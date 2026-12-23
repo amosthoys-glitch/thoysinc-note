@@ -181,3 +181,13 @@ footer.tf .tf-pw img { width: 14px; height: 14px; }
 @media (max-width:860px){.c5 .vis{margin-top:8px}.mz{font-size:16px}.mq{min-height:56px;font-size:20px}.mtree{margin-left:24px}.mtree ul{margin-left:16px}.mtree li{padding-left:22px}.mtree li::after{width:22px;top:34px}.mtree li:last-child::before{height:35px}.mtree li>span{padding:10px 14px}}
 .mtree .g1{--c:#8A4123}.mtree .g2{--c:#185C56}
 .c5 .cta{background:#FAF3EA;color:#2A2420}
+/* 마지막 장(12/23 사용자 "화면이 올라가다 멈춘것처럼"): PC에서는 바닥글도 카드 한 장으로 화면을 채워요 → 끝까지 내려도 앞 카드가 반쯤 잘려 보이지 않아요. 휴대폰·폴드(860 이하)는 그대로 */
+@media (max-width:860px){.endcard br.pc{display:none}}
+@media (min-width:861px){
+  .endcard{min-height:calc(100svh - 24px);margin:0 12px 12px;border-radius:28px;overflow:hidden;overflow:clip;background:#2A2420;display:flex;flex-direction:column;padding:clamp(88px,10vh,120px) clamp(24px,5vw,80px) clamp(24px,4vh,48px)}
+  .endcard .money{padding:0}.endcard .money p{max-width:none;margin:0;padding-bottom:22px;border-color:rgba(250,243,234,.18);color:#DCD0C2}.endcard .money b{color:#FAF3EA}
+  .endcard footer.tf{flex:1;display:flex;margin:0;padding:clamp(28px,5vh,64px) 0 0}
+  .endcard footer.tf .tf-in{flex:1;max-width:none;margin:0;grid-template-rows:1fr auto}
+  .endcard footer.tf .tf-lead{font:300 clamp(28px,2.6vw,52px)/1.35 var(--sans);letter-spacing:-.025em;max-width:20em;text-wrap:balance}.endcard .nw{white-space:nowrap}
+  .endcard footer.tf .tf-note{gap:20px;max-width:none}.endcard footer.tf .tf-note,.endcard footer.tf .tf-nav{align-content:center}
+}
