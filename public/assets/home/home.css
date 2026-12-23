@@ -191,3 +191,8 @@ footer.tf .tf-pw img { width: 14px; height: 14px; }
   .endcard footer.tf .tf-lead{font:300 clamp(28px,2.6vw,52px)/1.35 var(--sans);letter-spacing:-.025em;max-width:20em;text-wrap:balance}.endcard .nw{white-space:nowrap}
   .endcard footer.tf .tf-note{gap:20px;max-width:none}.endcard footer.tf .tf-note,.endcard footer.tf .tf-nav{align-content:center}
 }
+/* 첫 화면 제목 세 줄(12/23 문구 통일) — 줄마다 한 줄로 들어가게 */
+.c0 h1.disp{font-size:clamp(34px,min(6.2vw,12.4svh),100px);line-height:1.14;word-break:keep-all}
+@media (max-width:860px){.c0 h1.disp{font-size:clamp(31px,9.6vw,64px)}}
+/* picture 안 source들이 빈 줄로 잡혀 위에 200px 빈칸이 생기던 것 */
+.c0{row-gap:0}

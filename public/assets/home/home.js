@@ -8,7 +8,7 @@ else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.is
 var dots=document.querySelectorAll('.dots a'),cards=[].slice.call(document.querySelectorAll('.card'));
 if('IntersectionObserver' in window){var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=cards.indexOf(e.target);dots.forEach(function(d,k){d.classList.toggle('on',k===i);});}});},{rootMargin:'-40% 0px -55% 0px'});cards.forEach(function(c){so.observe(c);});}})();
 // 2) 마감 D-숫자를 여는 날(애리조나) 기준으로 다시 계산 — 당일 '오늘 마감', 지난 마감은 빠져요. 시험: ?today=2026-12-31
-(function(){var W={"ko":{"today":"오늘 마감","big":"오늘","none":"지금 가까운 마감은 없어요. 새 글에서 알려 드릴게요."},"en":{"today":"Due today","big":"Today","none":"No deadlines coming up right now. New articles will flag the next one."}},w=W[document.documentElement.lang]||W.ko;
+(function(){var W={"ko":{"today":"오늘 마감","big":"오늘","none":"지금 가까운 마감은 없어요. 새로 나오면 여기에 적어요."},"en":{"today":"Due today","big":"Today","none":"No deadlines coming up right now. New articles will flag the next one."}},w=W[document.documentElement.lang]||W.ko;
 var t=new URLSearchParams(location.search).get('today')||new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix'}).format(new Date()),T=Date.parse(t),first=null;
 document.querySelectorAll('li[data-due]').forEach(function(li){var n=Math.round((Date.parse(li.getAttribute('data-due'))-T)/864e5);if(n<0){li.parentNode.removeChild(li);return;}li.querySelector('b').textContent=n===0?w.today:'D-'+n;li.classList.toggle('today',n===0);if(!first)first=[n,li];});
 var tear=document.querySelector('.tear');
