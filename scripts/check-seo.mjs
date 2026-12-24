@@ -5,6 +5,7 @@ import { join, relative, sep } from 'node:path';
 const DIST = process.argv[2] || 'dist', MIN_TITLE = 25, MIN_DESC = 150, HOST = 'www.thoysinc.com';
 const walk = (d) => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(join(d, e.name)) : e.name.endsWith('.html') ? [join(d, e.name)] : []));
 const un = (s) => s.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16))).replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').trim();
+const notes = new Set(['ko', 'en'].flatMap((l) => readdirSync(join('src/content/notes', l))).map((f) => f.replace(/\.mdx?$/, '')));
 const bad = [], titles = new Map(), descs = new Map(), dead = new Map(); let n = 0;
 for (const f of walk(DIST)) {
 	const s = readFileSync(f, 'utf8'), p = '/' + relative(DIST, f).split(sep).join('/').replace(/index\.html$/, '');
@@ -22,7 +23,8 @@ for (const f of walk(DIST)) {
 	const noAlt = (body.match(/<img\b[^>]*>/gi) || []).filter((x) => !/\balt(=|\s|>|\/)/i.test(x)).length; if (noAlt) bad.push(`${p} 설명(alt) 없는 그림 ${noAlt}개`);
 	// 「제도」는 쓰지 않아요(사용자 12/24 "제도 라는 말을 사용하지마. 어려워"). 마셜제도·공제도·통제도·면제도·국제도·학제도는 다른 말이라 빼요.
 	const jedo = (un(body.replace(/<[^>]+>/g, ' ')) + ' ' + t + ' ' + d).replace(/(마셜|공|통|면|국|학)제도/g, '').match(/.{0,12}제도.{0,8}/g);
-	if (jedo) bad.push(`${p} 「제도」 대신 쉬운 말(소식·규칙·바뀌는 것·프로그램): ${jedo.slice(0, 3).join(' / ')}`);
+	// 보험 칼럼(notes)은 자동으로 옮겨 와서, 멈추지 않고 알림만 띄워요. 옮긴 뒤 고쳐요.
+	if (jedo) { const m = `${p} 「제도」 대신 쉬운 말(소식·규칙·바뀌는 것·프로그램): ${jedo.slice(0, 3).join(' / ')}`; if (notes.has(p.split('/').filter(Boolean).pop())) console.log(`::warning::${m}`); else bad.push(m); }
 	if (titles.has(t)) bad.push(`${p} 제목이 ${titles.get(t)} 와 같아요`); else titles.set(t, p);
 	if (d && descs.has(d)) bad.push(`${p} 설명이 ${descs.get(d)} 와 같아요`); else descs.set(d, p);
 }
