@@ -107,7 +107,7 @@ export const GLOSSARY: Record<"ko" | "en", Record<string, GlossEntry>> = {
 		},
 		"1035 교환": {
 			"alt": "1035 Exchange",
-			"def": "기존 보험·연금 계약을 세금 없이 새 계약으로 옮기는 제도. 해지수수료는 별개로 발생할 수 있습니다."
+			"def": "기존 보험·연금 계약을 세금 없이 새 계약으로 옮기는 방법. 해지수수료는 별개로 발생할 수 있습니다."
 		},
 		"401(k)": {
 			"alt": "401(k)",
@@ -151,7 +151,7 @@ export const GLOSSARY: Record<"ko" | "en", Record<string, GlossEntry>> = {
 		},
 		"카페테리아 플랜": {
 			"alt": "Section 125 Plan",
-			"def": "직원이 부담하는 보험료를 세전 급여에서 공제하도록 하는 제도. 직원의 과세 소득과 회사의 급여세가 함께 줄어듭니다."
+			"def": "직원이 부담하는 보험료를 세전 급여에서 공제하도록 하는 방식. 직원의 과세 소득과 회사의 급여세가 함께 줄어듭니다."
 		},
 		"162 보너스": {
 			"alt": "Executive Bonus Plan",

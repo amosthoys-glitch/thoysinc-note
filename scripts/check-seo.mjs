@@ -1,4 +1,4 @@
-// 빌드 뒤 자동 검사(postbuild). 검색에 나가는 쪽마다 제목·설명 길이, 겹침, h1, 그림 설명을 봐요. 하나라도 걸리면 빌드가 멈춰서 올라가지 않아요.
+// 빌드 뒤 자동 검사(postbuild). 검색에 나가는 쪽마다 제목·설명 길이, 겹침, h1, 그림 설명, 「제도」라는 말을 봐요. 하나라도 걸리면 빌드가 멈춰서 올라가지 않아요.
 // 까닭: 빙 "too short" 경고가 12/11, 12/19, 12/23에 새 글·새 쪽에서 다시 생겼어요. 빙 기준 설명 150자 이상, 제목은 짧다고 걸린 것이 9~16자.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -20,6 +20,9 @@ for (const f of walk(DIST)) {
 	if ([...d].length < MIN_DESC) bad.push(`${p} 설명 ${[...d].length}자(${MIN_DESC}자 이상)`);
 	const h1 = (body.match(/<h1\b/gi) || []).length; if (h1 !== 1) bad.push(`${p} h1 ${h1}개(1개여야 해요)`);
 	const noAlt = (body.match(/<img\b[^>]*>/gi) || []).filter((x) => !/\balt(=|\s|>|\/)/i.test(x)).length; if (noAlt) bad.push(`${p} 설명(alt) 없는 그림 ${noAlt}개`);
+	// 「제도」는 쓰지 않아요(사용자 12/24 "제도 라는 말을 사용하지마. 어려워"). 마셜제도·공제도·통제도·면제도·국제도·학제도는 다른 말이라 빼요.
+	const jedo = (un(body.replace(/<[^>]+>/g, ' ')) + ' ' + t + ' ' + d).replace(/(마셜|공|통|면|국|학)제도/g, '').match(/.{0,12}제도.{0,8}/g);
+	if (jedo) bad.push(`${p} 「제도」 대신 쉬운 말(소식·규칙·바뀌는 것·프로그램): ${jedo.slice(0, 3).join(' / ')}`);
 	if (titles.has(t)) bad.push(`${p} 제목이 ${titles.get(t)} 와 같아요`); else titles.set(t, p);
 	if (d && descs.has(d)) bad.push(`${p} 설명이 ${descs.get(d)} 와 같아요`); else descs.set(d, p);
 }
