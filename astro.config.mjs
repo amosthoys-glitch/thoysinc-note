@@ -26,8 +26,6 @@ export default defineConfig({
 			// public/ 의 손으로 만든 페이지는 sitemap 이 자동으로 찾지 못해 직접 넣습니다.
 			customPages: [
 				new URL(`${base.replace(/\/?$/, '/')}store-report/`, site).href,
-				new URL(`${base.replace(/\/?$/, '/')}apps/`, site).href,
-				new URL(`${base.replace(/\/?$/, '/')}en/apps/`, site).href,
 			],
 		}),
 	],

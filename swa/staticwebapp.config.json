@@ -1,4 +1,16 @@
 {
+  "routes": [
+    {
+      "route": "/apps/",
+      "redirect": "https://app.thoysinc.com/",
+      "statusCode": 301
+    },
+    {
+      "route": "/en/apps/",
+      "redirect": "https://app.thoysinc.com/en/",
+      "statusCode": 301
+    }
+  ],
   "responseOverrides": {
     "404": {
       "rewrite": "/404.html"
