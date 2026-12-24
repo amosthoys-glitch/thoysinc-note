@@ -76,7 +76,7 @@ jobs:
           if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then BEFORE=HEAD~1; fi
           W=https://www.thoysinc.com
           URLS=$(git diff --name-only --diff-filter=AM "$BEFORE" HEAD -- src/content/notes src/pages public \
-            | grep -v '/demo/' \
+            | grep -vE '/demo/|/404\.astro' \
             | sed -n \
               -e "s#^src/content/notes/ko/\(.*\)\.mdx\?\$#$W/\1/#p" \
               -e "s#^src/content/notes/en/\(.*\)\.mdx\?\$#$W/en/\1/#p" \
