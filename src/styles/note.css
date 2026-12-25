@@ -5,20 +5,21 @@
    ink & seal — 보험 증권의 시각 언어
    짙은 잉크 남색 + 각인 황동, 세리프 표제 / 산세리프 본문 / 모노 데이터
    ============================================================ */
+/* 12/25 사용자 "응, 만들어": 바탕은 토이스네와 같은 크림, 첫 화면은 짙은 남색 대신 종이 풍경, 작은 글씨는 본문 글꼴로(모노 글꼴에는 한글이 없어 점글씨로 보였어요) */
 :root {
-  --paper:      #f1efe8;
-  --surface:    #fbfaf6;
-  --rule:       #d9d5c9;
-  --rule-soft:  #e7e3d8;
-  --ink:        #16213c;
-  --ink-soft:   #4c5772;
-  --ink-faint:  #868da3;
-  --deep:       #101a30;   /* 마스트헤드 잉크 */
-  --deep-ink:   #e9e8e1;   /* 잉크 위 글자 */
+  --paper:      #f6f1e8;
+  --surface:    #fffdf8;
+  --rule:       #e3d9c8;
+  --rule-soft:  #ece4d6;
+  --ink:        #1f2a33;
+  --ink-soft:   #4a5560;
+  --ink-faint:  #5f6770;
+  --deep:       #1f2851;   /* 종이 마을 바닥과 같은 남색 */
+  --deep-ink:   #e9e8f4;
   --accent:     #27407c;
   --accent-mut: #e2e5ef;
-  --seal:       #9d6f28;   /* 황동 인장 — 용어 표시 */
-  --seal-soft:  #f3e8d2;
+  --seal:       #84521a;   /* 황동 — 작은 글씨도 읽히게 진하게 */
+  --seal-soft:  #f3e4c8;
   --shadow:     0 18px 44px rgba(16, 26, 48, .16);
   --measure:    68ch;
   --maxw:       960px;
@@ -30,7 +31,7 @@
   --sans:  var(--sans-sys);
   --head:  var(--sans-sys);
   --display: var(--head);
-  --mono:  "Cascadia Mono", Consolas, "SFMono-Regular", ui-monospace, monospace;
+  --mono:  var(--sans);  /* 이름표·날짜도 본문 글꼴 */
 }
 @media (min-width: 900px) {
   :root { --sans: "Pretendard", var(--sans-sys); --head: "Pretendard", var(--sans-sys); }
@@ -47,15 +48,6 @@ h2, h3 { font-family: var(--head); }
   --seal: #d3a75f; --seal-soft: #2c2413;
   --shadow: 0 18px 44px rgba(0, 0, 0, .55);
 }
-:root[data-theme="light"] {
-  --paper: #f1efe8; --surface: #fbfaf6; --rule: #d9d5c9; --rule-soft: #e7e3d8;
-  --ink: #16213c; --ink-soft: #4c5772; --ink-faint: #868da3;
-  --deep: #101a30; --deep-ink: #e9e8e1;
-  --accent: #27407c; --accent-mut: #e2e5ef;
-  --seal: #9d6f28; --seal-soft: #f3e8d2;
-  --shadow: 0 18px 44px rgba(16, 26, 48, .16);
-}
-
 * { box-sizing: border-box; }
 :root { color-scheme: light; }
 /* 제목은 한글 단어 중간에서 끊지 않고, 줄 길이를 고르게 나눠요(디자인 1단계). */
@@ -76,60 +68,42 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .eyebrow {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .18em;
-  text-transform: uppercase; color: var(--ink-faint);
+  font-family: var(--mono); font-size: 14px; letter-spacing: .01em;
+  color: var(--ink-faint);
 }
 
-/* ---------- masthead ---------------------------------------- */
-.masthead { position: relative; background: var(--deep); color: var(--deep-ink); overflow: hidden; }
-.masthead canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.masthead::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(100deg, var(--deep) 24%, color-mix(in srgb, var(--deep) 55%, transparent) 62%, transparent 100%);
-  pointer-events: none;
+/* ---------- masthead: 종이 풍경(어디로 갈지 묻는 이정표와 집) ---- */
+.masthead { padding: 0 12px; }
+.mh-panel {
+  position: relative; max-width: 1400px; margin: 0 auto; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(#dfeaf1, #fbe9d3 78%); color: var(--ink);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end;
 }
-.masthead .inner {
-  position: relative; z-index: 2; max-width: var(--maxw); margin: 0 auto;
-  padding: 30px 28px 46px;
-}
-/* 글 페이지: 로고와 언어 버튼 한 줄만 */
-.masthead.compact .inner { padding-top: 16px; padding-bottom: 16px; }
-.mh-top { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-.mh-mark { display: flex; align-items: center; gap: 11px; }
-.seal-dot {
-  width: 26px; height: 26px; border-radius: 50%;
-  border: 1px solid color-mix(in srgb, var(--seal) 75%, transparent);
-  display: grid; place-items: center; font-family: var(--mono); font-size: 10.5px;
-  color: var(--seal); letter-spacing: .04em;
-}
-.mh-mark .name { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: color-mix(in srgb, var(--deep-ink) 78%, transparent); }
-
-.mh-body { padding-top: 58px; max-width: 20em; }
-.mh-body .eyebrow { color: var(--seal); }
+.mh-body { align-self: center; padding: 56px 0 84px 56px; position: relative; z-index: 2; }
+.mh-body .eyebrow { color: var(--seal); font-size: 15px; font-weight: 700; }
 .masthead h1, .masthead p.mh-title {
-  font-family: "Pretendard", var(--sans-sys); font-weight: 700; font-size: clamp(36px, 6.4vw, 60px);
-  line-height: 1.06; letter-spacing: -.038em; margin: 16px 0 18px; text-wrap: balance;
+  font-family: "Pretendard", var(--sans-sys); font-weight: 700; font-size: clamp(32px, 4.3vw, 52px);
+  line-height: 1.14; letter-spacing: -.036em; margin: 12px 0 16px; text-wrap: balance;
 }
-.masthead .lede { margin: 0; font-size: 16px; line-height: 1.7; color: color-mix(in srgb, var(--deep-ink) 74%, transparent); max-width: 30em; }
-.credential {
-  margin-top: 34px; padding-top: 16px; display: flex; flex-wrap: wrap; gap: 6px 20px;
-  border-top: 1px solid color-mix(in srgb, var(--deep-ink) 18%, transparent);
-  font-family: var(--mono); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase;
-  color: color-mix(in srgb, var(--deep-ink) 62%, transparent);
+.masthead .lede { margin: 0; font-size: 17px; line-height: 1.7; color: #3c4751; max-width: 30em; }
+.credential { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14.5px; color: #3c4751; }
+.credential b { color: var(--ink); font-weight: 700; }
+.mh-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+@media (max-width: 999px) {
+  .mh-panel { grid-template-columns: 1fr; border-radius: 24px; }
+  .mh-body { padding: 32px 24px 0; }
+  .masthead .lede { font-size: 16px; }
+  .mh-scene { position: static; height: 310px; margin-top: -8px; }
 }
-.credential b { color: var(--seal); font-weight: 400; }
 
 /* language toggle — 잉크 위 / 종이 위 양쪽에서 동작 */
 .lang { display: flex; gap: 2px; padding: 3px; border-radius: 2px; border: 1px solid currentColor; opacity: .85; }
 .lang button {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 14px; letter-spacing: .01em;
   padding: 4px 10px; transition: background .18s, color .18s;
 }
 .lang button[aria-pressed="true"] { background: currentColor; }
 .lang button[aria-pressed="true"] span { mix-blend-mode: normal; }
-.masthead .lang { color: color-mix(in srgb, var(--deep-ink) 55%, transparent); }
-.masthead .lang button[aria-pressed="true"] { color: var(--deep); }
-.masthead .lang button[aria-pressed="true"] span { color: var(--deep-ink); }
 
 /* ---------- sticky bar (마스트헤드를 지나면 나타납니다) ------- */
 .stickybar {
@@ -147,7 +121,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .stickybar .lang { color: var(--ink-faint); }
 .stickybar .lang button[aria-pressed="true"] { color: var(--paper); }
 .stickybar .lang button[aria-pressed="true"] span { color: var(--paper); }
-.navlinks { display: flex; gap: 18px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-faint); }
+.navlinks { display: flex; gap: 18px; font-family: var(--mono); font-size: 14px; letter-spacing: .01em; color: var(--ink-faint); }
 .navlinks button:hover, .navlinks button[aria-current="true"] { color: var(--seal); }
 
 /* ---------- layout ------------------------------------------ */
@@ -159,7 +133,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 28px 90px; }
 .section-head h2 { font-family: var(--display); font-weight: 700; font-size: 20px; letter-spacing: -.024em; margin: 0; }
 .filters { display: flex; gap: 16px; }
 .filters button {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 14px; letter-spacing: .01em;
   color: var(--ink-faint); padding-bottom: 2px; border-bottom: 1px solid transparent; transition: color .18s, border-color .18s;
 }
 .filters button[aria-pressed="true"] { color: var(--ink); border-color: var(--seal); }
@@ -174,7 +148,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 28px 90px; }
 }
 .entry:hover { background: var(--surface); padding-left: 10px; }
 .entry:hover .etitle { color: var(--accent); }
-.erail { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--ink-faint); line-height: 1.9; text-transform: uppercase; }
+.erail { font-family: var(--mono); font-size: 14px; letter-spacing: .01em; color: var(--ink-faint); line-height: 1.9; }
 .erail span { display: block; }
 .erail .cat { color: var(--seal); }
 .etitle {
@@ -215,7 +189,7 @@ main { max-width: var(--maxw); margin: 0 auto; padding: 0 28px 90px; }
 article > .cover { margin-top: 0; margin-bottom: 34px; }
 
 /* ---------- article ----------------------------------------- */
-.back { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-faint); margin-top: 40px; }
+.back { font-family: var(--mono); font-size: 14px; letter-spacing: .01em; color: var(--ink-faint); margin-top: 40px; }
 .back:hover { color: var(--seal); }
 article { max-width: var(--measure); }
 article header { padding: 22px 0 30px; border-bottom: 1px solid var(--ink); margin-bottom: 34px; }
@@ -245,17 +219,17 @@ article .byline a { font-weight: 700; color: var(--ink); text-decoration: underl
 }
 .callout::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 2px; background: var(--seal); }
 .callout .tag {
-  display: block; font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
-  text-transform: uppercase; color: var(--seal); margin-bottom: 7px;
+  display: block; font-family: var(--mono); font-size: 13.5px; letter-spacing: .01em;
+  color: var(--seal); margin-bottom: 7px;
 }
 .tablewrap { overflow-x: auto; margin: 30px 0; }
 .tablewrap table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 460px; font-variant-numeric: tabular-nums; }
 .tablewrap table th, .tablewrap table td { border-bottom: 1px solid var(--rule); padding: 12px 10px; text-align: left; vertical-align: top; }
 .tablewrap table thead th {
-  font-family: var(--mono); font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 13.5px; letter-spacing: .01em;
   color: var(--ink-faint); font-weight: 400; border-bottom-color: var(--ink);
 }
-.tablewrap table tbody td:first-child { font-family: var(--mono); font-size: 13.5px; color: var(--ink-soft); }
+.tablewrap table tbody td:first-child { font-family: var(--mono); font-size: 14px; color: var(--ink-soft); }
 
 /* ---------- glossary ---------------------------------------- */
 .term {
@@ -270,29 +244,29 @@ article .byline a { font-weight: 700; color: var(--ink); text-decoration: underl
 }
 #tip.show { display: block; animation: rise .16s ease-out; }
 @keyframes rise { from { opacity: 0; transform: translateY(5px); } }
-#tip .kicker { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--seal); }
+#tip .kicker { font-family: var(--mono); font-size: 13.5px; letter-spacing: .01em; color: var(--seal); }
 #tip .pair { font-family: var(--display); font-weight: 700; font-size: 19px; letter-spacing: -.026em; line-height: 1.3; margin: 5px 0 2px; }
-#tip .alt { font-family: var(--mono); font-size: 11.5px; letter-spacing: .06em; color: var(--ink-faint); margin-bottom: 9px; }
+#tip .alt { font-family: var(--mono); font-size: 14px; letter-spacing: .01em; color: var(--ink-faint); margin-bottom: 9px; }
 #tip .def { font-size: 14.5px; line-height: 1.65; color: var(--ink-soft); }
 
 .glossgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(272px, 1fr)); gap: 0 34px; }
 .gentry { padding: 18px 0; border-bottom: 1px solid var(--rule-soft); }
 .gentry .k { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -.024em; }
-.gentry .a { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; color: var(--seal); text-transform: uppercase; }
+.gentry .a { font-family: var(--mono); font-size: 14px; letter-spacing: .01em; color: var(--seal); }
 .gentry .d { font-size: 14.5px; color: var(--ink-soft); line-height: 1.62; margin-top: 5px; }
 
 /* ---------- footer ------------------------------------------ */
 footer.site { background: var(--deep); color: color-mix(in srgb, var(--deep-ink) 66%, transparent); }
 .foot { max-width: var(--maxw); margin: 0 auto; padding: 44px 28px 58px; font-size: 13px; display: flex; flex-direction: column; gap: 12px; }
-.foot .lic { font-family: var(--mono); font-size: 11.5px; letter-spacing: .09em; text-transform: uppercase; color: color-mix(in srgb, var(--seal) 55%, var(--deep-ink)); }  /* 밝은 화면 seal 그대로는 대비 3.9:1 (2026-11-27) */
+.foot .lic { font-family: var(--mono); font-size: 14px; letter-spacing: .01em; color: color-mix(in srgb, var(--seal) 55%, var(--deep-ink)); }  /* 밝은 화면 seal 그대로는 대비 3.9:1 (2026-11-27) */
 .foot .disc { max-width: 62ch; line-height: 1.72; }
 /* 어두운 바닥글 위 링크: 브라우저 기본 파랑(대비 2.1:1)이 안 보여서 밝은 글자색으로(2026-11-27) */
 .foot .disc a { color: var(--deep-ink); text-decoration: underline; text-underline-offset: 2px; }
-.foot .tech { font-family: var(--mono); font-size: 11px; letter-spacing: .09em; color: color-mix(in srgb, var(--deep-ink) 72%, transparent); }
+.foot .tech { font-family: var(--mono); font-size: 14px; letter-spacing: .01em; color: color-mix(in srgb, var(--deep-ink) 72%, transparent); }
 .foot .tech a { color: color-mix(in srgb, var(--deep-ink) 80%, transparent); text-decoration: underline; text-underline-offset: 2px; }
 
 .demo-note {
-  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 14px; letter-spacing: .01em;
   text-align: center; padding: 9px 20px; color: var(--ink-faint);
   background: var(--surface); border-bottom: 1px solid var(--rule);
 }
@@ -303,12 +277,10 @@ footer.site { background: var(--deep); color: color-mix(in srgb, var(--deep-ink)
 .lang a,
 .lang .cur {
   display: inline-block; text-decoration: none; color: inherit;
-  font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+  font-family: var(--mono); font-size: 14px; letter-spacing: .01em;
   padding: 4px 10px; transition: background .18s, color .18s;
 }
 .lang .cur { background: currentColor; }
-.masthead .lang .cur { color: var(--deep); }
-.masthead .lang .cur span { color: var(--deep-ink); }
 .stickybar .lang .cur { color: var(--paper); }
 .stickybar .lang .cur span { color: var(--paper); }
 
@@ -325,8 +297,8 @@ a.back { display: inline-block; text-decoration: none; }
 article .series {
   margin: -6px 0 12px;
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .1em;
+  font-size: 14px;
+  letter-spacing: .01em;
   color: var(--seal);
 }
 
