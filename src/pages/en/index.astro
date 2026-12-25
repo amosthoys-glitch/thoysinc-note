@@ -4,6 +4,7 @@
 // 새 홈(방향 2 · 쇼케이스 카드, 웹 디자인 확정판 2026-12-07). 보험 노트 글 주소는 그대로예요.
 import HomeHead from '../../components/HomeHead.astro';
 import raw from '../../home/en-body.html?raw';
+import { FOOTER_JS } from '../../lib/site-footer';
 import { renderHome } from '../../lib/home';
 const body = renderHome(raw, 'en');
 ---
@@ -14,6 +15,7 @@ const body = renderHome(raw, 'en');
 	</head>
 	<body>
 		<Fragment set:html={body} />
+		<script is:inline set:html={FOOTER_JS}></script>
 		<script is:inline src="/assets/home/home.js" defer></script>
 		<script>
 			import '../../scripts/analytics';

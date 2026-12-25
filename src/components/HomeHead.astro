@@ -3,6 +3,7 @@
 // Copyright (c) 2026 Jongmin (Amos) Jung
 // 새 홈 <head> — 웹 디자인 확정판 순서 그대로(파비콘 → Thoys Home Display preload → home.css → cards.css(12/24 옆으로 붙은 카드) → Pretendard(PC만, Thoys Sans에 없는 글자만) → js 표시),
 // 앞뒤로 사이트 공통(운영 주소로 보내기, 검색 인증, 미리보기 noindex)만 더했어요. AdSense 광고 코드는 승인 전까지 넣지 않아요.
+import '../styles/village.css'; // 바닥(종이 마을)
 interface Props { lang: 'ko' | 'en'; title: string; description: string; path?: string; }
 const { lang, title, description, path = '' } = Astro.props; // path: 홈이 아닌 쪽(소개 'about/')
 const koUrl = `https://www.thoysinc.com/${path}`;

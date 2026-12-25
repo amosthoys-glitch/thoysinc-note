@@ -331,3 +331,6 @@ article .series {
 }
 
 .note-disc { margin: 36px 0 0; padding: 14px 18px; border-left: 3px solid var(--rule); background: var(--surface); color: var(--ink-soft); font-size: 14px; line-height: 1.7; }
+
+/* 바닥(종이 마을) 글꼴은 이 사이트 본문과 같게 — 휴대폰은 Pretendard 700만 받아서 그대로 두면 바닥 글이 모두 굵게 나와요 */
+body footer.tv { --tv-font: var(--sans); }

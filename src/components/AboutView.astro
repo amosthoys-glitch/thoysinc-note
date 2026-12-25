@@ -3,13 +3,11 @@
 // Copyright (c) 2026 Jongmin (Amos) Jung
 // 소개(12/24 사용자 "thoysinc.com 메인 페이지에 about us 라던지 뭐 해서 그냥 거기만 넣어"). 만든 사람 글은 여기 한 곳에만 둬요.
 import HomeHead from './HomeHead.astro';
-import koRaw from '../home/ko-body.html?raw';
-import enRaw from '../home/en-body.html?raw';
+import { homeFooter, FOOTER_JS } from '../lib/site-footer';
 interface Props { lang: 'ko' | 'en'; }
 const { lang } = Astro.props;
 const ko = lang === 'ko';
-const raw = ko ? koRaw : enRaw;
-const footer = raw.slice(raw.indexOf('<footer class="tf"'), raw.indexOf('</footer>') + 9);
+const footer = homeFooter(lang, false);
 // 만드는 것 아이콘(12/24 사용자 "아이콘으로 넣으면 어떨까?"): 정해진 종이 아이콘 그대로, items와 같은 차례
 const I = '/assets/home/img/';
 const icons = [['icon-life.svg'], ['fincalc-192.webp'], ['store-report-paper-192.webp'], ['ganeum-paper-192.webp', 'dollar-steps-paper-192.webp', 'civics20-paper-192.webp', 'blob-192.png'], ['icon-moah.svg'], ['icon-it.svg']];
@@ -81,6 +79,7 @@ const t = ko ? {
 			<section class="ml"><p><b>{t.mailH}</b> <a href="mailto:info@thoysinc.com">info@thoysinc.com</a>{t.mail}</p><p class="cv">{t.cv[0]}<a href="https://www.linkedin.com/in/jongmin-jung/" rel="me noopener"><img src="/assets/brand/LinkedIn_In_Blue.png" alt="" width="635" height="540" />LinkedIn</a>{t.cv[1]}</p></section>
 		</main>
 		<Fragment set:html={footer} />
+		<script is:inline set:html={FOOTER_JS}></script>
 		<script>
 			import '../scripts/analytics';
 		</script>

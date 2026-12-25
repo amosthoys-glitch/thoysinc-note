@@ -4,6 +4,8 @@
 // 새 홈(웹 디자인 확정판, thoys-design web/home/handoff) — 빌드 때 마감 D-숫자를 다시 계산해요.
 // 확정판 HTML에는 만든 날(12/7) 기준 숫자가 들어 있어요. 여기서 빌드한 날(애리조나) 기준으로 바꾸고,
 // 지난 마감은 빼요. 여는 날에는 /assets/home/home.js가 같은 규칙으로 한 번 더 계산해요(HANDOFF-home.md 4절).
+import { homeFooter } from './site-footer';
+
 const WORDS = {
 	ko: { today: '오늘 마감', big: '오늘', none: '지금 가까운 마감은 없어요. 새 글에서 알려 드릴게요.' },
 	en: { today: 'Due today', big: 'Today', none: 'No deadlines coming up right now. New articles will flag the next one.' },
@@ -29,7 +31,7 @@ export function renderHome(raw: string, lang: 'ko' | 'en', today = phoenixToday(
 	if (lang === 'en') checkEnglishLifeLinks(raw);
 	const T = Date.parse(today);
 	let first: { n: number; dd: string; dw: string } | null = null;
-	let html = raw.replace(/<li data-due="(\d{4}-\d{2}-\d{2})"([^>]*)>([\s\S]*?)<\/li>/g, (_m, due: string, attrs: string, inner: string) => {
+	let html = raw.replace('<!--FOOTER-->', () => homeFooter(lang)).replace(/<li data-due="(\d{4}-\d{2}-\d{2})"([^>]*)>([\s\S]*?)<\/li>/g, (_m, due: string, attrs: string, inner: string) => {
 		const n = Math.round((Date.parse(due) - T) / 864e5);
 		if (n < 0) return '';
 		attrs = attrs.replace(/\s*class="today"/, '') + (n === 0 ? ' class="today"' : '');

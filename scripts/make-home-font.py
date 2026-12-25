@@ -7,7 +7,7 @@ SRC = M / '2026-12-23-fincalc-site' / 'font' / 'PretendardVariable.woff2'
 R = pathlib.Path(r'C:/Users/AmosJung/source/tn-home')
 OUT = R / 'public/assets/home/fonts/ThoysSans.woff2'
 chars = set(open(M / '2026-12-24-www-cards/font/chars.txt', encoding='utf-8').read())
-for f in ['dist/index.html', 'dist/en/index.html']:
+for f in ['src/lib/village.mjs', 'src/lib/site-footer.ts', 'dist/index.html', 'dist/en/index.html']:
     t = open(R / f, encoding='utf-8').read()
     t = re.sub(r'<script[\s\S]*?</script>|<style[\s\S]*?</style>', ' ', t)
     chars |= set(H.unescape(re.sub(r'<[^>]+>', ' ', t)))
