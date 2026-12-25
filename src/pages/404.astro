@@ -8,18 +8,41 @@ import { href } from '../lib/urls';
 <Base
 	lang="ko"
 	section="posts"
+	compactMasthead
 	title="찾는 글이 없습니다 — Thoys 보험 노트"
 	description="주소가 바뀌었거나, 아직 공개되지 않은 글입니다."
 >
-	<div class="section-head"><h2>찾는 글이 없습니다</h2></div>
-	<p class="lede">
-		주소가 잘못되었거나, 옮겨진 글입니다.
-	</p>
-	<p class="links">
-		<a href={href('ko', 'insurance')}>글 목록</a>
-		<a href={href('ko', 'series')}>연재 목차</a>
-		<a href={href('ko', 'glossary')}>용어 사전</a>
-	</p>
+	<div id="nf-ko">
+		<div class="section-head"><h2>찾는 글이 없습니다</h2></div>
+		<p class="lede">
+			주소가 잘못되었거나, 옮겨진 글입니다.
+		</p>
+		<p class="links">
+			<a href={href('ko', 'insurance')}>글 목록</a>
+			<a href={href('ko', 'series')}>연재 목차</a>
+			<a href={href('ko', 'glossary')}>용어 사전</a>
+		</p>
+	</div>
+	{/* /en/ 주소로 들어온 사람에게는 영어로 */}
+	<div id="nf-en" lang="en" hidden>
+		<div class="section-head"><h2>We can’t find that page</h2></div>
+		<p class="lede">
+			The address may be wrong, or the article has moved.
+		</p>
+		<p class="links">
+			<a href={href('en', 'insurance')}>All articles</a>
+			<a href={href('en', 'series')}>Series</a>
+			<a href={href('en', 'glossary')}>Glossary</a>
+		</p>
+	</div>
+	<script is:inline>
+		if (/^\/en(\/|$)/i.test(location.pathname)) {
+			document.getElementById('nf-ko').hidden = true;
+			document.getElementById('nf-en').hidden = false;
+			document.documentElement.lang = 'en';
+			document.title = 'Page not found — Thoys Insurance Notes';
+		}
+	</script>
 
 	<div id="near" hidden>
 		<p id="near-label"></p>
