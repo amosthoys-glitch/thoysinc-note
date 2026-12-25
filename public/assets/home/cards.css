@@ -200,3 +200,124 @@ html.cards .card:not(:last-of-type)>.spine:focus-visible{outline:none}
 html.cards .card:not(:last-of-type):not(.open)>.spine:focus-visible::after{content:"";position:absolute;top:5px;bottom:5px;left:5px;right:calc(var(--ov) + 5px);border:3px solid #F0B48F;border-radius:24px;pointer-events:none}
 html.cards .card.open:not(:last-of-type):has(>.spine:focus-visible){outline:none}
 html.cards .card.open:not(:last-of-type):has(>.spine:focus-visible)::after{content:"";position:absolute;top:3px;bottom:3px;left:3px;right:calc(var(--ov) + 3px);border:3px solid #F0B48F;border-radius:26px;pointer-events:none;z-index:9}
+
+/* ── 모든 폭 겹친 카드 + 겹친 곳은 비쳐 보이게 (12/24 사용자 "겹친 카드가 왜 아니지?", "겹치는 부분 투명하게만") ──
+   home.js가 모든 폭에 .wide를 붙여요(PC와 같은 기둥 아코디언). 참모실 시안 cards-clear-all.css를 바탕으로 다듬었어요.
+   바탕색을 ::before로 옮기고, 앞 카드에 올라탄 왼쪽 --ov만큼만 서서히 비치게 해요. 글·아이콘·그림은 그대로(투명해지지 않아요). 그림자는 뺐어요. */
+html.cards .c1{--bg:#FFFAF1}
+html.cards .c7{--bg:linear-gradient(180deg,#FFE6CF,#FFF6EA)}
+html.cards .c3{--bg:#1B3A4B}
+html.cards .c4{--bg:#8A4123}
+html.cards .c5{--bg:#2A2420}
+html.cards .deck>.card+.card{background:none;box-shadow:none}
+html.cards .deck>.card+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--bg);-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.55) calc(var(--ov) * .5),#000 var(--ov));mask-image:linear-gradient(90deg,rgba(0,0,0,.22) 0,rgba(0,0,0,.55) calc(var(--ov) * .5),#000 var(--ov))}
+
+/* 폴드·휴대폰, 그리고 낮은 PC 창: 열린 카드 글이 화면보다 길면 카드가 아래로 늘어나요(잘리거나 카드 안에서 스크롤하지 않게).
+   열린 카드 안(.cin)만 흐름에 두어 높이를 정하고, 접힌 카드는 그 높이로 늘어나요(flex stretch). */
+@media (max-width:1179px),(max-height:619px){
+ html.cards.wide .deck{height:auto;min-height:max(100svh,520px);align-items:stretch}
+ html.cards.wide .card{height:auto}
+ html.cards.wide .card.open .cin{position:relative;min-height:100%}
+ html.cards.wide .cin>.txt{max-height:none;overflow:visible}
+}
+
+/* 폴드·태블릿 600~1179: PC와 같은 겹친 기둥(그림·이름), 안은 한 단 */
+@media (min-width:600px) and (max-width:1179px){
+ html.cards.wide .deck{--ov:22px;--sp:calc(46px + var(--ov));--gap:calc(-1 * var(--ov));padding:70px 10px 10px}
+ html.cards.wide .card{border-radius:26px}
+ html.cards.wide .cin{grid-template-columns:minmax(0,1fr);align-content:center;gap:22px;padding:26px 22px 24px}
+ html.cards.wide .card:not(:last-of-type) .cin{padding-right:calc(20px + var(--ov))}
+ html.cards.wide .card h2,html.cards.wide .c4 h2{font-size:34px;margin-top:8px}
+ html.cards.wide .c3 h2{font-size:32px}
+ html.cards.wide .c0 h1.disp{font-size:38px}
+ html.cards.wide .card .lead{font-size:16px;margin-top:10px}
+ html.cards.wide .card .vis,html.cards.wide .c3 .vis,html.cards.wide .c7 .vis,html.cards.wide .c5 .vis{width:100%}
+ html.cards.wide .c3 .vis,html.cards.wide .c7 .vis{max-width:520px}
+ html.cards.wide .c4 .cin{align-content:end}
+ html.cards.wide .c4 .txt{padding-bottom:0}
+ html.cards.wide .c4 .fan{width:100%;height:210px;margin-bottom:-60px}
+ html.cards.wide .c1 .txt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start}
+ html.cards.wide .c1 .txt>*{grid-column:1!important;grid-row:auto!important}
+ html.cards.wide .c1 .ph{margin-top:18px}
+ html.cards.wide .c1 .posts{margin-top:6px;gap:8px}
+ html.cards.wide .c1 .posts a{font-size:16px}
+ html.cards.wide .c1 .posts span,html.cards.wide .c1 .posts small{display:none}
+ html.cards.wide .dev{height:min(460px,calc(100svh - 300px))}
+ html.cards.wide .sp-one,html.cards.wide .sp-ic{width:36px;height:36px;border-radius:10px}
+ html.cards.wide .sp-d{width:42px;padding:8px 0;border-top-width:8px;border-radius:10px}
+ html.cards.wide .sp-d b{font-size:17px}
+ html.cards.wide .sp-d i{font-size:0}
+ html.cards.wide .sp-m i{width:28px;height:9px}
+ html.cards.wide .sp-m svg{width:24px;height:24px}
+ html.cards.wide .sp-ph{width:34px;border-width:3px;border-radius:9px}
+ html.cards.wide .sp-lab{font-size:16px}
+ html.cards.wide .card:not(.open)>.spine{padding-top:18px;gap:14px}
+ html.cards.wide .c3 .ric,html.cards.wide .c7 .ric{width:60px;height:60px;border-radius:15px;right:-4px;top:-24px}
+ html.cards.wide .c7 .ric{right:auto;left:-6px}
+}
+
+/* 휴대폰 ~599: 뒤 카드들의 종이 가장자리만 겹쳐 보여요(이름·그림 없음). 위 점이나 옆으로 밀기로 넘겨요 */
+@media (max-width:599px){
+ html.cards.wide .deck{--ov:20px;--sp:calc(17px + var(--ov));--gap:calc(-1 * var(--ov));padding:70px 8px 8px}
+ html.cards.wide .card{border-radius:24px}
+ html.cards.wide .cin{grid-template-columns:minmax(0,1fr);align-content:center;gap:20px;padding:22px 18px 22px}
+ html.cards.wide .card:not(:last-of-type) .cin{padding-right:calc(12px + var(--ov))}
+ html.cards.wide .card h2,html.cards.wide .c3 h2,html.cards.wide .c4 h2{font-size:27px;margin-top:8px}
+ html.cards.wide .c0 h1.disp{font-size:29px}
+ html.cards.wide .card .lead{font-size:16px;margin-top:10px;line-height:1.55}
+ html.cards.wide .card .vis,html.cards.wide .c3 .vis,html.cards.wide .c7 .vis,html.cards.wide .c5 .vis{width:100%}
+ html.cards.wide .sp-pic,html.cards.wide .sp-lab{display:none}
+ html.cards.wide .card:not(.open)>.spine{padding:0}
+ html.cards.wide .c4 .fan{display:none}
+ html.cards.wide .c4 .txt{padding-bottom:0}
+ html.cards.wide .c4 .cin{align-content:center;padding-bottom:22px}
+ html.cards.wide .c1 .txt{grid-template-columns:minmax(0,1fr);grid-template-rows:none;align-content:start}
+ html.cards.wide .c1 .txt>*{grid-column:1!important;grid-row:auto!important}
+ html.cards.wide .c1 .posts,html.cards.wide .c1 .ph{display:none}
+ html.cards.wide .dev{height:min(400px,calc(100svh - 330px))}
+ html.cards.wide .c3 .ric,html.cards.wide .c7 .ric{width:52px;height:52px;border-radius:13px;right:-4px;top:-22px}
+ html.cards.wide .c7 .ric{right:auto;left:-4px}
+ html.cards .deck{touch-action:pan-y}
+ /* moah 예시 나무: 첫 묶음 두 줄만(덜 중요한 그림부터 줄여 한 화면에) */
+ html.cards.wide .c5 .mtree>li:not(.g1),html.cards.wide .c5 .mtree .g1 ul>li:nth-child(n+3){display:none}
+}
+
+/* 한 화면에 맞추기(12/24 참모실 "높이가 낮으면 덜 중요한 그림·글 목록부터 줄임"): 목록·그림부터 줄이고, 그래도 길면 위 규칙대로 카드가 늘어나요 */
+@media (max-width:599px){
+ /* 마감 목록을 촘촘하게: 'D-7' 칸을 좁히고 글을 한 단계 작게(한 줄이 3~4줄로 접히던 것) */
+ html.cards.wide .c1 .dues a{grid-template-columns:54px 1fr;gap:1px 10px;padding:9px 2px}
+ html.cards.wide .c1 .dues li:first-child a{padding:10px 10px;margin:6px 0}
+ html.cards.wide .c1 .dues b{font-size:22px}
+ html.cards.wide .c1 .dues .dd{font-size:14px}
+ html.cards.wide .c1 .dues .dw{font-size:14px;line-height:1.45}
+ html.cards.wide .c1 .dues li.today b{font-size:15px!important;white-space:normal;line-height:1.15}
+ html.cards.wide .apps{gap:10px}
+ html.cards.wide .apps img{width:44px;height:44px;border-radius:11px}
+}
+@media (max-width:359px){html.cards.wide .c0 h1.disp{font-size:25px}html.cards.wide .card h2,html.cards.wide .c3 h2,html.cards.wide .c4 h2{font-size:24px}}
+@media (max-width:599px) and (max-height:799px){
+ html.cards.wide .c3 .facts,html.cards.wide .c5 .vis{display:none}
+}
+@media (max-width:599px) and (max-height:719px){
+ html.cards.wide .cin{gap:16px;padding-top:18px;padding-bottom:18px}
+ html.cards.wide .c0 .cin{padding-bottom:24px}
+}
+@media (max-width:599px) and (max-height:679px){
+ html.cards.wide .c3 .vis,html.cards.wide .c5 .mpts,html.cards.wide .c1 .lead,html.cards.wide .c4 .apps span{display:none}
+ html.cards.wide .c7 .vis{width:74%;margin-inline:auto}
+ html.cards.wide:lang(en) .c0 h1.disp{font-size:25px}
+ html.cards.wide:lang(en) .card h2{font-size:24px}
+}
+/* 폴드: 낮으면 블로그 마감 목록을 촘촘하게, moah 예시 나무는 첫 묶음 두 줄만 */
+@media (min-width:600px) and (max-width:1179px) and (max-height:999px){
+ html.cards.wide .c5 .mtree>li:not(.g1),html.cards.wide .c5 .mtree .g1 ul>li:nth-child(n+3){display:none}
+ html.cards.wide .c1 .dues li:not(:first-child) a{padding-top:6px;padding-bottom:6px}
+ html.cards.wide .c1 .dues li:first-child a{padding:10px 12px;margin:6px 0}
+ html.cards.wide .c1 .dues b{font-size:26px}
+ html.cards.wide .c1 .lead{display:none}
+ html.cards.wide .c1 .ph{margin-top:14px}
+ html.cards.wide .c1 .posts a{line-height:1.45}
+ html.cards.wide .c1 .dues{margin-top:12px}
+ html.cards.wide .c4 .fan{height:170px}
+ html.cards.wide .c4 .txt>.cta,html.cards.wide .c4 .cta{margin-top:12px}
+}

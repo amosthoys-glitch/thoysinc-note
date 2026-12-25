@@ -1,7 +1,8 @@
 // thoysinc.com 홈 스크립트 — 옆으로 붙은 카드 여섯 장(🎨 디자인 시안 2026-12-24-www-cards, thoys-design ff70a80 cards.js 그대로 옮김).
 // 없거나 늦어도 글·링크는 HTML에 다 있고 아래로 쌓여 읽혀요(검색용). 있으면:
-//  PC(폭 1180 이상·높이 620 이상) — 여섯 장이 한 화면에 옆으로. 한 장만 넓게 열리고 나머지는 이름·그림 기둥. 누르면 그 카드가 넓어져요.
-//  휴대폰·폴드·태블릿 — 옆으로 미는 카드. 누르면 그 카드가 길어져 내용이 다 보여요. 위아래 스크롤은 그대로.
+//  모든 폭(12/24 사용자 "겹친 카드" — PC처럼 폴드·휴대폰도) — 여섯 장이 한 화면에 옆으로 겹쳐요. 한 장만 넓게 열리고 나머지는 기둥.
+//    PC·폴드: 기둥에 그림과 이름 / 휴대폰(599 이하): 종이 가장자리만. 기둥·위 점을 누르거나, 휴대폰·폴드에서 옆으로 밀면 다음·이전 카드가 열려요.
+//    폴드·휴대폰은 열린 카드 글이 화면보다 길면 카드가 아래로 늘어나요(카드 안에서 따로 스크롤하지 않아요). 위아래 스크롤은 그대로.
 // 키보드: Tab으로 카드 단추, ←→(↑↓) Home End로 옆 카드, Enter·Space로 열기. 옛 링크(#gn·#ds → Thoys 앱, #blog·#sr·#moah 등)로 열어도 그 카드가 열려요.
 // 누른 것 세기: 'thoys:track' 이벤트를 보내면 /src/scripts/analytics.ts가 받아 보내요(home_card_open = 카드 펼치기, home_card_link = 카드 안 단추·링크). 카드 이름과 링크 주소만, 개인정보는 없어요.
 (function () {
@@ -22,7 +23,8 @@
   var cards = [].slice.call(deck.children).filter(function (c) { return c.classList.contains('card'); });
   if (!cards.length) return;
   var reduce = matchMedia('(prefers-reduced-motion: reduce)');
-  var wide = matchMedia('(min-width: 1180px) and (min-height: 620px)');
+  // 12/24: 모든 폭이 '겹친 카드'(wide)예요. 예전 '옆으로 미는 카드'(not wide) 코드는 이 조건 하나만 바꾸면 돌아와요
+  var wide = matchMedia('all');
   root.classList.add('cards');
   deck.style.setProperty('--n1', cards.length - 1);
   [].forEach.call(deck.querySelectorAll('.rise'), function (e) { e.classList.add('in'); });
@@ -187,6 +189,20 @@
     if (!wide.matches && cur >= 0) requestAnimationFrame(function () { slideTo(cur, true); }); else mark(cur);
   };
   if (wide.addEventListener) wide.addEventListener('change', onMode); else wide.addListener(onMode);
+
+  // 4-1) 손가락으로 옆으로 밀면 다음·이전 카드를 열어요(휴대폰 가장자리는 좁아서 누르기 어려워요). 위아래로 내리는 건 막지 않아요
+  var sx = 0, sy = 0, st = 0, sOK = false;
+  deck.addEventListener('touchstart', function (e) { if (e.touches.length !== 1) { sOK = false; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); sOK = true; }, { passive: true });
+  deck.addEventListener('touchend', function (e) {
+    if (!sOK || !wide.matches) return; sOK = false;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) < 48 || Math.abs(dx) < Math.abs(dy) * 1.6 || Date.now() - st > 900) return;
+    var j = (cur < 0 ? last : cur) + (dx < 0 ? 1 : -1);
+    if (j < 0 || j >= cards.length) return;
+    track('home_card_open', { card: cards[j].id, from: 'swipe' });
+    open(j, { hash: true, user: true });
+  }, { passive: true });
+  deck.addEventListener('touchcancel', function () { sOK = false; }, { passive: true });
 
   // 5) 처음: 주소에 #카드가 있으면 그 카드, 없으면 첫 카드(그랜드캐니언)
   var k0 = byId(location.hash.slice(1));
