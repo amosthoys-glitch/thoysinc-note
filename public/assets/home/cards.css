@@ -321,3 +321,43 @@ html.cards .deck>.card+.card::before{content:"";position:absolute;inset:0;border
  html.cards.wide .c4 .fan{height:170px}
  html.cards.wide .c4 .txt>.cta,html.cards.wide .c4 .cta{margin-top:12px}
 }
+
+/* ── 넓은 화면(12/24 사용자 "중간 공간이 너무 공백" "전부다 왼쪽 오른쪽으로 몰려있네") ──
+   글과 그림을 카드 가운데로 모으고, 화면이 커지는 만큼(--u: 1500×800에서 1px, 최대 1.9px) 글·그림도 같이 커져요. 1440보다 좁은 노트북은 글·그림 크기를 그대로 두고 자리만 가운데로 모아요. */
+@media (min-width:1180px){
+  html.cards.wide{--u:clamp(1px,min(.0667vw,.125svh),1.9px)}
+  html.cards.wide .card:not(.c0):not(.c1) .cin{grid-template-columns:fit-content(calc(620*var(--u))) auto;justify-content:center}
+}
+@media (min-width:1440px){
+  html.cards.wide .card:not(.c0):not(.c1) .cin{gap:clamp(36px,4.6vw,130px)}
+  html.cards.wide .c7 .vis{width:min(40vw,calc((100svh - 250px)*2.4),1170px)}
+  html.cards.wide .c3 .vis{width:min(36vw,calc((100svh - 260px)*1.34),1000px)}
+  html.cards.wide .c1 .txt{width:100%;max-width:calc(1120*var(--u));margin-inline:auto}
+}
+@media (min-width:1440px) and (min-height:761px){
+  html.cards.wide .card h2{font-size:max(38px,min(3.3vw,56*var(--u)))}
+  html.cards.wide .c3 h2{font-size:max(32px,min(2.7vw,48*var(--u)))}
+  html.cards.wide .c4 h2{font-size:max(34px,min(2.9vw,50*var(--u)))}
+  html.cards.wide .card .eb{font-size:calc(14*var(--u))}
+  html.cards.wide .card .lead{font-size:calc(17*var(--u));max-width:32em}
+  html.cards.wide .card .cta{font-size:calc(16*var(--u));padding:calc(12*var(--u)) calc(24*var(--u))}
+  html.cards.wide .facts li{font-size:calc(15*var(--u))}
+  /* 그림 */
+  html.cards.wide .c7 .soon{font-size:calc(16*var(--u))}html.cards.wide .c7 .fine{font-size:calc(14*var(--u))}
+  html.cards.wide .c7 .ric,html.cards.wide .c3 .ric{width:calc(84*var(--u));height:calc(84*var(--u));border-radius:calc(20*var(--u))}
+  html.cards.wide .c4 .fan{width:calc(500*var(--u));height:min(calc(600*var(--u)),calc(100svh - 190px))}
+  html.cards.wide .c4 .apps{gap:calc(12*var(--u));margin-top:calc(18*var(--u))}
+  html.cards.wide .c4 .apps img{width:calc(50*var(--u));height:calc(50*var(--u));border-radius:calc(12*var(--u))}
+  html.cards.wide .c4 .apps b{font-size:calc(19*var(--u))}html.cards.wide .c4 .apps span{font-size:calc(16*var(--u))}html.cards.wide .c4 .cta{margin-top:calc(22*var(--u))}
+  html.cards.wide .c5 .vis{width:calc(370*var(--u))}
+  html.cards.wide .c5 .mz{font-size:calc(15*var(--u))}html.cards.wide .c5 .mq{font-size:calc(19*var(--u));min-height:calc(54*var(--u))}
+  html.cards.wide .mpts li{font-size:calc(17*var(--u))}html.cards.wide .mnote{font-size:calc(14*var(--u))}
+  /* 곧 마감: 두 단을 가운데로 */
+  html.cards.wide .c1 .txt{width:100%;max-width:calc(1120*var(--u));margin-inline:auto;column-gap:clamp(36px,4.4vw,110px)}
+  html.cards.wide .c1 .dues b{font-size:calc(30*var(--u))}html.cards.wide .c1 .dues a{grid-template-columns:calc(80*var(--u)) 1fr;font-size:calc(16*var(--u))}
+  html.cards.wide .c1 .ph{font-size:calc(17*var(--u))}html.cards.wide .c1 .posts a{font-size:calc(17*var(--u))}html.cards.wide .c1 .posts span,html.cards.wide .c1 .posts small{font-size:calc(14*var(--u))}
+  html.cards.wide .c1 .dues .dw{font-size:calc(16*var(--u))}html.cards.wide .c1 .dues .dd{font-size:calc(17*var(--u))}
+  html.cards.wide .ctas a:not(.cta){font-size:calc(16*var(--u))}
+  /* 첫 카드 */
+  html.cards.wide .c0 .txt{max-width:calc(640*var(--u))}html.cards.wide .c0 h1.disp{font-size:max(40px,min(4.3vw,8.4svh,72*var(--u)))}
+}
