@@ -16,7 +16,7 @@ export const BOOKING_URL =
 	'https://outlook.office.com/bookwithme/user/63f386e3205b47609c1a78b50d85e933@thoysinc.com/meetingtype/LnxXzNQf2USG-rt9qi2yvQ2?anonymous';
 
 // 상담 문의는 회사 메일로 받습니다. 개인 지메일과 분리해 둡니다.
-export const EMAIL = 'amosjung@thoysinc.com';
+export const EMAIL = 'info@thoysinc.com';
 
 type CtaCopy = {
 	kicker: string;
