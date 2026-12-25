@@ -18,7 +18,7 @@ const t = ko ? {
 	skip: '본문 바로 가기', eb: '소개', h1: ['안녕하세요,', 'Amos Jung이에요.'],
 	p: ['2002년부터 한인 마트와 여러 회사에서 IT와 시스템을 맡아 왔고, 매출\u2060·\u2060가격\u2060·\u2060업무 현황을 보는 비즈니스 리포트를 직접 만들어 왔어요.', '회사에서 만들던 리포트처럼 집 가계부도 복잡한 설정 없이 한눈에 보이게 하고 싶어서 가늠을 만들었어요.'],
 	nameH: 'Thoys라는 이름', name: ["‘The House Of Your Servant’", '를 줄인 이름이에요. 찾아오신 분께 도움이 되는 집이고 싶어요.'],
-	makeH: '여기서 만드는 것', mailH: '궁금한 점이 있으면', mail: '으로 편하게 보내 주세요.',
+	makeH: '여기서 만드는 것', mailH: '궁금한 점이 있으면', mail: '으로 편하게 보내 주세요.', cv: ['지금까지 해 온 일은 ', '에 있어요.'],
 	items: [
 		['토이스네', '미국에 살면서 하나씩 찾아 정리한 돈과 생활 정보', 'https://life.thoysinc.com/'],
 		['미국 은퇴 계산기', '소셜연금은 언제, 모은 돈은 몇 살까지', 'https://retirement.thoysinc.com/'],
@@ -32,7 +32,7 @@ const t = ko ? {
 	skip: 'Skip to content', eb: 'About', h1: ['Hi,', 'I’m Amos Jung.'],
 	p: ['Since 2002 I’ve run IT and systems for Korean grocery chains and other businesses, and built the business reports they use to track sales, prices and operations.', 'I wanted a household budget that reads as clearly as those reports, with no setup, so I built Ganeum.'],
 	nameH: 'The name', name: ["‘The House Of Your Servant’", ' is what Thoys is short for: a place made to help whoever stops by.'],
-	makeH: 'What I make here', mailH: 'Have a question?', mail: ' is the best way to reach me.',
+	makeH: 'What I make here', mailH: 'Have a question?', mail: ' is the best way to reach me.', cv: ['My work history is on ', '.'],
 	items: [
 		['토이스네 (Life\u00a0in\u00a0the\u00a0US)', 'Money and everyday know-how, gathered while living in the US', 'https://life.thoysinc.com/en/'],
 		['Retirement Calculator', 'When to claim Social Security, and how long your savings last', 'https://retirement.thoysinc.com/en/'],
@@ -78,7 +78,7 @@ const t = ko ? {
 			</section>
 			<section class="nm"><h2>{t.nameH}</h2><p><b>{t.name[0]}</b>{t.name[1]}</p></section>
 			<section class="mk"><h2>{t.makeH}</h2><ul>{t.items.map(([n, d, u], i) => <li><a href={u}><span class:list={['ic', { four: icons[i].length > 1 }]}>{icons[i].map((f) => <img src={I + f} alt="" width="64" height="64" loading="lazy" />)}</span><span class="tx"><b>{n}</b><span>{d}</span></span></a></li>)}</ul></section>
-			<section class="ml"><p><b>{t.mailH}</b> <a href="mailto:info@thoysinc.com">info@thoysinc.com</a>{t.mail}</p></section>
+			<section class="ml"><p><b>{t.mailH}</b> <a href="mailto:info@thoysinc.com">info@thoysinc.com</a>{t.mail}</p><p class="cv">{t.cv[0]}<a href="https://www.linkedin.com/in/jongmin-jung/" rel="me noopener">LinkedIn</a>{t.cv[1]}</p></section>
 		</main>
 		<Fragment set:html={footer} />
 		<script>
