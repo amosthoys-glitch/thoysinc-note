@@ -2,7 +2,9 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Jongmin (Amos) Jung
 // 소개(12/24 사용자 "thoysinc.com 메인 페이지에 about us 라던지 뭐 해서 그냥 거기만 넣어"). 만든 사람 글은 여기 한 곳에만 둬요.
+// IT 블로그 소개도 여기에 합쳤어요(12/25 사용자 "thoysinc 소개하고 같이 넣으면 어때?"). blog.thoysinc.com/about은 이 쪽 #it-blog로 이어져요.
 import HomeHead from './HomeHead.astro';
+import PaperIt from './PaperIt.astro';
 import { homeFooter, FOOTER_JS } from '../lib/site-footer';
 interface Props { lang: 'ko' | 'en'; }
 const { lang } = Astro.props;
@@ -25,6 +27,12 @@ const t = ko ? {
 		['moah', '궁금한 이야기, 여기 다 있어요', 'https://moah.thoysinc.com/'],
 		['IT 블로그', 'Windows·보안·매장 POS, 실무에서 겪은 IT 기록', 'https://blog.thoysinc.com/'],
 	],
+	it: {
+		h: 'IT 블로그는 이렇게 써요',
+		p: ['2002년 브루클린의 슈퍼마켓 체인에서 IT 일을 시작해 새 매장 15곳을 여는 IT 일을 맡았고, 여러 지점의 사용자 200명 이상을 지원했어요. 지금은 애리조나에서 IT 지원을 하고 있어요.', '3년 전에 해결한 문제를 3년 뒤에 또 만나요. 그래서 다시 찾아보려고 적기 시작했어요.'],
+		li: [['현장에서 겪은 것', '매장, 서버, 네트워크, POS 일을 하며 부딪힌 문제'], ['홈랩에서 해 본 것', '도메인 컨트롤러와 그룹 정책을 직접 세워 보고 부순 기록'], ['이번 주 보안', '지금 실제 공격에 쓰이는 취약점과 관리자가 할 일']],
+		how: '스크립트는 시험해 본 것만, 붙여넣고 바로 돌아가는 상태로 올려요. 틀린 곳을 알려 주시면 고치고 날짜를 남겨요.', go: 'IT 블로그 보기',
+	},
 } : {
 	title: 'About — Amos Jung, who makes Thoys', desc: 'Amos Jung has run IT and systems for Korean grocery chains and other businesses since 2002, and makes the Thoys blogs, retirement calculator, Store Report, apps and moah.',
 	skip: 'Skip to content', eb: 'About', h1: ['Hi,', 'I’m Amos Jung.'],
@@ -39,6 +47,12 @@ const t = ko ? {
 		['moah', 'Everything you wondered about, in one place', 'https://moah.thoysinc.com/?lang=en'],
 		['IT blog', 'Windows, security and store POS notes from real work', 'https://blog.thoysinc.com/'],
 	],
+	it: {
+		h: 'How I write the IT blog',
+		p: ['I started in IT in 2002 at a supermarket chain in Brooklyn, handled the IT for 15 new store openings, and supported more than 200 users across its locations. I now do IT support in Arizona.', 'A problem solved three years ago tends to come back three years later, so I started writing things down.'],
+		li: [['From the job', 'Problems I ran into with stores, servers, networks and POS'], ['From the home lab', 'Domain controllers and Group Policy, built and broken on purpose'], ['Security this week', 'What is being attacked right now, and what an admin should do']],
+		how: 'I only post scripts I’ve tested, ready to paste and run. If something is wrong, tell me: I fix the post and mark the date.', go: 'Visit the IT blog',
+	},
 };
 ---
 <!doctype html>
@@ -76,6 +90,11 @@ const t = ko ? {
 			</section>
 			<section class="nm"><h2>{t.nameH}</h2><p><b>{t.name[0]}</b>{t.name[1]}</p></section>
 			<section class="mk"><h2>{t.makeH}</h2><ul>{t.items.map(([n, d, u], i) => <li><a href={u}><span class:list={['ic', { four: icons[i].length > 1 }]}>{icons[i].map((f) => <img src={I + f} alt="" width="64" height="64" loading="lazy" />)}</span><span class="tx"><b>{n}</b><span>{d}</span></span></a></li>)}</ul></section>
+			<section class="it" id="it-blog">
+				<div class="itop"><div class="itx"><h2>{t.it.h}</h2>{t.it.p.map((x) => <p>{x}</p>)}</div><PaperIt /></div>
+				<ul>{t.it.li.map(([b, d]) => <li><b>{b}</b><span>{d}</span></li>)}</ul>
+				<p class="how">{t.it.how} <a href="https://blog.thoysinc.com/">{t.it.go}</a></p>
+			</section>
 			<section class="ml"><p><b>{t.mailH}</b> <a href="mailto:info@thoysinc.com">info@thoysinc.com</a>{t.mail}</p><p class="cv">{t.cv[0]}<a href="https://www.linkedin.com/in/jongmin-jung/" rel="me noopener"><img src="/assets/brand/LinkedIn_In_Blue.png" alt="" width="635" height="540" />LinkedIn</a>{t.cv[1]}</p></section>
 		</main>
 		<Fragment set:html={footer} />
@@ -106,9 +125,15 @@ const t = ko ? {
 	.ab .ic { display: grid; width: 64px; height: 64px; } .ab .ic img { width: 100%; height: 100%; display: block; border-radius: 15px; box-shadow: 0 3px 8px rgba(43, 54, 98, .22); }
 	.ab .ic.four { grid-template-columns: 1fr 1fr; gap: 4px; } .ab .ic.four img { border-radius: 8px; box-shadow: 0 2px 4px rgba(43, 54, 98, .2); }
 	.ab .mk a:hover { transform: translateY(-2px); } .ab .tx { display: grid; gap: 3px; } .ab .tx b { font-size: 19px; line-height: 1.3; } .ab .tx span { color: #3F4668; font-size: 16px; line-height: 1.5; text-wrap: balance; }
-	.ab .ml a { font-weight: 700; }
+	.ab .ml a, .ab .how a { font-weight: 700; } .ab .how a { white-space: nowrap; }
+	.ab .it { margin-bottom: 48px; scroll-margin-top: 20px; border-radius: 26px; overflow: hidden; background: #FFFDF8; box-shadow: 0 6px 18px rgba(43, 54, 98, .12); }
+	.ab .itop { position: relative; background: #E1E5F7; } .ab .itx { position: relative; z-index: 1; padding: 30px 28px 0; }
+	.ab .itx p { margin-top: 12px; font-size: 17px; line-height: 1.7; color: #3F4668; text-wrap: pretty; } .ab .itop .paper { display: block; width: 100%; height: 200px; }
+	.ab .it ul { display: grid; gap: 18px; padding: 26px 28px 0; } .ab .it li { display: grid; gap: 3px; align-content: start; } .ab .it li b { font-size: 18px; } .ab .it li span { font-size: 16px; line-height: 1.55; color: #3F4668; text-wrap: balance; }
+	.ab .how { padding: 18px 28px 26px; font-size: 16px; line-height: 1.65; color: #3F4668; text-wrap: pretty; }
 	/* LinkedIn 공식 [in] 파일 그대로(brand.linkedin.com, 12/25 받음): 색·모양 안 바꿈, 본인 프로필 링크에만 */
 	.ab .ml .cv { margin-top: 10px; } .ab .ml .cv a { white-space: nowrap; } .ab .ml .cv img { display: inline-block; height: 24px; width: auto; margin: 0 8px 0 2px; vertical-align: -5px; }
-	@media (min-width: 640px) { .ab .mk ul { grid-template-columns: 1fr 1fr; } }
-	@media (min-width: 900px) { .ab .hi { grid-template-columns: 1fr 1fr; gap: 56px; padding: 36px 0 64px; } .ab .mk ul { grid-template-columns: repeat(3, 1fr); } }
+	@media (min-width: 640px) { .ab .mk ul { grid-template-columns: 1fr 1fr; } .ab .it ul { grid-template-columns: repeat(3, 1fr); } }
+	@media (min-width: 900px) { .ab .hi { grid-template-columns: 1fr 1fr; gap: 56px; padding: 36px 0 64px; } .ab .mk ul { grid-template-columns: repeat(3, 1fr); }
+		.ab .itx { width: 60%; padding: 40px 0 78px 40px; } .ab .itop .paper { position: absolute; inset: 0; height: 100%; } .ab .it ul { gap: 32px; padding: 30px 40px 0; } .ab .how { padding: 20px 40px 32px; } }
 </style>
