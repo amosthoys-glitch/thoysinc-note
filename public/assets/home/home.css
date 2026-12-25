@@ -197,3 +197,7 @@ footer.tf .tf-pw img { width: 14px; height: 14px; }
 @media (max-width:860px){.c0 h1.disp{font-size:clamp(31px,9.6vw,64px)}}
 /* picture 안 source들이 빈 줄로 잡혀 위에 200px 빈칸이 생기던 것 */
 .c0{row-gap:0}
+/* 마감이 길어지면 가까운 네 줄까지만(12/24 참모실은 휴대폰을 말했지만, PC 카드도 다섯 줄이면 1280×800에서 카드 안 스크롤이 생겨 같이 적용). 지난 마감은 빌드·home.js가 빼니 남은 것 중 앞 네 줄이에요 */
+.dues li[data-due]:nth-child(n+5){display:none}
+/* PC 카드에 마감 네 줄이 들어가도 영어(설명 세 줄)가 카드 안에 들어가게 줄 간격만 조금 줄여요(12/24) */
+html.cards.wide .c1 .dues li:not(:first-child) a{padding-top:8px;padding-bottom:8px}

@@ -13,8 +13,20 @@ export function phoenixToday(): string {
 	return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Phoenix' }).format(new Date());
 }
 
+// 영어 홈의 생활 블로그 글 링크는 영어판(/en/)으로 이어야 해요(12/24 참모실). 글을 바꿀 때 한국어 주소가 남으면 빌드를 멈춰요.
+// 영어판이 없는 쪽(연락하기)만 예외예요.
+const LIFE_KO_ONLY = new Set(['contact']);
+function checkEnglishLifeLinks(raw: string): void {
+	const bad = [...raw.matchAll(/href="https:\/\/life\.thoysinc\.com\/([^"#?]*)"/g)]
+		.map((m) => m[1].replace(/\/$/, ''))
+		.filter((p) => p !== '' && !p.startsWith('en') && !LIFE_KO_ONLY.has(p));
+	if (bad.length) throw new Error(`영어 홈에 한국어 글 주소가 있어요(영어판 /en/으로): ${bad.join(', ')}`);
+	if (/href="https:\/\/life\.thoysinc\.com\/"/.test(raw)) throw new Error('영어 홈의 "All articles"는 https://life.thoysinc.com/en/ 이어야 해요');
+}
+
 export function renderHome(raw: string, lang: 'ko' | 'en', today = phoenixToday()): string {
 	const w = WORDS[lang];
+	if (lang === 'en') checkEnglishLifeLinks(raw);
 	const T = Date.parse(today);
 	let first: { n: number; dd: string; dw: string } | null = null;
 	let html = raw.replace(/<li data-due="(\d{4}-\d{2}-\d{2})"([^>]*)>([\s\S]*?)<\/li>/g, (_m, due: string, attrs: string, inner: string) => {
