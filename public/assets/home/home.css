@@ -185,10 +185,10 @@ footer.tf .tf-pw img { width: 14px; height: 14px; }
 @media (max-width:860px){.endcard br.pc{display:none}}
 @media (min-width:861px){
   .endcard{min-height:0;margin:0 12px 12px;border-radius:28px;overflow:hidden;overflow:clip;background:#2A2420;display:flex;flex-direction:column;padding:clamp(28px,5vh,56px) clamp(24px,5vw,80px) clamp(24px,4vh,48px)}
-  .endcard footer.tf{flex:1;display:flex;margin:0;padding:clamp(28px,5vh,64px) 0 0}
+  .endcard footer.tf{flex:1;display:flex;margin:0;padding:0}
   .endcard footer.tf .tf-in{flex:1;max-width:none;margin:0;grid-template-rows:1fr auto}
-  .endcard footer.tf .tf-lead{font:300 clamp(28px,2.6vw,52px)/1.35 var(--sans);letter-spacing:-.025em;max-width:20em;text-wrap:balance}.endcard .nw{white-space:nowrap}
-  .endcard footer.tf .tf-note{gap:20px;max-width:none}.endcard footer.tf .tf-note,.endcard footer.tf .tf-nav{align-content:center}
+  .endcard footer.tf .tf-lead{font:500 18px/1.6 var(--sans);letter-spacing:-.01em;max-width:30em;text-wrap:balance}.endcard .nw{white-space:nowrap}
+  .endcard footer.tf .tf-note{gap:10px;max-width:none;padding-top:8px}.endcard footer.tf .tf-note,.endcard footer.tf .tf-nav{align-content:start}
 }
 /* 첫 화면 제목 세 줄(12/23 문구 통일) — 줄마다 한 줄로 들어가게 */
 .c0 h1.disp{font-size:clamp(34px,min(6.2vw,12.4svh),100px);line-height:1.14;word-break:keep-all}
