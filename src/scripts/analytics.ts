@@ -93,3 +93,14 @@ document.addEventListener('click', (event) => {
 		},
 	});
 });
+
+/* 홈 카드 — /assets/home/home.js가 보내는 'thoys:track'(카드 펼치기 home_card_open, 카드 안 단추 home_card_link).
+   카드 이름·링크 주소·언어만 보내요. 새로 모으는 개인정보는 없어요. */
+document.addEventListener('thoys:track', (event) => {
+	const detail = (event as CustomEvent<{ name?: string; props?: Record<string, string> }>).detail;
+	if (!detail || !/^home_card_(open|link)$/.test(detail.name ?? '')) return;
+	send('EventData', {
+		name: detail.name,
+		properties: { ...(detail.props ?? {}), page: window.location.pathname, lang: document.documentElement.lang },
+	});
+});

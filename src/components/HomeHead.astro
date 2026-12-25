@@ -1,7 +1,7 @@
 ---
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 Jongmin (Amos) Jung
-// 새 홈 <head> — 웹 디자인 확정판 순서 그대로(파비콘 → Thoys Home Display preload → home.css → Pretendard(PC만) → js 표시),
+// 새 홈 <head> — 웹 디자인 확정판 순서 그대로(파비콘 → Thoys Home Display preload → home.css → cards.css(12/24 옆으로 붙은 카드) → Pretendard(PC만, Thoys Sans에 없는 글자만) → js 표시),
 // 앞뒤로 사이트 공통(운영 주소로 보내기, 검색 인증, 미리보기 noindex)만 더했어요. AdSense 광고 코드는 승인 전까지 넣지 않아요.
 interface Props { lang: 'ko' | 'en'; title: string; description: string; }
 const { lang, title, description } = Astro.props;
@@ -40,6 +40,7 @@ const isPreview = import.meta.env.PUBLIC_NOINDEX === 'true';
 <link rel="sitemap" href="https://www.thoysinc.com/sitemap-index.xml" />
 <link rel="preload" as="font" href="/assets/home/fonts/ThoysHomeDisplay-Light.woff2" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/home/home.css" />
+<link rel="stylesheet" href="/assets/home/cards.css" />
 <link rel="preload" href="/fonts/pretendard/pretendard-700.css" as="style" media="(min-width: 900px)" onload="this.onload=null;this.rel='stylesheet'" />
 <link rel="stylesheet" href="/fonts/pretendard/pretendard-400.css" media="(min-width: 900px)" />
 <noscript><link rel="stylesheet" href="/fonts/pretendard/pretendard-700.css" media="(min-width: 900px)" /></noscript>

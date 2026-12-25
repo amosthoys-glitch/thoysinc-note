@@ -1,0 +1,202 @@
+/* www 첫 화면 '옆으로 붙은 카드' (🎨 디자인 시안 2026-12-24-www-cards, thoys-design ff70a80 cards.css 그대로). home.css(지금 실제 화면) 위에 얹어요. 스크립트가 html에 .cards를 붙였을 때만 걸려요.
+   html.cards.wide = PC(폭 1180 이상·높이 620 이상): 기둥 아코디언 / html.cards:not(.wide) = 휴대폰·폴드·태블릿: 옆으로 미는 카드 */
+
+/* ── 둘 다 ─────────────────────────────────────────── */
+html.cards{interpolate-size:allow-keywords}
+html.cards .card{position:relative;top:auto;margin:0;transform:none;filter:none;animation:none!important}
+html.cards .stage .dev,html.cards .stage .zoom,html.cards .tear .front,html.cards .fan .f1,html.cards .fan .f3{animation:none!important}
+html.cards .rise{opacity:1!important;transform:none!important}
+.spine{appearance:none;-webkit-appearance:none;border:0;margin:0;padding:0;font:inherit;color:inherit;background:none;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent}
+.spine:focus-visible{outline:3px solid #F0B48F;outline-offset:-5px;border-radius:inherit}
+/* 열린 카드의 단추는 화면에서 숨기되 키보드·화면 읽기 프로그램에는 남아요. 그 단추에 닿으면 카드 둘레에 테두리 */
+.card.open>.spine{position:absolute;left:0;top:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.card:has(>.spine:focus-visible).open{outline:3px solid #F0B48F;outline-offset:-3px}
+.sp-pic img{display:block}
+html.cards .card .cin{position:relative}
+
+/* ── PC: 기둥 아코디언 ─────────────────────────────── */
+html.cards.wide .deck{--sp:76px;--gap:10px;display:flex;gap:var(--gap);height:100svh;min-height:620px;padding:72px 12px 12px;overflow:clip;container-type:inline-size}
+@media (min-width:1400px){html.cards.wide .deck{--sp:calc(92px + var(--ov))}}
+html.cards.wide .card{flex:0 0 var(--sp);height:100%;min-height:0;padding:0;display:block;border-radius:26px;overflow:hidden;overflow:clip}
+html.cards.wide .card.open{flex-grow:1}
+html.cards.ready.wide .card{transition:flex-grow .6s cubic-bezier(.3,.75,.2,1)}
+/* 안의 글·그림은 늘 '열린 폭'으로 놓여 있어요 → 넓어지는 동안 글줄이 다시 흐르지 않아요 */
+html.cards.wide .cin{position:absolute;left:0;top:0;bottom:0;width:calc(100cqw - var(--n1, 6) * (var(--sp) + var(--gap)));display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(24px,2.4vw,44px);padding:48px clamp(30px,2.6vw,52px) 36px}
+html.cards.wide .cin>:not(picture){transition:opacity .45s ease .22s}
+html.cards.wide .card:not(.open) .cin>:not(picture){opacity:0;visibility:hidden;transition:opacity .12s,visibility 0s .12s}
+/* 접힌 기둥: 위에 그림, 아래로 이름(세로 글) */
+html.cards.wide .card:not(.open)>.spine{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;gap:20px;padding:26px 0 24px;border-radius:inherit}
+html.cards.wide .card:not(.open)>.spine:hover .sp-pic{transform:translateY(-4px)}
+html.cards.wide .card:not(.open):hover{filter:brightness(1.04)!important}
+html.cards.wide .c0:not(.open)>.spine{background:rgba(22,13,8,.5)}
+html.cards.wide .sp-pic{display:grid;justify-items:center;gap:8px;transition:transform .25s ease;flex:none}
+html.cards.wide .sp-lab{writing-mode:vertical-rl;font:700 19px/1.25 "Thoys Home Display",var(--sans-sys);letter-spacing:.05em;min-height:0;overflow:hidden}
+html.cards.wide .sp-more{display:none}
+.sp-ph{width:58px;aspect-ratio:9/19.5;border:4px solid #111;border-radius:14px;overflow:hidden;background:#111;box-shadow:0 10px 22px rgba(0,0,0,.3)}
+.sp-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.sp-ic{width:52px;height:52px;border-radius:13px}.sp-one{width:60px;height:60px;border-radius:15px}
+.sp-d{width:66px;padding:12px 0 10px;border-radius:14px;background:#fff;box-shadow:0 10px 22px rgba(42,36,32,.16);border-top:12px solid #9B2C1E}
+.sp-d b{font:300 26px/1 "Thoys Home Display",var(--sans-sys);color:#9B2C1E;letter-spacing:-.03em;white-space:nowrap}
+.sp-d i{font-style:normal;font-size:12px;font-weight:700;line-height:1.2;color:#2A2420;padding:0 4px}
+.sp-m svg{color:#F0B48F;width:30px;height:30px}.sp-m i{display:block;width:40px;height:12px;border-radius:6px}
+.sp-m .g1{background:#C4673D}.sp-m .g2{background:#2E8A82}.sp-m .g3{background:#6A7BC0}
+/* 열린 카드 안: 한 화면에 들어오게 글자·간격을 조금 줄여요 */
+html.cards.wide .card h2{font-size:clamp(38px,3.3vw,56px);margin-top:12px}
+html.cards.wide .c3 h2{font-size:clamp(32px,2.7vw,46px)}
+html.cards.wide .card .lead{margin-top:14px;font-size:17px}
+html.cards.wide .facts{margin-top:16px}html.cards.wide .ctas{margin-top:20px}html.cards.wide .cta{margin-top:20px;min-height:48px}
+html.cards.wide .dues{margin-top:18px}html.cards.wide .ph{margin-top:18px}html.cards.wide .c6 .price{margin-top:14px}
+html.cards.wide .dev{height:min(500px,calc(100svh - 250px));border-radius:40px;border-width:8px}html.cards.wide .dev img{border-radius:32px}
+html.cards.wide .zoom{width:min(250px,56%);left:-48px}
+html.cards.wide .zoom.ic{width:96px;left:auto;right:-30px;bottom:9%} /* 가늠 아이콘은 폰 오른쪽 아래로(글 칸을 덮지 않게) */
+html.cards.wide .cin>.txt{max-height:100%;overflow-y:auto;scrollbar-width:thin}
+/* 첫 카드(그랜드캐니언) */
+html.cards.wide .c0 .cin{grid-template-columns:minmax(0,1fr);align-content:end;padding-bottom:48px}
+html.cards.wide .c0 h1.disp{font-size:clamp(40px,min(4.3vw,8.4svh),72px)}
+html.cards.wide .c0 .txt{max-width:40em;overflow:visible}
+/* 곧 마감: 열린 카드에서는 달력 대신 글을 두 단으로(왼쪽 마감 줄, 오른쪽 새로 확인한 글). 달력의 D-숫자는 접힌 기둥 그림과 마감 첫 줄에 그대로 있어요 */
+html.cards.wide .c1 .vis{display:none}html.cards.wide .c1 .cin{grid-template-columns:minmax(0,1fr)}
+html.cards.wide .c1 .txt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr auto;column-gap:clamp(28px,3vw,56px);align-content:center}
+html.cards.wide .c1 .txt>*{grid-column:1;align-self:start}
+html.cards.wide .c1 .eb{grid-row:1}html.cards.wide .c1 h2{grid-row:2}html.cards.wide .c1 .lead{grid-row:3}html.cards.wide .c1 .dues{grid-row:4}html.cards.wide .c1 .txt>.cta{grid-row:5;justify-self:start}
+html.cards.wide .c1 .ph{grid-column:2;grid-row:1;margin:0}html.cards.wide .c1 .posts{grid-column:2;grid-row:2/-1;margin-top:10px;gap:14px}
+html.cards.wide .c1 .dues a{grid-template-columns:76px 1fr;gap:2px 12px}html.cards.wide .c1 .dues .dw{grid-column:2}html.cards.wide .c1 .dues b{font-size:30px}
+/* 앱 모음: 폰 세 개가 카드 아래 가장자리에서 잘려요(지금처럼) */
+html.cards.wide .c4 .cin{align-items:stretch;padding-bottom:0}html.cards.wide .c4 .txt{align-self:center;padding-bottom:40px}
+html.cards.wide .c4 .fan{width:clamp(300px,24vw,350px);height:min(430px,calc(100svh - 300px));margin-bottom:-50px;--fx:30%;--fr:4deg}
+html.cards.wide .c4 .fan .dev{height:100%;border-width:7px;border-radius:32px}html.cards.wide .c4 .fan .dev img{border-radius:25px}
+/* moah */
+html.cards.wide .c5 .vis{width:clamp(300px,24vw,350px)}html.cards.wide .c5 .mz{font-size:15px}html.cards.wide .c5 .mq{min-height:54px;font-size:19px}
+html.cards.wide .c5 .mtree{margin-left:24px}html.cards.wide .c5 .mtree ul{margin-left:14px}html.cards.wide .c5 .mtree li{padding-left:22px}
+html.cards.wide .c5 .mtree li::after{width:22px;top:33px}html.cards.wide .c5 .mtree li:last-child::before{height:34px}html.cards.wide .c5 .mtree li>span{padding:9px 13px}
+html.cards.wide .mpts{margin-top:18px;gap:8px}html.cards.wide .mpts li{font-size:17px}html.cards.wide .mnote{margin-top:16px}
+
+/* 화면이 낮은 PC(노트북 창 높이 640~760): 글자·간격·폰을 한 번 더 줄여요 */
+@media (max-height:760px){
+  html.cards.wide .cin{padding-top:36px;padding-bottom:28px}
+  html.cards.wide .card h2{font-size:clamp(32px,2.8vw,46px);margin-top:8px}html.cards.wide .c3 h2{font-size:clamp(28px,2.4vw,40px)}
+  html.cards.wide .card .lead{margin-top:10px;font-size:16px;line-height:1.6}
+  html.cards.wide .facts{margin-top:12px;gap:8px}html.cards.wide .facts li{padding:4px 12px;font-size:14px}
+  html.cards.wide .ctas{margin-top:14px;gap:8px 18px}html.cards.wide .cta{margin-top:14px}html.cards.wide .c6 .price{margin-top:10px;font-size:16px}
+  html.cards.wide .apps{gap:10px;margin-top:14px}html.cards.wide .apps img{width:48px;height:48px}html.cards.wide .apps span{font-size:14px;line-height:1.5}
+  html.cards.wide .dev{height:calc(100svh - 230px)}html.cards.wide .c4 .fan{height:calc(100svh - 270px)}
+  html.cards.wide .mpts{margin-top:12px;gap:6px}html.cards.wide .mpts li{font-size:16px}html.cards.wide .mnote{margin-top:10px}
+  html.cards.wide .c1 .posts{gap:8px}html.cards.wide .c1 .posts a{font-size:16px;line-height:1.5}html.cards.wide .posts span{line-height:1.5}html.cards.wide .dues{margin-top:12px}
+}
+
+/* ── 휴대폰·폴드·태블릿: 옆으로 미는 카드 ───────────── */
+html.cards:not(.wide) .deck{--H:clamp(440px,72svh,620px);display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:76px 16px 16px;scrollbar-width:none;overscroll-behavior-x:contain}
+html.cards:not(.wide) .deck::-webkit-scrollbar{display:none}
+html.cards:not(.wide) .card{flex:0 0 min(calc(100% - 44px),440px);scroll-snap-align:start;padding:0;display:block;min-height:0;border-radius:24px;overflow:hidden;overflow:clip;grid-template-columns:none}
+html.cards.ready:not(.wide) .card{transition:height .45s ease}
+html.cards:not(.wide) .card:not(.open){height:var(--H)}
+html.cards:not(.wide) .cin{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;padding:30px 22px 34px}
+/* 접힌 카드: 아래쪽이 흐려지며 잘리고, 가운데 아래 동그란 단추 */
+html.cards:not(.wide) .card:not(.open):not(.c0) .cin{-webkit-mask-image:linear-gradient(#000 calc(var(--H) - 170px),transparent calc(var(--H) - 60px));mask-image:linear-gradient(#000 calc(var(--H) - 170px),transparent calc(var(--H) - 60px))}
+html.cards:not(.wide) .card:not(.open)>.spine{position:absolute;inset:0;z-index:4;border-radius:inherit}
+html.cards:not(.wide) .sp-pic,html.cards:not(.wide) .sp-lab{display:none}
+html.cards:not(.wide) .sp-more{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#FFFAF1;color:#2A2420;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+html.cards:not(.wide) .c0 .sp-more{display:none}
+/* 첫 카드: 사진 위 글, 접혀도 다 보이는 높이 */
+html.cards:not(.wide) .c0 .cin{min-height:var(--H);align-content:end;padding-top:40px}
+html.cards:not(.wide) .c0 h1.disp{font-size:clamp(28px,7.6vw,40px)}
+html.cards:not(.wide) .card h2{font-size:clamp(32px,9.2vw,44px);margin-top:14px}
+html.cards:not(.wide) .c3 h2{font-size:clamp(28px,7.6vw,38px)}
+html.cards:not(.wide) .card .lead{margin-top:16px;font-size:17px}
+html.cards:not(.wide) .dev{height:460px;border-radius:40px;border-width:8px}html.cards:not(.wide) .dev img{border-radius:32px}
+html.cards:not(.wide) .zoom{left:0;bottom:10%;width:min(230px,70%);border-radius:18px}
+html.cards:not(.wide) .zoom.ic{width:88px;left:2%;bottom:12%}
+html.cards:not(.wide) .dues a{grid-template-columns:74px 1fr;gap:2px 10px}html.cards:not(.wide) .dues .dw{grid-column:2}html.cards:not(.wide) .dues b{font-size:28px}
+html.cards:not(.wide) .tear{width:min(280px,86%)}
+html.cards:not(.wide) .c4 .cin{padding-bottom:0}html.cards:not(.wide) .fan{height:330px;margin:4px 0 -60px;--fx:42%;--fr:4deg}
+html.cards:not(.wide) .fan .dev{height:100%;border-width:6px;border-radius:30px}html.cards:not(.wide) .fan .dev img{border-radius:24px}
+html.cards:not(.wide) .mz{font-size:15px}
+@media (max-width:360px){html.cards:not(.wide) .dev{height:420px}html.cards:not(.wide) .cin{padding-inline:18px}}
+
+
+/* ── 12/24 고침 ─────────────────────────────────────── */
+/* 작은 읽기 고침: Thoys 앱 카드 갈색을 한 단계 진하게(흰 글 6.15 → 7.34:1), 곧 마감 카드 머리말도 같은 색(5.92 → 7.06:1) */
+.c4{background:#8A4123}.c1 .eb{color:#8A4123}
+/* 단추 묶음 안의 큰 단추는 묶음 간격만 써요 */
+.ctas .cta{margin-top:0}
+/* Thoys 앱 네 줄: 줄 전체가 링크 */
+.apps a{display:flex;gap:14px;align-items:center;min-height:56px;color:inherit;text-decoration:none;border-radius:14px}
+.apps a:hover b,.apps a:focus-visible b{text-decoration:underline;text-underline-offset:4px}
+.apps a:focus-visible{outline:3px solid #F0B48F;outline-offset:4px}
+.apps b::after{content:" ›";font-weight:700}
+/* 미국 은퇴 계산기(새 카드): retirement.thoysinc.com의 종이 풍경을 그림으로 */
+.c7{background:linear-gradient(180deg,#FFE6CF,#FFF6EA);color:#0F2430}
+.c7 .eb{color:#7A2E0E}
+.c7 .cta{background:#0F2430;color:#fff}
+.c7 .soon{margin-top:18px;font-weight:700;font-size:16px}
+.c7 .fine{margin-top:6px;font-size:14px;color:#2E414B;line-height:1.55}
+.c7 .scn{position:relative;margin:0;width:100%}
+.c7 .scn>img:first-child{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(122,46,14,.18)}
+.c7 .ric{position:absolute;left:-18px;top:-26px;width:84px;height:84px;border-radius:20px;box-shadow:0 12px 26px rgba(15,36,48,.25)}
+html.cards.wide .c7 .vis{width:clamp(380px,34vw,560px)}
+html.cards.wide .c7 .soon{margin-top:16px}
+html.cards:not(.wide) .c7 .ric{width:64px;height:64px;left:-6px;top:-22px;border-radius:16px}
+
+/* PC: Thoys 앱 카드가 네 줄이 되어 한 칸에 들어오게 조금 촘촘히 */
+html.cards.wide .c4 h2{font-size:clamp(34px,2.9vw,50px)}
+html.cards.wide .c4 .apps{gap:10px;margin-top:16px}
+html.cards.wide .c4 .apps a{min-height:48px}
+html.cards.wide .c4 .apps img{width:48px;height:48px;border-radius:12px}
+html.cards.wide .c4 .apps span{display:block;font-size:15px;line-height:1.45}
+html.cards.wide .c4 .cta{margin-top:18px}
+@media (max-height:760px){
+  html.cards.wide .c4 h2{font-size:clamp(30px,2.5vw,40px)}html.cards.wide .c4 .lead{font-size:15px;line-height:1.5}
+  html.cards.wide .c4 .apps{gap:6px;margin-top:12px}html.cards.wide .c4 .apps img{width:40px;height:40px;border-radius:10px}
+  html.cards.wide .c4 .apps a{min-height:44px;gap:12px}html.cards.wide .c4 .apps span{font-size:14px;line-height:1.4}html.cards.wide .c4 .cta{margin-top:12px}
+}
+/* PC: 접히는 동안 본문이 먼저 사라지고, 그다음 세로 이름·그림이 나타나요(겹쳐 보이지 않게) */
+html.cards.wide .card:not(.open) .cin>:not(picture){transition:opacity .1s,visibility 0s .1s}
+html.cards.wide .card:not(.open) .cin>.rise{opacity:0!important} /* .rise의 opacity:1!important보다 앞서게(접힐 때 0.1초에 흐려지기) */
+html.cards.ready.wide .card:not(.open)>.spine{animation:spIn .32s ease .2s both}
+@keyframes spIn{from{opacity:0}to{opacity:1}}
+
+/* 휴대폰·폴드: 접힌 카드에는 단추를 숨기고 ⌄만(카드 어디를 눌러도 먼저 펼쳐져요, 다른 사이트로는 안 가요) */
+html.cards:not(.wide) .card:not(.open) .cin :is(.cta,.ctas,.badge){visibility:hidden}
+html.cards:not(.wide) .c0:not(.open) .sp-more{display:grid}
+@media (prefers-reduced-motion:reduce){html.cards .card>.spine{animation:none!important}}
+
+/* 동작 줄이기: 넓어지기·길어지기·옆으로 밀기 모두 바로 */
+@media (prefers-reduced-motion:reduce){html.cards .card,html.cards .cin>*,html.cards .sp-pic{transition:none!important}html.cards .deck{scroll-behavior:auto}}
+
+/* 12/24 매장 리포트 카드: 종이 풍경 집안(docs/paper-scene.md) — 밤 남색·창 불빛 호박 */
+.c3{background:#1B3A4B}.c3 .eb{color:#F7C766}
+.c3 .scn{position:relative;margin:0;width:100%}
+.c3 .scn>img:first-child{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.c3 .ric{position:absolute;left:auto;right:-14px;top:-26px;width:84px;height:84px;border-radius:20px;box-shadow:0 12px 26px rgba(0,0,0,.3);outline:2px solid rgba(255,255,255,.35)}
+html.cards.wide .c3 .vis{width:clamp(360px,32vw,520px)}
+html.cards:not(.wide) .c3 .ric{width:64px;height:64px;left:auto;right:-6px;top:-22px;border-radius:16px}
+
+/* 12/24 참모실: 앱 네 아이콘 같은 크기(설명이 길어도 눌리지 않게) */
+.apps a>img{flex:none;object-fit:cover}
+
+/* ── 겹친 종이(12/24 사용자 "카드와 카드 사이가 … 딱 져서 매끄럽지 않은" → 가 "종이를 겹친 모양")
+   빈틈 없이 다음 카드가 앞 카드 오른쪽 위에 --ov만큼 올라와요. 둥근 모서리 + 왼쪽으로만 옅은 그림자.
+   겹친 만큼 안쪽(오른쪽) 여백을 더해 글·그림·단추·기둥 이름·초점 테두리가 가려지지 않게 해요. */
+html.cards .deck>.card:nth-of-type(1){z-index:1}html.cards .deck>.card:nth-of-type(2){z-index:2}html.cards .deck>.card:nth-of-type(3){z-index:3}
+html.cards .deck>.card:nth-of-type(4){z-index:4}html.cards .deck>.card:nth-of-type(5){z-index:5}html.cards .deck>.card:nth-of-type(6){z-index:6}
+html.cards .deck>.card+.card{margin-left:calc(-1 * var(--ov))}
+/* PC 기둥: 보이는 기둥 폭은 전과 같게(76·92px), 겹친 32px를 더해요. 겹침 계산은 cin 폭(100cqw - 닫힌 수 × (sp + gap))에 그대로 들어가요 */
+html.cards.wide .deck{--ov:32px;--sp:calc(76px + var(--ov));--gap:calc(-1 * var(--ov));gap:0}
+html.cards.wide .card{border-radius:32px;box-shadow:-10px 0 26px -6px rgba(42,28,20,.26)}
+html.cards.wide .card:last-of-type:not(.open){flex-basis:calc(var(--sp) - var(--ov))}
+html.cards.wide .card:not(:last-of-type):not(.open)>.spine{padding-right:var(--ov)} /* 기둥 이름·그림은 보이는 폭의 가운데 */
+html.cards.wide .card:not(:last-of-type) .cin{padding-right:calc(clamp(30px,2.6vw,52px) + var(--ov))}
+/* 휴대폰·폴드: 카드가 왼쪽 자리에 서고 다음 카드가 오른쪽에 살짝 겹쳐 보여요 */
+html.cards:not(.wide) .deck{--ov:28px;gap:0}
+html.cards:not(.wide) .card{flex-basis:min(calc(100% - 20px),464px);border-radius:28px;box-shadow:-8px 0 24px -6px rgba(42,28,20,.24)}
+html.cards:not(.wide) .card:not(:last-of-type) .cin{padding-right:calc(22px + var(--ov))}
+html.cards:not(.wide) .card:not(:last-of-type) .sp-more{left:calc(50% - var(--ov) / 2)}
+html.cards .deck>.card:first-of-type{box-shadow:none}
+/* 어두운 카드끼리(매장 리포트→Thoys 앱, Thoys 앱→moah): 그림자를 진하게 + 왼쪽 가장자리에 아주 옅은 빛 한 줄 */
+html.cards.wide .c4,html.cards.wide .c5{box-shadow:-12px 0 28px -4px rgba(0,0,0,.5),inset 1.5px 0 0 rgba(255,255,255,.14)}
+html.cards:not(.wide) .c4,html.cards:not(.wide) .c5{box-shadow:-10px 0 24px -4px rgba(0,0,0,.48),inset 1.5px 0 0 rgba(255,255,255,.14)}
+/* 초점 테두리: 다음 카드에 덮이는 오른쪽 --ov를 비켜서 보이는 자리 안쪽에 그려요 */
+html.cards .card:not(:last-of-type)>.spine:focus-visible{outline:none}
+html.cards .card:not(:last-of-type):not(.open)>.spine:focus-visible::after{content:"";position:absolute;top:5px;bottom:5px;left:5px;right:calc(var(--ov) + 5px);border:3px solid #F0B48F;border-radius:24px;pointer-events:none}
+html.cards .card.open:not(:last-of-type):has(>.spine:focus-visible){outline:none}
+html.cards .card.open:not(:last-of-type):has(>.spine:focus-visible)::after{content:"";position:absolute;top:3px;bottom:3px;left:3px;right:calc(var(--ov) + 3px);border:3px solid #F0B48F;border-radius:26px;pointer-events:none;z-index:9}

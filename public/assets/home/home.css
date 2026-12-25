@@ -1,8 +1,9 @@
 /* thoysinc.com 홈 — 확정판 방향 2 · 쇼케이스 카드 (🌐 웹 디자인 2026-12-07, 사용자 "방향 2로 해"). 만든 곳: thoys-design web/home-motion/handoff.mjs (m2.mjs와 같은 CSS).
    글꼴: 제목·머리말·D-숫자 "Thoys Home Display"(SUIT를 쓸 글자만 남기고 이름을 바꾼 수정본 — SIL OFL 1.1, Copyright (c) 2022 SUNN, /assets/home/fonts/SUIT-OFL.txt)
-         본문 휴대폰 시스템 글꼴 · PC Pretendard 400/700(사이트 공통 /fonts/pretendard/, 블로그와 같은 방식 docs/blog-fonts.md). */
+         본문 휴대폰 시스템 글꼴 · PC "Thoys Sans"(Pretendard Variable에서 이 페이지 글자만 덜어 이름을 바꾼 수정본 — SIL OFL 1.1, /assets/home/fonts/ThoysSans-OFL.txt), 없는 글자는 Pretendard 400/700(사이트 공통 /fonts/pretendard/, 블로그와 같은 방식 docs/blog-fonts.md). */
 :root{--sans-sys:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",system-ui,sans-serif;--sans:var(--sans-sys)}
-@media (min-width:900px){:root{--sans:"Pretendard",var(--sans-sys)}}
+@media (min-width:900px){:root{--sans:"Thoys Sans","Pretendard",var(--sans-sys)}}
+@font-face{font-family:"Thoys Sans";font-weight:100 900;font-display:swap;src:url("/assets/home/fonts/ThoysSans.woff2") format("woff2")}
 @font-face{font-family:"Thoys Home Display";font-weight:300;font-display:swap;src:url("/assets/home/fonts/ThoysHomeDisplay-Light.woff2") format("woff2")}@font-face{font-family:"Thoys Home Display";font-weight:700;font-display:swap;src:url("/assets/home/fonts/ThoysHomeDisplay-Bold.woff2") format("woff2")}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;font:400 17px/1.7 var(--sans);word-break:keep-all;overflow-wrap:anywhere;-webkit-font-smoothing:antialiased;overflow-x:clip}
