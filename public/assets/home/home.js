@@ -89,6 +89,11 @@
 
   var dots = [].slice.call(d.querySelectorAll('.dots a'));
   var cur = -1, last = 0;
+  // 누른 카드로 옮겨 가는 중(going = 그 카드 번호)에는 '멈추면 접기'를 쉬어요. 빨리 연달아 누르면 앞 움직임이 끝나며 방금 연 카드를 접던 것(12/24)
+  //   도착하면 풀고, 손으로 밀기 시작하면 바로 풀어요. 혹시 도착 신호가 없어도 3초 뒤에는 풀어요(느린 폰에서 끝 카드까지 1초 넘게 걸려요)
+  var going = -1, goT = 0;
+  function aim(i) { going = i; clearTimeout(goT); goT = setTimeout(function () { going = -1; }, 3000); }
+  function letGo() { going = -1; clearTimeout(goT); }
   function slideTo(i, now) {
     var c = cards[i], pad = parseFloat(getComputedStyle(deck).scrollPaddingLeft) || 16;
     deck.scrollTo({ left: c.offsetLeft - deck.offsetLeft - pad, behavior: now || reduce.matches ? 'auto' : 'smooth' });
@@ -115,7 +120,7 @@
   function mark(i) { dots.forEach(function (a, k) { a.classList.toggle('on', k === i); if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); }
   function open(i, o) {
     o = o || {};
-    if (i === cur && !o.force) { if (!wide.matches && o.user) slideTo(i); return; }
+    if (i === cur && !o.force) { if (!wide.matches && o.user) { aim(i); slideTo(i); } return; }
     cur = i; last = i; warm(i);
     cards.forEach(function (c, k) {
       var on = k === i, inn = c.querySelector('.cin');
@@ -126,7 +131,7 @@
     mark(i);
     if (o.hash && history.replaceState) history.replaceState(null, '', '#' + cards[i].id);
     if (!wide.matches) {
-      slideTo(i);
+      aim(i); slideTo(i);
       // 휴대폰: 연 카드 머리가 화면 위로 지나가 있으면 머리부터 보이게
       var top = cards[i].getBoundingClientRect().top;
       if (o.user && top < 64) window.scrollBy({ top: top - 76, behavior: reduce.matches ? 'auto' : 'smooth' });
@@ -162,7 +167,14 @@
   //    멈추면: 그 카드와 옆 카드 그림을 미리 부르고, 열려 있던 다른 카드는 접어요(그 카드 높이만큼 아래가 비지 않게)
   var raf = 0, still = 0, best = 0, quiet = false;
   var near = function () { var x = deck.scrollLeft, bk = 0, bd = 1e9; if (x >= deck.scrollWidth - deck.clientWidth - 2) return cards.length - 1; /* 끝까지 밀면 마지막 카드 */ cards.forEach(function (c, k) { var dd = Math.abs(c.offsetLeft - deck.offsetLeft - 16 - x); if (dd < bd) { bd = dd; bk = k; } }); return bk; };
-  var settle = function () { still = 0; if (wide.matches || quiet) return; best = near(); mark(best); warm(best); if (cur >= 0 && cur !== best) fold(); };
+  var settle = function () {
+    still = 0; if (wide.matches || quiet) return; best = near();
+    if (going >= 0) { if (best !== going) return; letGo(); } // 아직 가는 중: 앞 움직임의 멈춤은 접지 않아요
+    mark(best); warm(best); if (cur >= 0 && cur !== best) fold();
+  };
+  // 손으로 밀면(손가락·트랙패드) 옮겨 가기를 풀어서, 전처럼 멈춘 자리에서 접혀요. 누르기만 하면 손가락이 안 움직여 그대로예요
+  deck.addEventListener('touchmove', letGo, { passive: true });
+  deck.addEventListener('wheel', function (e) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) letGo(); }, { passive: true });
   deck.addEventListener('scroll', function () {
     if (wide.matches) return;
     if (!raf) raf = requestAnimationFrame(function () { raf = 0; best = near(); mark(best); });
