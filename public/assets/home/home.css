@@ -91,7 +91,6 @@ footer{padding:28px max(20px,4vw) 48px;font-size:14px;color:#4A433C}footer .fw{m
   .c3 h2{font-size:clamp(32px,9.8vw,46px)}.tear{width:min(300px,86%)}.dues a{grid-template-columns:78px 82px 1fr;gap:10px}.dues b{font-size:28px}}
 @media (max-width:360px){.dues a{grid-template-columns:minmax(70px,auto) 1fr}.dues .dw{grid-column:1/-1}.dev{height:420px}.fan{height:300px}}
 .skip{position:absolute;left:12px;top:-80px;z-index:100;padding:12px 18px;border-radius:10px;background:#2A2420;color:#fff;font-size:15px;font-weight:700;text-decoration:none}.skip:focus{top:12px}
-.money{padding:30px max(20px,4vw) 0}.money p{max-width:1240px;margin:0 auto;padding-bottom:24px;border-bottom:1px solid #CDBBA6;font-size:15px;color:#4A433C}.money b{color:#2A2420;margin-right:10px;font-size:16px}
 :lang(en) .dues li.today b{white-space:normal;line-height:1.1}
 /* 영어판: 매장 리포트 제목은 줄 바꿈 없이 칸에 맞춰 흐르게, 휴대폰 마감 줄은 날짜 아래에 글이 오게(영어 글이 길어서) */
 :lang(en) .c3 h2{font-size:clamp(32px,4vw,64px)}
@@ -185,8 +184,7 @@ footer.tf .tf-pw img { width: 14px; height: 14px; }
 /* 마지막 장(12/23 사용자 "화면이 올라가다 멈춘것처럼"): PC에서는 바닥글도 카드 한 장으로 화면을 채워요 → 끝까지 내려도 앞 카드가 반쯤 잘려 보이지 않아요. 휴대폰·폴드(860 이하)는 그대로 */
 @media (max-width:860px){.endcard br.pc{display:none}}
 @media (min-width:861px){
-  .endcard{min-height:calc(100svh - 24px);margin:0 12px 12px;border-radius:28px;overflow:hidden;overflow:clip;background:#2A2420;display:flex;flex-direction:column;padding:clamp(88px,10vh,120px) clamp(24px,5vw,80px) clamp(24px,4vh,48px)}
-  .endcard .money{padding:0}.endcard .money p{max-width:none;margin:0;padding-bottom:22px;border-color:rgba(250,243,234,.18);color:#DCD0C2}.endcard .money b{color:#FAF3EA}
+  .endcard{min-height:0;margin:0 12px 12px;border-radius:28px;overflow:hidden;overflow:clip;background:#2A2420;display:flex;flex-direction:column;padding:clamp(28px,5vh,56px) clamp(24px,5vw,80px) clamp(24px,4vh,48px)}
   .endcard footer.tf{flex:1;display:flex;margin:0;padding:clamp(28px,5vh,64px) 0 0}
   .endcard footer.tf .tf-in{flex:1;max-width:none;margin:0;grid-template-rows:1fr auto}
   .endcard footer.tf .tf-lead{font:300 clamp(28px,2.6vw,52px)/1.35 var(--sans);letter-spacing:-.025em;max-width:20em;text-wrap:balance}.endcard .nw{white-space:nowrap}
